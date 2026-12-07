@@ -1,0 +1,208 @@
+/* =====================================================================
+   CHỨNG NHẬN HỌC VIÊN - redesigned lookup flow (2026-11-30)
+   One page, four states kept in the URL so every step can be shared:
+     home        index.html                       search + how it works
+     results     index.html?q=nguyen              trainee rows (by name)
+     trainee     index.html?hv=a1f3               profile + certificate cards
+     certificate index.html?cn=WORKSHOP-...-0002  verified certificate, PDF, share
+   Lookup by certificate number jumps straight to the certificate.
+   Type: design-system steps only (h1-h6, b1-b3, button, label).
+   ===================================================================== */
+.cn-top{padding-top:clamp(144px,12vw,184px);padding-bottom:clamp(64px,7vw,104px)}
+[hidden]{display:none !important}
+
+.h4{font-size:28px;line-height:34px;letter-spacing:-.025em;font-weight:600}
+@media (max-width:720px){ .h4{font-size:24px;line-height:30px;letter-spacing:-.02em} }
+
+/* Breadcrumb (b3) */
+.cn-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:28px;color:var(--ink-48);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-crumb a{color:var(--ink-64);transition:color .3s}
+.cn-crumb a:hover{color:var(--brand)}
+.cn-crumb svg{width:12px;height:12px;flex:none}
+.cn-crumb [aria-current]{color:var(--ink)}
+
+/* ---------- Home: intro + search left, fanned certificates right ---------- */
+.cn-search{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,5vw,88px);align-items:center}
+.cn.has-q .cn-search{grid-template-columns:minmax(0,1fr)}
+.cn.has-q .cn-art,.cn.has-q .cn-lead{display:none}
+.cn-head .eyebrow{margin-bottom:20px}
+.cn-head h1{margin-bottom:20px}
+.cn.has-q .cn-head h1{margin-bottom:28px}
+.cn-lead{margin-bottom:40px;color:var(--ink-64);font-size:20px;line-height:28px}
+.cn-head > *{opacity:0;translate:0 20px;transition:opacity .8s var(--e-out-strong),translate .9s var(--e-out-strong)}
+.cn-head.in > *{opacity:1;translate:0 0}
+.cn-head.in > :nth-child(2){transition-delay:.08s}
+.cn-head.in > :nth-child(3){transition-delay:.16s}
+
+.cn-modes{gap:4px;border-bottom:1px solid var(--ink-8);margin-bottom:20px}
+.cn-modes .tab{width:auto;padding:10px 24px;margin-bottom:8px}
+.cn-modes .tab[aria-selected="true"]{color:var(--brand)}
+.cn-hint{margin-top:12px;color:var(--ink-48);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-hint button{border:0;background:none;padding:0;color:var(--brand);cursor:pointer;font:inherit;text-decoration:underline;text-decoration-color:var(--ink-16);text-underline-offset:3px}
+.cn .sr-form{margin-bottom:0}
+.cn-input-err .sr-field{box-shadow:inset 0 0 0 1px var(--error)}
+
+/* Fanned certificates: two renders, the front one floats; a verified chip pins to its corner */
+.cn-art{position:relative;aspect-ratio:1/0.86;perspective:1600px}
+.cn-art .cert-fit{position:absolute;width:86%;box-shadow:0 24px 60px -24px rgba(37,18,55,.35),0 2px 8px rgba(37,18,55,.08);border-radius:var(--r-md)}
+.cn-art .a1{left:0;top:4%;rotate:-7deg;opacity:.9}
+.cn-art .a2{right:0;bottom:6%;animation:cn-float 7s var(--e-sine) infinite alternate}
+@keyframes cn-float{from{translate:0 -8px;rotate:2deg}to{translate:0 8px;rotate:3.5deg}}
+.cn-chip{position:absolute;left:-2%;bottom:10%;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:var(--r-lg);background:var(--lift);box-shadow:0 12px 32px -12px rgba(37,18,55,.3),0 1px 2px rgba(37,18,55,.06)}
+.cn-chip-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff}
+.cn-chip-ic svg{width:18px;height:18px}
+.cn-chip b{display:block;font-size:15px;line-height:20px;font-weight:600}
+.cn-chip span{display:block;color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-art{opacity:0;translate:0 24px;transition:opacity 1s var(--e-out-strong) .2s,translate 1.1s var(--e-out-strong) .2s}
+.cn-art.in{opacity:1;translate:0 0}
+
+/* How it works - DS Feature Cards, bare icons */
+.cn-steps{padding-bottom:var(--section)}
+.cn-steps-h{margin-bottom:32px}
+.cn-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cn-feats .feat{display:flex;flex-direction:column;gap:20px;padding:28px 24px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8)}
+.cn-feats .feat-ic{width:32px;height:32px;color:var(--brand)}
+.cn-feats .feat-n{color:var(--ink-48);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.cn-feats h3{margin-top:auto;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.cn-feats p{color:var(--ink-64);font-size:16px;line-height:24px}
+.cn-feats .feat{opacity:0;translate:0 20px;transition:opacity .7s var(--e-out-strong),translate .8s var(--e-out-strong)}
+.cn-feats.in .feat{opacity:1;translate:0 0}
+.cn-feats.in .feat:nth-child(2){transition-delay:.08s}
+.cn-feats.in .feat:nth-child(3){transition-delay:.16s}
+
+/* ---------- Results: trainee rows (whole row is the link) ---------- */
+.cn-results{margin-top:28px}
+.cn-list{margin-top:12px;border-top:1px solid var(--ink-8)}
+.cn-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px 8px;border-bottom:1px solid var(--ink-8);transition:background-color .3s}
+.cn-av{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--violet-wash);color:var(--brand);font-size:15px;line-height:20px;font-weight:600}
+.cn-row h3{transition:color .3s var(--e-sine);font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.cn-row-meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-row-meta span{display:inline-flex;align-items:center;gap:6px}
+.cn-row-meta svg{width:14px;height:14px;color:var(--ink-48)}
+.cn-row-end{display:flex;align-items:center;gap:20px}
+.cn-row-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cn-go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink-4);color:var(--ink);transition:background-color .3s,color .3s,translate .4s var(--e-out-strong)}
+.cn-go svg{width:16px;height:16px}
+@media (hover:hover){
+  .cn-row:hover h3{color:var(--brand)}
+  .cn-row:hover .cn-go{background:var(--brand);color:#fff;translate:4px 0}
+}
+.cn-row:focus-visible,.cn-card:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:var(--r-md)}
+.cn mark{background:none;color:var(--brand);box-shadow:inset 0 -.32em 0 var(--light-blue)}
+.cn-out.swap{animation:sr-in .4s var(--e-out-strong)}
+
+/* Empty / no match */
+.cn-empty{padding:40px 0 8px}
+.cn-empty h2{margin-bottom:8px;font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.cn-empty p{color:var(--ink-64)}
+.cn-empty ul{margin:20px 0 0;display:grid;gap:8px}
+.cn-empty li{display:flex;gap:10px;color:var(--ink-88)}
+.cn-empty li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--flute)}
+
+/* ---------- Trainee: Deep profile band + certificate cards ---------- */
+.cn-prof{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:28px;padding:48px;border-radius:var(--r-lg);background:var(--deep);color:#fff}
+.cn-prof-pat{position:absolute;top:0;right:0;bottom:0;width:34%;z-index:-1;pointer-events:none}
+.cn-prof .cn-av{width:88px;height:88px;background:var(--light-12);color:#fff;font-size:28px;line-height:34px;letter-spacing:-.025em}
+.cn-prof .eyebrow{margin-bottom:8px}
+.cn-prof-meta{margin-top:12px;color:var(--light-64);font-size:16px;line-height:24px}
+.cn-pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:var(--r-md);background:var(--light-8);color:var(--light-88);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-pill svg{width:14px;height:14px}
+.cn-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:56px 0 24px}
+.cn-sec-h span{color:var(--ink-48);font-size:16px;line-height:24px}
+.cn-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cn-card{display:flex;flex-direction:column;gap:20px;padding:16px 16px 24px;border-radius:var(--r-lg);background:var(--depth);transition:background-color .4s var(--e-sine),box-shadow .4s var(--e-sine),translate .5s var(--e-out-strong)}
+.cn-card .cert-fit{border-radius:var(--r-sm);box-shadow:0 1px 2px rgba(37,18,55,.06),0 6px 16px -8px rgba(37,18,55,.2);transition:translate .5s var(--e-out-strong)}
+.cn-card-body{display:flex;flex-direction:column;gap:8px;padding:4px 8px 0}
+.cn-card h3{transition:color .3s var(--e-sine);font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.cn-card dl{display:grid;gap:12px;margin-top:8px}
+.cn-card dl > div{display:grid;gap:2px}
+.cn-card dt{font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-card dd{font-size:16px;line-height:24px;font-weight:400}
+.cn-card dt{color:var(--ink-48)}
+.cn-card dd{color:var(--ink-88);overflow-wrap:anywhere}
+@media (hover:hover){
+  .cn-card:hover{background:var(--lift);box-shadow:0 2px 4px rgba(37,18,55,.04),0 16px 32px -12px rgba(37,18,55,.18);translate:0 -4px}   /* grey card hover → white */
+  .cn-card:hover h3{color:var(--brand)}
+  .cn-card:hover .cert-fit{translate:0 -4px}
+}
+
+/* ---------- Certificate: large render + sticky verify panel ---------- */
+.cn-cv{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,3vw,48px);align-items:start}
+.cn-stage{position:relative;padding:clamp(24px,3vw,48px);border-radius:var(--r-lg);background:var(--depth);perspective:1800px}
+.cn-stage .cert-fit{border-radius:var(--r-sm);box-shadow:0 30px 60px -30px rgba(37,18,55,.45),0 2px 6px rgba(37,18,55,.08);transition:transform .6s var(--e-out-strong);transform-style:preserve-3d}
+.cn-stage .cert-fit{animation:cn-in 1s var(--e-out-strong) both}
+@keyframes cn-in{from{opacity:0;transform:translateY(24px) rotateX(8deg)}to{opacity:1;transform:none}}
+.cn-zoom{position:absolute;right:16px;top:16px;z-index:2}
+.cn-panel{position:sticky;top:112px;display:flex;flex-direction:column;gap:24px;padding:28px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8)}
+.cn-ok{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--violet-wash)}
+.cn-ok .cn-chip-ic{flex:none}
+.cn-ok b{display:block;font-size:16px;line-height:24px;font-weight:600}
+.cn-ok span{display:block;color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-panel .cn-h{margin-top:12px;font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.cn-panel dl{display:grid;gap:0;border-top:1px solid var(--ink-8)}
+.cn-panel dl > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--ink-8);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-panel dt{color:var(--ink-48)}
+.cn-panel dd{display:flex;align-items:center;gap:8px;color:var(--ink);overflow-wrap:anywhere}
+.cn-panel dd a{color:var(--brand);text-decoration:underline;text-decoration-color:var(--ink-16);text-underline-offset:3px}
+.cn-copy{flex:none;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:var(--r-sm);background:var(--ink-4);color:var(--ink-64);cursor:pointer;transition:background-color .3s,color .3s}
+.cn-copy:hover{background:var(--light-blue);color:var(--brand)}
+.cn-copy svg{width:14px;height:14px}
+.cn-acts{display:grid;gap:8px}
+.cn-acts .btn{width:100%;gap:10px}
+.cn-acts .btn svg{width:16px;height:16px}
+.cn-share{display:flex;align-items:center;gap:8px;padding-top:4px}
+.cn-share > span{margin-right:auto;color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-soc{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink-4);color:var(--ink);transition:background-color .3s,color .3s}
+.cn-soc:hover{background:var(--brand);color:#fff}
+.cn-soc svg{width:16px;height:16px}
+.cn-li{display:flex;align-items:center;gap:10px;color:var(--brand);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-li svg{width:16px;height:16px;flex:none}
+.cn-li:hover span{text-decoration:underline;text-underline-offset:3px}
+
+/* Toast */
+.cn-toast{position:fixed;left:50%;bottom:24px;z-index:150;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--r-md);background:var(--deep);color:#fff;translate:-50% 24px;opacity:0;pointer-events:none;transition:opacity .3s,translate .45s var(--e-out-strong);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-toast.on{opacity:1;translate:-50% 0}
+.cn-toast svg{width:16px;height:16px;color:var(--flute)}
+
+/* Certificate = the issued image (A4 landscape, ~1.414) shown as-is */
+.cert-fit{position:relative;aspect-ratio:1121/793;overflow:hidden;background:#fff}
+.cert-fit img{width:100%;height:100%;object-fit:contain}
+
+/* Print = the certificate only (Tải PDF uses the browser's Save as PDF until Tech wires the real file) */
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body *{visibility:hidden}
+  .cn-print,.cn-print *{visibility:visible}
+  .cn-print{position:fixed;left:0;top:0;width:297mm !important;height:210mm;aspect-ratio:auto;box-shadow:none !important;animation:none !important}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .cn-search{grid-template-columns:minmax(0,1fr)}
+  .cn-art{max-width:560px;width:100%;margin:8px auto 0}
+  .cn-cv{grid-template-columns:minmax(0,1fr)}
+  .cn-panel{position:static}
+  .cn-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .cn-lead{font-size:16px;line-height:24px;margin-bottom:28px}
+  .cn-modes .tab{padding:8px 16px}
+  .cn-feats,.cn-cards{grid-template-columns:minmax(0,1fr)}
+  .cn-row{grid-template-columns:40px minmax(0,1fr) auto;gap:14px;padding:16px 0}
+  .cn-av{width:40px;height:40px}
+  .cn-row h3{font-size:16px;line-height:24px;font-weight:600;letter-spacing:0}
+  .cn-row-tags{display:none}
+  .cn-prof{flex-direction:column;align-items:flex-start;gap:20px;padding:28px 24px}
+  .cn-prof .cn-av{width:64px;height:64px;font-size:20px;line-height:26px;letter-spacing:-.02em}
+  .cn-sec-h{margin:40px 0 20px}
+  .cn-stage{padding:12px}
+  .cn-panel{padding:20px}
+  .cn-panel dl > div{grid-template-columns:104px minmax(0,1fr)}
+  .cn-empty h2{font-size:20px;line-height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cn-head > *,.cn-art,.cn-feats .feat{opacity:1;translate:0 0}
+  .cn-art .a2,.cn-stage .cert-fit{animation:none}
+}
+.cn-chip .cn-chip-ic,.cn-ok .cn-chip-ic{display:grid;place-items:center;flex:none;color:#fff}
+.cn-chip .cn-chip-ic svg,.cn-ok .cn-chip-ic svg{width:22px;height:22px}

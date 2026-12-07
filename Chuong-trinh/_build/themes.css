@@ -1,0 +1,122 @@
+
+/* =====================================================================
+   SUB-BRAND THEMES (2026-11-13) - one programme page = one sub-brand palette.
+   build.py sets <body class="theme-…"> per programme (PSO MBA keeps the PSO master palette).
+   The palette is scoped to the programme content (hero, main, mobile CTA bar, video lightbox):
+   the Split Dock header and the footer stay PSO master brand on every page.
+   The header CTA (.hd-cta) is excluded from themed .btn-primary rules: the theme variables are undefined in the header,
+   so the themed background resolved to transparent (user, 2026-11-25).
+   Roles map 1:1 onto the PSO tokens, so every component follows without per-component CSS:
+     --brand  actions + brand surfaces    --deep        dark surfaces
+     --light-blue  hover / interaction    --violet-wash soft surfaces
+     --flute  pattern glow                --periwinkle  secondary accent
+   ===================================================================== */
+
+/* ---------- MBA Talent - Talent brand guide: Navy primary; Red, Electric Blue, Periwinkle secondary; Limestone alt background ---------- */
+body.theme-talent :is(.ahero, main, .pbar, .lbox){
+  --talent-navy:#082963;--talent-red:#ed1c24;--talent-blue:#1348FF;--talent-periwinkle:#a3a9ff;--talent-limestone:#f8efe0;
+  --brand:var(--talent-navy);--deep:var(--talent-navy);
+  /* accents = Talent Red + Electric Blue (user, 2026-11-13); soft hover fills = a light Electric Blue tint */
+  --light-blue:rgba(19,72,255,.1);--violet-wash:var(--talent-limestone);
+  --periwinkle:var(--talent-blue);--flute:var(--talent-blue);
+  /* text in Talent Navy; greys = Navy at the usual ladder opacities */
+  --ink:var(--talent-navy);
+  --ink-88:rgba(8,41,99,.88);--ink-64:rgba(8,41,99,.64);--ink-48:rgba(8,41,99,.48);--ink-32:rgba(8,41,99,.32);
+  --ink-16:rgba(8,41,99,.16);--ink-8:rgba(8,41,99,.08);--ink-4:rgba(8,41,99,.04);
+}
+body.theme-talent main{color:var(--ink)}   /* body text colour is inherited from <body>, which keeps the PSO ink - re-set it inside the content */
+body.theme-talent .ahero-scrim{background:linear-gradient(90deg,rgba(8,41,99,.95) 0%,rgba(8,41,99,.75) 45%,rgba(8,41,99,.25) 100%)}
+body.theme-talent .frame-scrim{background:linear-gradient(90deg,rgba(8,41,99,.95) 0%,rgba(8,41,99,.75) 40%,rgba(8,41,99,.2) 100%)}
+body.theme-talent .statband{background:radial-gradient(110% 90% at 100% 0%,rgba(19,72,255,.6) 0%,rgba(19,72,255,0) 60%),var(--talent-navy)}   /* Navy with an Electric Blue glow */
+/* Talent Red: decorative accents only (bullets, active step) - red text on light fails contrast at body sizes */
+body.theme-talent :is(.card ul.dots li, .phase ul.dots li, .rw-v ul.dots li)::before{background:var(--talent-red)}
+body.theme-talent .step.in::before{background:var(--talent-red)}
+/* icon tiles: Electric Blue with a white icon */
+body.theme-talent :is(.pf-ic, .pt-ic, .feat-ic, .stm-ic, .sj-ic, .cb-strip-q i, .fsteps .ok i){background:var(--talent-blue);color:#fff}
+/* accent phase card (graduation project): Talent Electric Blue */
+body.theme-talent .phase--accent{background:var(--talent-blue)}
+body.theme-talent .phase--accent .phase-dot{color:var(--talent-blue)}
+body.theme-talent .feat:hover .feat-ic{background:var(--talent-navy);color:#fff}
+/* primary button = Talent Red (user, 2026-11-13); hover Electric Blue + white */
+body.theme-talent .btn-primary:not(.hd-cta){background:var(--talent-red);color:#fff;border-color:transparent}
+/* main action hover: Electric Blue + white (the tint is too light behind button text) */
+body.theme-talent :is(.btn-primary, .btn-light):not(.hd-cta):hover{background:var(--talent-blue);color:#fff;border-color:transparent}
+body.theme-talent .on-dark .btn-light:hover{background:var(--talent-blue);color:#fff}
+body.theme-talent .hero-ctas .btn-light{background:var(--talent-red);color:#fff;border-color:transparent}   /* hero CTA in the Talent action colour, like the sidebar/form buttons; hover = Electric Blue above (user, 2026-11-25) */
+/* MBA Talent programme badge + wash tags inside the Talent page */
+body.theme-talent .tag-p-talent{background:var(--talent-red);color:#fff}
+body.theme-talent .tag-wash{background:var(--talent-blue);color:#fff}
+body.theme-talent .card--peri{color:#fff}
+/* form contact icons (hotline, email): Talent Red - the soft hover tint they used is invisible on Navy (user, 2026-11-13) */
+body.theme-talent .coop-contact svg{color:var(--talent-periwinkle)}   /* light icon on the dark form frame; red disappeared on the Navy scrim (user, 2026-11-25) */
+/* Talent pattern (pattern/talent-pattern.js, artwork pattern/pattern 2.svg): Navy chevrons at 14% on light surfaces,
+   Electric Blue at 45% on Navy surfaces; one full-strength Red chevron either way */
+body.theme-talent talent-pattern{--tp-fill:rgba(8,41,99,.14)}   /* a texture behind content: buttons and text stay readable; the red chevron stays full strength */
+body.theme-talent :is(.plan--feat, .card--royal, .cband--royal, .cb-center, .statband, .card--peri, .cb-strip--deep) talent-pattern{--tp-fill:rgba(19,72,255,.45)}
+/* featured plan card: the pattern covers the whole card, not just a corner (user, 2026-11-13) */
+body.theme-talent .plan--feat talent-pattern.pat-corner{width:100%;-webkit-mask:none;mask:none}
+
+/* ---------- PSO Global - gradient Electric Red → Royal Purple on every brand surface ---------- */
+body.theme-global :is(.ahero, main, .pbar, .lbox){
+  --global-red:#F7323F;--global-royal:#4E2A84;
+  --global-grad:linear-gradient(120deg,var(--global-red) 0%,var(--global-royal) 100%);
+}
+body.theme-global :is(.card--royal, .plan--feat, .cband--royal, .cb-center, .statband){background:var(--global-grad)}
+body.theme-global .btn-primary{background-image:var(--global-grad);border-color:transparent}
+body.theme-global .btn-primary:hover{background-image:none}
+body.theme-global .ahero-scrim{background:linear-gradient(90deg,rgba(247,50,63,.9) 0%,rgba(78,42,132,.78) 50%,rgba(78,42,132,.25) 100%)}
+body.theme-global .frame-scrim{background:linear-gradient(90deg,rgba(247,50,63,.9) 0%,rgba(78,42,132,.75) 45%,rgba(78,42,132,.2) 100%)}
+body.theme-global :is(.card ul.dots li, .phase ul.dots li, .rw-v ul.dots li)::before{background:var(--global-red)}
+/* user, 2026-11-13: school cards stay still on hover; the route plane flies right (towards the destination);
+   the PSO Global badge uses the Global gradient */
+@media (hover:hover){
+  body.theme-global .school:hover, body.theme-global .ppanels .school:hover{translate:none;box-shadow:inset 0 0 0 1px var(--ink-8)}
+  body.theme-global .ppanels .school:hover{box-shadow:none}
+  body.theme-global .school:hover .school-img img{scale:1}
+}
+body.theme-global .route-mid svg{scale:-1 1}
+body.theme-global .tag-p-global{background:var(--global-grad);color:#fff}
+/* highlighted figures in the PSO Global gradient (user, 2026-11-26) */
+body.theme-global .fg b{background:var(--global-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-global .fg b small{-webkit-text-fill-color:var(--ink-64)}
+/* next intake in the PSO Global colours (user, 2026-11-26): red→violet wash card, gradient badge, red month label */
+body.theme-global .intake.is-next .intake-c{background:linear-gradient(120deg,#FEE9EB 0%,#EEE5F7 100%)}
+body.theme-global .intake.is-next .intake-c::before{background:#FEE9EB}
+body.theme-global .intake-badge{background:var(--global-grad)}
+body.theme-global .intake.is-next .intake-t b{color:var(--global-red)}
+
+/* ---------- Western MBA - palette from the Western MBA logo (Logo/WMBA.svg): Western Maroon #990033 + Western Purple #4E2D83 (user, 2026-11-13).
+   Maroon is the primary colour: brand surfaces, actions, accents. Purple is secondary (glows, hovers). No PSO pattern in the content. ---------- */
+body.theme-western :is(.ahero, main, .pbar, .lbox){
+  --western-maroon:#990033;--western-purple:#4E2D83;
+  --brand:var(--western-maroon);   /* red is the primary colour (user, 2026-11-13) */
+  --light-blue:rgba(153,0,51,.08);   /* soft hover fills: a light Maroon tint */
+}
+body.theme-western .ahero-scrim{background:linear-gradient(90deg,rgba(153,0,51,.92) 0%,rgba(78,45,131,.72) 50%,rgba(78,45,131,.2) 100%)}
+body.theme-western .msg-quote{background:linear-gradient(135deg,var(--western-maroon) 0%,var(--western-purple) 100%)}   /* leader message card in Western colours, no PSO pattern (user, 2026-11-26) */
+body.theme-western .msg-quote .mark{color:rgba(255,255,255,.55)}
+body.theme-western .frame-scrim{background:linear-gradient(90deg,rgba(153,0,51,.9) 0%,rgba(78,45,131,.75) 45%,rgba(78,45,131,.2) 100%)}
+body.theme-western .statband{background:radial-gradient(110% 90% at 100% 0%,rgba(78,45,131,.85) 0%,rgba(78,45,131,0) 60%),var(--western-maroon)}   /* Maroon with a Purple glow - red leads (user, 2026-11-13) */
+body.theme-western :is(.card ul.dots li, .phase ul.dots li, .rw-v ul.dots li)::before{background:var(--western-maroon)}
+body.theme-western .phase--accent ul.dots li::before{background:#fff}
+body.theme-western .step.in::before{background:var(--western-maroon)}
+/* icon tiles: Maroon tint with a Maroon icon */
+body.theme-western :is(.pf-ic, .pt-ic, .feat-ic, .stm-ic, .sj-ic, .cb-strip-q i){background:rgba(153,0,51,.08);color:var(--western-maroon)}
+/* primary button = Western Maroon; hover Western Purple */
+body.theme-western .btn-primary:not(.hd-cta){background:var(--western-maroon);color:#fff;border-color:transparent}
+body.theme-western :is(.btn-primary, .btn-light):not(.hd-cta):hover{background:var(--western-purple);color:#fff;border-color:transparent}
+body.theme-western .on-dark .btn-light:hover{background:var(--western-purple);color:#fff}   /* maroon surfaces: purple hover stays visible */
+body.theme-western .coop-contact svg{color:var(--light-88)}   /* light icon on the dark form frame; Maroon disappeared on the Maroon scrim (user, 2026-11-25) */
+
+@media (max-width:720px){
+  body.theme-talent .ahero-scrim{background:linear-gradient(180deg,rgba(8,41,99,.9) 0%,rgba(8,41,99,.82) 60%,rgba(8,41,99,.6) 100%)}
+  body.theme-western .ahero-scrim{background:linear-gradient(180deg,rgba(153,0,51,.88) 0%,rgba(78,45,131,.85) 60%,rgba(78,45,131,.65) 100%)}
+  body.theme-global .ahero-scrim{background:linear-gradient(180deg,rgba(247,50,63,.88) 0%,rgba(78,42,132,.85) 60%,rgba(78,42,132,.65) 100%)}
+}
+
+/* C2 Fluted Deep strip on sub-brand pages: no PSO pattern in the content - the theme gradient instead (2026-11-27) */
+body.theme-western .cb-strip--deep > .cb-strip-pat,body.theme-global .cb-strip--deep > .cb-strip-pat{display:none}   /* Talent swaps in its own talent-pattern (build.py) */
+body.theme-western .cb-strip--deep{background:linear-gradient(90deg,var(--western-maroon) 0%,var(--western-purple) 100%)}
+body.theme-global .cb-strip--deep{background:var(--global-grad)}
+body.theme-talent .cb-strip--deep .cb-strip-q i,body.theme-western .cb-strip--deep .cb-strip-q i{background:var(--light-12);color:#fff}
+body.theme-western .cb-strip:not(.cb-strip--deep) .cb-strip-q i{background:#fff}   /* Capsule: white icon circle on the maroon-tint pill */

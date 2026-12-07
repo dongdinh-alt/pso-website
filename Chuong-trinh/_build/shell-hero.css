@@ -1,0 +1,37 @@
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Placeholder - content or asset still needed from marcom */
+.ph{display:inline-flex;align-items:center;max-width:100%;padding:4px 10px;border-radius:var(--r-sm);border:1px dashed var(--ink-32);background:var(--ink-4);color:var(--ink-64);font-style:normal;text-align:left;font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.on-dark .ph,.ph-light{border-color:var(--light-64);background:var(--light-8);color:var(--light-88)}
+
+/* 1 · HERO - Royal frame + pattern, logo + headline, video stage with a glass caption (Avenir hero) */
+.ahero{position:relative;isolation:isolate;overflow:hidden;margin:8px;border-radius:var(--r-lg);background:var(--brand);color:#fff;padding:clamp(136px,12vw,176px) clamp(12px,1.4vw,16px) clamp(12px,1.4vw,16px)}
+.ahero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.ahero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(78,42,132,.95) 0%,rgba(78,42,132,.75) 45%,rgba(78,42,132,.25) 100%)}
+
+.ahero-head{padding:0 clamp(12px,3vw,48px) clamp(40px,5vw,72px)}
+/* Hero eyebrow - every page names itself above the headline (same on all pages) */
+.ahero-logo{display:block;height:clamp(28px,2.4vw,36px);width:auto;margin-bottom:24px;filter:brightness(0) invert(1);opacity:0;translate:0 12px;transition:opacity .8s var(--e-out-strong),translate .9s var(--e-out-strong)}   /* programme logo, white on the hero */
+.ahero-head.in .ahero-logo{opacity:1;translate:0 0}
+.ahero-eyebrow{margin-bottom:20px;opacity:0;translate:0 12px;transition:opacity .8s var(--e-out-strong),translate .9s var(--e-out-strong)}
+.ahero-head.in .ahero-eyebrow{opacity:1;translate:0 0}
+.ahero-head h1{font-size:56px;line-height:60px;letter-spacing:-.04em;font-weight:600}
+.ahero-head h1 > span{display:block;opacity:0;translate:0 24px;transition:opacity .9s var(--e-out-strong),translate 1s var(--e-out-strong)}
+.ahero-head.in h1 > span{opacity:1;translate:0 0}
+.ahero-head.in h1 > span + span{transition-delay:.12s}
+/* HERO - Royal frame + pattern, headline + sub, CTA to the form */
+.ahero-sub{margin-top:28px;color:var(--light-88);opacity:0;translate:0 16px;transition:opacity .9s var(--e-out-strong) .25s,translate 1s var(--e-out-strong) .25s;font-size:20px;line-height:28px;letter-spacing:0;font-weight:400}
+.ahero-head.in .ahero-sub{opacity:1;translate:0 0}
+.ahero-head .btn{margin-top:32px}
+.ahero-head h1{}
+
+/* phones: headings step down to the smaller scale step their old clamp() reached (type scale, 2026-11-26) */
+@media (max-width:720px){
+  .ahero-head h1{font-size:36px;line-height:42px;letter-spacing:-.03em}
+  .ahero-sub{font-size:16px;line-height:24px;letter-spacing:0}
+}
+
+/* hero perk with partner logos (PSO Global, user 2026-12-01): the colour vector logos rendered white */
+.perk-logos{display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap;min-height:26px}
+.perk-logos img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.perk-logos img[alt="University of Waikato"]{height:30px}

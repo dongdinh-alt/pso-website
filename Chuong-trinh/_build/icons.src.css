@@ -1,0 +1,25 @@
+
+/* =====================================================================
+   ICONS WITHOUT A TILE (design system, user 2026-11-27: option 04 of design-system/icon-tile-options.html)
+   Feature cards and every small icon tile (sidebar facts, statement, photo list, figure box, ladder row, brand band,
+   subject rows) show the line icon on its own: Royal, 1.5px stroke, no fill, no radius. Loaded last (after themes.css):
+   backgrounds are cleared with !important so no theme / hover tile fill can come back; colours follow the theme accent.
+   ===================================================================== */
+:is(.feat-ic,.pf-ic,.stm-ic,.pt-ic,.sj-ic,.cfig-ic,.lad-base-ic,.lad-goal-ic,.ob-ic){display:flex;align-items:flex-start;justify-content:flex-start;width:auto;height:auto;margin-top:0;border-radius:0;background:none !important;box-shadow:none !important;border:0 !important;color:var(--brand)}
+:is(.feat-ic,.pf-ic,.stm-ic,.pt-ic,.sj-ic,.cfig-ic,.lad-base-ic,.lad-goal-ic,.ob-ic) svg{stroke-width:1.5;transition:translate .4s var(--e-out-strong)}
+.feat-ic svg,.cfig-ic svg{width:32px;height:32px}                 /* card heads */
+.pt-ic svg,.sj-ic svg,.lad-base-ic svg,.lad-goal-ic svg,.ob-ic svg{width:28px;height:28px}
+.stm-ic svg{width:24px;height:24px}
+.pf-ic{margin-top:-1px}.pf-ic svg{width:20px;height:20px}          /* sidebar facts: icon on the first text line */
+.feat-ic,.cfig-ic{margin-bottom:0}
+.cfig-ic,.lad-goal-ic{margin-bottom:4px}
+.stm-r li{grid-template-columns:24px minmax(0,1fr)}
+/* hover: the icon lifts 2px (no fill change) */
+@media (hover:hover){
+  .feat:hover .feat-ic svg,.stm-r li:hover .stm-ic svg{translate:0 -2px}
+  .stm-r li:hover .stm-ic{color:var(--brand)}
+}
+/* sub-brand accents (the theme rules painted tiles; the icon now carries the colour) */
+body.theme-talent :is(.pf-ic,.pt-ic,.feat-ic,.stm-ic,.sj-ic),body.theme-talent .feat:hover .feat-ic{color:var(--talent-blue) !important}   /* the theme's :is() list carries .fsteps .ok i, which outranks a plain list */
+body.theme-western :is(.pf-ic,.pt-ic,.feat-ic,.stm-ic,.sj-ic){color:var(--western-maroon) !important}
+body.theme-acca :is(.pt-ic,.feat-ic,.stm-ic,.pf-ic,.lad-base-ic,.lad-goal-ic){color:var(--acca)}

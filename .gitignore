@@ -1,0 +1,56 @@
+# PSO website - only the site source is tracked (whitelist).
+# Left out on purpose: design-system/, Sitemap/ (internal review pages), briefs, reports,
+# brand files, scratch images and other working files at the project root.
+
+/*
+!/.gitignore
+!/README.md
+
+# site pages
+!/Homepage/
+!/Ve-PSO/
+!/Doi-tac/
+!/Giang-vien/
+!/Lien-he/
+!/Cam-nang/
+!/Cau-chuyen-hoc-vien/
+!/Tin-tuc/
+!/Tieu-diem/
+!/Su-kien/
+!/Chinh-sach-bao-mat/
+!/Dieu-khoan-su-dung/
+!/PSO-Connect/
+!/Vay-hoc-thac-si/
+!/Chuong-trinh/
+!/Chung-chi/
+!/Dao-tao-ngan-han/
+!/Chung-nhan-hoc-vien/
+!/Tim-kiem/
+
+# shared code + assets
+!/search/
+!/shared/
+!/pattern/
+!/Logo/
+!/Partners/
+!/educational partner/
+
+# Homepage: only the page, its redirect and its assets (loose root files are unused exports)
+/Homepage/*.*
+!/Homepage/index.html
+
+# working files inside site folders
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.ai
+*.psd
+*.fig
+test.html
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+.vercel/

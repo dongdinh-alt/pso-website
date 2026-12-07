@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối tác · Viện Khoa học Ứng dụng PSO</title>
+<meta name="description" content="PSO Institute kết nối hai mạng lưới - học thuật và doanh nghiệp.">
+<style>
+@font-face{font-family:"PSO Google Sans Flex";src:url("../pattern/fonts/PSO_GoogleSansFlex-Light.otf") format("opentype");font-weight:300;font-display:swap}
+/* Regular 400 (body, small, lead): PSO file if present, else Google Sans Flex 400 from Google Fonts */
+@font-face{font-family:"PSO Google Sans Flex";font-weight:400;font-display:swap;src:url("../pattern/fonts/PSO_GoogleSansFlex-Regular.otf") format("opentype"),url(https://fonts.gstatic.com/s/googlesansflex/v23/t5sJIQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8Ju1x6sKCyp0l9sI40swNJwInycYAJzz0m7kJ4qFQOJBOjLvDSndo0SKMpKSTzwliVdHAy4bxTDHg_ugnAakp8ub-cNgUqDEIULcjrCO.woff2) format("woff2");unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB} /* vietnamese */
+@font-face{font-family:"PSO Google Sans Flex";font-weight:400;font-display:swap;src:url("../pattern/fonts/PSO_GoogleSansFlex-Regular.otf") format("opentype"),url(https://fonts.gstatic.com/s/googlesansflex/v23/t5sJIQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8Ju1x6sKCyp0l9sI40swNJwInycYAJzz0m7kJ4qFQOJBOjLvDSndo0SKMpKSTzwliVdHAy4bxTDHg_ugnAakp8ub-cJgUqDEIULcjrCO.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF} /* latin-ext */
+@font-face{font-family:"PSO Google Sans Flex";font-weight:400;font-display:swap;src:url("../pattern/fonts/PSO_GoogleSansFlex-Regular.otf") format("opentype"),url(https://fonts.gstatic.com/s/googlesansflex/v23/t5sJIQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8Ju1x6sKCyp0l9sI40swNJwInycYAJzz0m7kJ4qFQOJBOjLvDSndo0SKMpKSTzwliVdHAy4bxTDHg_ugnAakp8ub-cxgUqDEIULcjg.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD} /* latin */
+@font-face{font-family:"PSO Google Sans Flex";src:url("../pattern/fonts/PSO_GoogleSansFlex-SemiBold.otf") format("opentype");font-weight:600;font-display:swap}
+@font-face{font-family:"PSO Google Sans Flex";src:url("../pattern/fonts/PSO_GoogleSansFlex-ExtraBold.otf") format("opentype");font-weight:800;font-display:swap}
+
+
+/* ============ Tokens - PSO Royal Paper ============ */
+:root{
+  --canvas:#F8F7FB;--lift:#FFFFFF;--depth:#ECE9F2;
+  --ink:#251237;--deep:#260841;--brand:#4E2A84;--flute:#A570E5;
+  --ink-88:rgba(37,18,55,.88);--ink-64:rgba(37,18,55,.64);--ink-48:rgba(37,18,55,.48);--ink-32:rgba(37,18,55,.32);
+  --ink-16:rgba(37,18,55,.16);--ink-8:rgba(37,18,55,.08);--ink-4:rgba(37,18,55,.04);
+  --light-88:rgba(255,255,255,.88);--light-64:rgba(255,255,255,.64);--light-16:rgba(255,255,255,.16);
+  --light-12:rgba(255,255,255,.12);--light-8:rgba(255,255,255,.08);--light-6:rgba(255,255,255,.06);
+  --light-blue:#DEE5FF;--violet-wash:#EEE5F7;--periwinkle:#7473C0;--error:#F7323F;
+  --f-sans:"PSO Google Sans Flex","Google Sans Flex","Google Sans",system-ui,-apple-system,sans-serif;
+  --r-sm:6px;--r-md:8px;--r-lg:12px;
+  --shadow-nav:rgba(37,18,55,.12) 0 4px 10px 0;
+  --pad:32px;--section:120px;--container:1440px;--topbar:32px;
+  --e-out:cubic-bezier(.25,.46,.45,.94);--e-out-strong:cubic-bezier(.215,.61,.355,1);
+  --e-in-out:cubic-bezier(.645,.045,.355,1);--e-sine:cubic-bezier(.445,.05,.55,.95);--e-dock:cubic-bezier(.65,0,.35,1);--e-curtain:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--canvas);color:var(--ink);font:400 16px/24px var(--f-sans);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+b,strong{font-weight:600}
+ul{list-style:none}
+::selection{background:var(--light-blue);color:var(--ink)}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:#fff;padding:8px 12px;border-radius:var(--r-md)}
+.skip:focus{left:8px}
+
+/* Type - H1–H5 reduced one step */
+.eyebrow{display:block;font-weight:600;font-size:13px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-64)}
+.on-dark .eyebrow{color:var(--light-64)}
+.display{font-size:56px;line-height:60px;letter-spacing:-.04em;font-weight:600}
+.h1{font-size:56px;line-height:60px;letter-spacing:-.04em;font-weight:600}
+.h2{font-size:46px;line-height:54px;letter-spacing:-.035em;font-weight:600}
+.h3{font-size:36px;line-height:42px;letter-spacing:-.03em;font-weight:600}
+.h5{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.h6{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.lead{font-size:20px;line-height:28px}
+.small{font-size:14px;line-height:20px}
+.muted{color:var(--ink-64)}
+
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:var(--r-md);border:1px solid transparent;font-weight:600;font-size:15px;line-height:20px;white-space:nowrap;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.btn-primary{background:var(--brand);color:#fff;border-color:var(--light-8)}
+.btn-primary:hover{background:var(--light-blue);color:var(--ink);border-color:transparent}
+.btn-light{background:#fff;color:var(--brand);border-color:var(--ink-8)}
+.btn-light:hover{background:var(--light-blue);color:var(--ink);border-color:transparent}
+.btn-secondary{background:var(--ink-8);color:var(--ink);border-color:var(--ink-8)}
+.btn-secondary:hover,a:hover > .btn-secondary{background:#fff;border-color:transparent;box-shadow:0 1px 2px rgba(37,18,55,.06),0 2px 6px rgba(37,18,55,.08)}   /* secondary hover = white (user, 2026-11-09) */
+.btn-deep{background:var(--deep);color:#fff;border-color:var(--light-8)}
+.btn-deep:hover{background:var(--brand)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px;line-height:16px;letter-spacing:0;font-weight:600}
+.btn-icon{display:inline-flex;width:0;overflow:hidden;flex:none;transition:width .635s var(--e-in-out)}
+.btn-icon svg{width:16px;height:16px;flex:none;transform:translateX(-2rem);transition:transform .635s var(--e-in-out)}
+.btn:hover .btn-icon{width:24px}
+.btn:hover .btn-icon svg{transform:none}
+/* grouped buttons (2+ side by side): no icon reveal, so hovering never widens a button and shifts its neighbour (user, 2026-11-13) */
+:is(.btn:has(~ .btn), .btn ~ .btn) > .btn-icon{display:none}
+.link{position:relative;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;line-height:20px;padding-bottom:4px;overflow:hidden;white-space:nowrap;color:var(--brand)}
+.link{transition:color .3s}
+.link:hover{color:var(--ink)}
+.on-dark .link,.on-dark .link:hover{color:inherit}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transition:transform .4s linear}
+.link:hover::after{transform:translateX(101%)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.on-dark :focus-visible,.hero :focus-visible{outline-color:#fff}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--r-sm);background:var(--ink-8);color:var(--ink);white-space:nowrap;font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.tag-wash{background:var(--light-blue);color:var(--brand)}
+.tag-glass{background:var(--light-12);color:#fff;border:1px solid var(--light-16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+
+.btn-xs{height:34px;padding:0 12px;font-size:14px;line-height:16px;letter-spacing:0;font-weight:600}
+h1,h2,h3,p,.statement{text-wrap:pretty}
+.section{padding:var(--section) 0}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.head-row > div:first-child{flex:0 1 50%;min-width:min(100%,420px)}
+.head-row .h2{margin-top:16px}
+.head-row > p{color:var(--ink-64)}
+.chip{height:44px;border-radius:var(--r-md);background:#fff;display:grid;place-items:center;padding:6px 10px;box-shadow:inset 0 0 0 1px var(--ink-8)}
+.chip img{max-height:22px;max-width:100%;width:auto;object-fit:contain}
+.chip.mono{color:var(--brand);background:#fff;font-size:15px;line-height:20px;letter-spacing:0;font-weight:600}
+
+/* =====================================================================
+   HEADER v3 - "Split Dock"
+   top of page: one transparent bar - utility top bar (info · certificate · search · lang)
+                above logo + nav, CTA at the end; a soft Deep gradient on the hero keeps it legible
+   on scroll:   the bar morphs into one compact floating glass pill - logo · nav · CTA; the utilities
+                become a full-width Royal Purple strip at the very top that slides down only on scroll-up;
+                smart animate - logo, nav items, utilities and CTA glide + resize from their
+                full-bar positions into the pill (per-element FLIP) while the glass resizes around them
+                while the contents cross-fade
+   nav hover:   sliding pill indicator
+   mega menu:   floating Lift (white) card, clip-path curtain reveal; image + description on the left,
+                one column of links on the right (staggered fade-up, sibling dim); black 70% page overlay
+   ===================================================================== */
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;pointer-events:none}
+.hd > *{pointer-events:auto}
+.hd-row{position:relative;margin:12px 8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"utils utils" "main cta";align-items:center;column-gap:8px;padding:0 12px 0 20px;color:#fff}
+.hd-utils{grid-area:utils;display:flex;justify-content:space-between;align-items:center;gap:16px;height:40px;border-bottom:1px solid var(--light-16);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.hd-utils .info{color:var(--light-64);white-space:nowrap}
+.hd-utils .info a{color:#fff;font-weight:600}
+.hd-utils .tools{display:flex;align-items:center;gap:4px}
+.tool{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:var(--r-md);background:none;cursor:pointer;opacity:.9;transition:background-color .3s,opacity .3s}
+.tool:hover{opacity:1;background:var(--light-12)}
+.tool svg{width:16px;height:16px;flex:none}
+.lang{display:inline-flex;gap:6px;align-items:center;padding:0 10px}
+.lang a{opacity:.6}.lang a[aria-current]{opacity:1;font-weight:600}.lang span{opacity:.35}
+.hd-main{grid-area:main;display:flex;align-items:center;gap:24px;height:68px}
+.hd-cta{grid-area:cta}
+.hd-logo{flex:none}
+.hd-logo img{height:28px;width:auto;filter:brightness(0) invert(1);transition:filter .4s}
+.hd-nav{position:relative;flex:1;display:flex;justify-content:center}
+.hd-nav .menu{position:relative;z-index:1;display:flex;gap:2px}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;background:none;border-radius:var(--r-md);cursor:pointer;white-space:nowrap;font-size:14px;line-height:16px;letter-spacing:0;font-weight:600}
+.chev{width:12px;height:12px;transition:transform .4s var(--e-out-strong)}
+.menu-item.active .chev{transform:rotate(180deg)}
+.dropdown{display:none}
+.hd-pill{position:absolute;top:50%;left:0;height:40px;width:0;margin-top:-20px;border-radius:var(--r-md);background:var(--light-12);opacity:0;transition:left .3s var(--e-out-strong),width .3s var(--e-out-strong),opacity .2s,background-color .3s}
+.hd-nav.pill-on .hd-pill{opacity:1}
+.hd-cta{transition:background-color .3s,color .3s,padding .4s var(--e-in-out)}
+.hd-cta:hover{padding-left:8px;padding-right:8px}
+.hd.is-split .hd-cta:hover{padding-left:4px;padding-right:4px}
+.hd:not(.is-split) .hd-cta{background:#fff;color:var(--brand)}
+.hd:not(.is-split) .hd-cta:hover{background:var(--light-blue);color:var(--ink)}
+.hd-toggle{display:none;width:40px;height:40px;border:0;border-radius:var(--r-md);background:none;cursor:pointer}
+.hd-toggle span{display:block;width:20px;height:1.5px;background:currentColor;margin:5px auto;border-radius:2px;transition:transform .45s var(--e-out-strong)}
+.hd.menu-open .hd-toggle span:first-child{transform:translateY(3.25px) rotate(45deg)}
+.hd.menu-open .hd-toggle span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+
+/* split state - two glass pills; the glass itself lives on two morph layers (.hd-bg) */
+.hd-bg{position:absolute;left:0;top:0;width:0;height:0;border-radius:var(--r-lg);background:rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 12px 40px rgba(37,18,55,.1),inset 0 0 0 1px rgba(255,255,255,.7);opacity:0;pointer-events:none;transition:left .45s var(--e-dock),top .45s var(--e-dock),width .45s var(--e-dock),height .45s var(--e-dock),opacity .3s var(--e-sine),translate .3s var(--e-out-strong)}
+.hd.is-split .hd-bg{opacity:1}
+.hd.no-anim .hd-bg{transition:none}
+.hd-row{z-index:1}
+.hd.is-split .hd-row{width:min(1320px,calc(100% - 32px));margin:12px auto 0;padding:0;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main cta";color:var(--ink)}
+.hd.is-split .hd-main{height:60px;padding:0 10px;gap:16px}
+.hd.is-split .hd-utils{position:fixed;left:0;right:0;top:0;height:36px;margin:0;padding:0 max(16px,calc((100% - 1320px) / 2 + 12px));border:0;background:var(--brand);color:#fff;transform:translateY(-100%);transition:transform .3s var(--e-out-strong)}
+.hd.is-split.utils-on .hd-utils{transform:none}
+.hd-row{transition:margin-top .3s var(--e-out-strong)}
+.hd.is-split.utils-on .hd-row{margin-top:48px}            /* margin, not transform: a transform would trap the fixed strip */
+.hd.is-split.utils-on .hd-bg{translate:0 36px}
+/* the mega hangs off .hd, which already moves down with the row margin when the strip is on - no extra offset */
+.hd-bg.b{display:none}
+.hd.is-split .hd-cta{height:40px;padding:0 16px;margin-right:10px;align-self:center;font-size:14px;line-height:16px;letter-spacing:0;font-weight:600}
+.hd.is-split .hd-logo img{filter:none;height:20px}
+.hd.is-split .menu-btn{height:36px;padding:0 11px}
+.hd.is-split .hd-pill{height:36px;margin-top:-18px;background:var(--ink-4)}
+.hd.is-split .tool:hover{background:var(--light-12)}
+.hd.is-split .hd-nav{justify-content:flex-start}
+
+/* Mega menu */
+.hd-mega{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;width:min(1320px,calc(100% - 32px));clip-path:inset(0 0 100% 0 round 16px);opacity:0;visibility:hidden;transition:opacity .2s var(--e-out),clip-path 0s .2s,visibility 0s .2s}   /* closing: a quick dissolve, no curtain */
+.hd.mega-open .hd-mega{clip-path:inset(0 0 0 0 round 16px);opacity:1;visibility:visible;transition:clip-path .42s var(--e-curtain),opacity 0s,visibility 0s}
+.hd-mega-card{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;background:var(--lift);color:var(--ink);padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.mega-pane{display:none;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,64px)}
+.mega-pane.active{display:grid}
+.mega-feat{grid-column:1;grid-row:1 / span 2;position:relative;display:block;border-radius:var(--r-lg);overflow:hidden;min-height:340px;opacity:0;transition:opacity 0s .2s}   /* closing: content stays until the menu has dissolved */
+.mega-col{grid-column:2;align-self:start;display:flex;flex-direction:column}
+.mega-col:first-child{padding-top:16px}
+.hd.mega-open .mega-feat{opacity:1;transition:opacity .36s .08s}
+.mega-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.15;transition:scale 0s .2s}
+.hd.mega-open .mega-feat img{transition:scale .85s var(--e-curtain)}
+.hd.mega-open .mega-feat img{scale:1}
+.mega-feat .glass{color:#fff;position:absolute;left:16px;right:16px;bottom:16px;padding:18px 20px;border-radius:var(--r-md);background:var(--light-12);border:1px solid var(--light-16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:opacity .16s}
+.mega-feat .glass.swap{opacity:0}
+.mega-feat .glass b{display:block;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.mega-feat .glass .mf-desc{display:block;margin-top:6px;color:var(--light-88);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.mega-col a{display:block;opacity:0;translate:0 16px;transition:opacity 0s .2s,translate 0s .2s,color .3s,padding .35s var(--e-out-strong),filter .2s}
+.hd.mega-open .mega-pane.active .mega-col a{opacity:1;translate:0 0;transition:opacity .3s var(--e-out-strong) calc(.1s + var(--k,0) * 28ms),translate .36s var(--e-out-strong) calc(.1s + var(--k,0) * 28ms),color .3s,padding .35s var(--e-out-strong),filter .2s}
+.mega-col a.big{padding:10px 0;border-bottom:1px solid var(--ink-8);color:var(--ink);font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.mega-col a.big:hover{color:var(--brand);padding-left:8px}
+.mega-col a.sub{font-size:14px;line-height:20px;padding:6px 0 6px 16px;color:var(--ink-64)}
+.mega-col a.sub:hover{color:var(--brand);padding-left:24px}
+.mega-pane:has(.mega-col a:hover) .mega-col a:not(:hover){filter:opacity(.35)}
+.nav-overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .2s var(--e-out),visibility 0s .2s}   /* fades out with the dissolving mega menu */
+.nav-overlay.show{opacity:1;visibility:visible;transition:opacity .6s}
+
+/* Mobile sheet - circular clip-path reveal, staggered slide-up items */
+.hd-sheet{position:fixed;inset:0;z-index:58;background:var(--brand);color:#fff;padding:96px 20px 32px;overflow:auto;clip-path:circle(0 at calc(100% - 40px) 40px);visibility:hidden;transition:clip-path .45s var(--e-dock),visibility 0s .45s}
+.hd-sheet.open{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible;transition:clip-path .5s var(--e-dock),visibility 0s}
+.hd-sheet .menu{display:flex;flex-direction:column}
+.hd-sheet .menu-item{opacity:0;translate:0 24px;transition:opacity .3s,translate .3s}
+.hd-sheet.open .menu-item{opacity:1;translate:0 0;transition:opacity .36s var(--e-out-strong) calc(.15s + var(--k) * 36ms),translate .42s var(--e-out-strong) calc(.15s + var(--k) * 36ms)}
+.hd-sheet .menu-btn{width:100%;justify-content:space-between;height:60px;padding:0;border-bottom:1px solid var(--light-16);border-radius:0;color:#fff;font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.hd-sheet .menu-item.open .dropdown{display:block;padding:8px 0 14px}
+.hd-sheet .menu-item.open .chev{transform:rotate(180deg)}
+.hd-sheet .dropdown a{display:block;padding:8px 0;color:var(--light-88);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
+.hd-sheet .dropdown .dd-sub{padding-left:14px;color:var(--light-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.sheet-foot{margin-top:28px;display:flex;flex-direction:column;gap:12px;color:var(--light-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.sheet-foot .btn{align-self:flex-start}
+
+/* Partner marquee - label on top, two counter-scrolling rows of full-colour logos */
+.partners{padding-top:56px;text-align:center}
+.partners .lb{color:var(--ink-64);margin-bottom:28px;font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee + .marquee{margin-top:20px}
+.marquee-track{display:flex;align-items:center;gap:64px;width:max-content;animation:marquee 60s linear infinite}
+.marquee.rev .marquee-track{animation-direction:reverse}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee img{height:30px;width:auto;max-width:130px;object-fit:contain}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* Footer - dark with pattern */
+.footer-bottom a:hover{color:#fff}
+.footer{position:relative;overflow:hidden;margin:8px;border-radius:var(--r-lg);background:var(--deep);color:#fff;padding:88px 0 28px}
+.footer-pat{position:absolute;right:0;bottom:0;width:46%;height:100%;-webkit-mask:linear-gradient(270deg,#000 30%,transparent),linear-gradient(0deg,#000 40%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(270deg,#000 30%,transparent) intersect,linear-gradient(0deg,#000 40%,transparent);opacity:.9}
+.footer .wrap{position:relative}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:64px}
+.footer-logo{height:34px;width:auto;filter:brightness(0) invert(1)}
+.contact{margin-top:28px;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:20px;color:var(--light-64);max-width:360px}
+.c-row{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start}
+.c-ic{display:block;color:var(--periwinkle);padding-top:1px}
+.c-ic svg{display:block;width:18px;height:18px}
+.contact b{display:block;color:#fff;font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.contact a{color:#fff;font-weight:600}
+.footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.footer h4{color:var(--light-64);margin-bottom:14px;font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.footer ul{display:flex;flex-direction:column;gap:9px}
+.footer ul a{color:var(--light-88);transition:color .3s,opacity .4s linear;font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.footer ul:hover a{opacity:.5}
+.footer ul a:hover{opacity:1;color:#fff}
+.socials{display:flex;gap:8px;margin-top:28px}
+.socials a{width:40px;height:40px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--light-8);color:var(--light-88);transition:background-color .3s,color .3s}
+.socials a:hover{background:#fff;color:var(--brand)}
+.socials svg{width:18px;height:18px}
+.footer-bottom{margin-top:72px;padding-top:20px;border-top:1px solid var(--light-16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--light-64);font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+/* Motion */
+.fade{opacity:0;transition:opacity .6s var(--e-out)}
+.fade.in{opacity:1}
+.d2{transition-delay:.1s}.d3{transition-delay:.2s}
+
+/* =====================================================================
+   VỀ PSO - layout after Avenir "About B", skinned with PSO Royal Paper
+   ===================================================================== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Placeholder - content or asset still needed from marcom */
+.ph{display:inline-flex;align-items:center;max-width:100%;padding:4px 10px;border-radius:var(--r-sm);border:1px dashed var(--ink-32);background:var(--ink-4);color:var(--ink-64);font-style:normal;text-align:left;font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.on-dark .ph,.ph-light{border-color:var(--light-64);background:var(--light-8);color:var(--light-88)}
+
+/* 1 · HERO - Royal frame + pattern, logo + headline, video stage with a glass caption (Avenir hero) */
+.ahero{position:relative;isolation:isolate;overflow:hidden;margin:8px;border-radius:var(--r-lg);background:var(--brand);color:#fff;padding:clamp(136px,12vw,176px) clamp(12px,1.4vw,16px) clamp(12px,1.4vw,16px)}
+.ahero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.ahero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(78,42,132,.95) 0%,rgba(78,42,132,.75) 45%,rgba(78,42,132,.25) 100%)}
+@media (min-width:1081px){ .ahero{min-height:720px} #doanh-nghiep{padding-bottom:0} }   /* same hero height on Về PSO and Đối tác */
+.ahero-head{padding:0 clamp(12px,3vw,48px) clamp(40px,5vw,72px)}
+/* Hero eyebrow - every page names itself above the headline (same on all pages) */
+.ahero-eyebrow{margin-bottom:20px;opacity:0;translate:0 12px;transition:opacity .8s var(--e-out-strong),translate .9s var(--e-out-strong)}
+.ahero-head.in .ahero-eyebrow{opacity:1;translate:0 0}
+.ahero-head h1{font-size:56px;line-height:60px;letter-spacing:-.04em;font-weight:600}
+.ahero-head h1 > span{display:block;opacity:0;translate:0 24px;transition:opacity .9s var(--e-out-strong),translate 1s var(--e-out-strong)}
+.ahero-head.in h1 > span{opacity:1;translate:0 0}
+.ahero-head.in h1 > span + span{transition-delay:.12s}
+/* HERO - Royal frame + pattern, headline + sub, CTA to the form */
+.ahero-sub{margin-top:28px;color:var(--light-88);opacity:0;translate:0 16px;transition:opacity .9s var(--e-out-strong) .25s,translate 1s var(--e-out-strong) .25s;font-size:20px;line-height:28px;letter-spacing:0;font-weight:400}
+.ahero-head.in .ahero-sub{opacity:1;translate:0 0}
+.ahero-head .btn{margin-top:32px}
+.ahero-head h1{}
+
+/* ĐỐI TÁC GIÁO DỤC - one split row per partner: photo with a glass logo card, text + stats + website buttons; rows alternate sides */
+.prts{display:flex;flex-direction:column;gap:clamp(56px,7vw,112px)}
+.prt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,112px);align-items:center}
+.prt--flip .prt-media{order:2}
+.prt-media{position:relative;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:var(--depth)}
+.prt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--e-out-strong)}
+.prt-media:hover .prt-img{scale:1.04}
+.prt-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(37,18,55,0) 45%,rgba(37,18,55,.45) 100%);pointer-events:none}
+.certs{display:flex;flex-direction:column;gap:32px}
+.cert-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink-8)}
+.cert{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:32px 32px 8px}
+.cert:first-child{padding-left:0}
+.cert:last-child{padding-right:0}
+.cert + .cert{border-left:1px solid var(--ink-8)}
+.cert-logo{height:64px;display:flex;align-items:center;margin-bottom:8px}
+.cert-logo img{height:60px;max-width:240px;width:auto;object-fit:contain;object-position:left center}
+.cert h4{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.cert p{flex:1;color:var(--ink-64);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
+.cert .link{margin-top:8px}
+.cert .link svg{width:16px;height:16px}
+.prt-txt h3{font-size:46px;line-height:54px;letter-spacing:-.035em;font-weight:600}
+.prt-line{margin-top:14px;color:var(--brand);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.prt-desc{margin-top:20px;color:var(--ink-64);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
+.prt-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid var(--ink-8)}
+.pstat b{display:block;color:var(--ink);font-size:56px;line-height:60px;letter-spacing:-.04em;font-weight:600}
+.pstat span{display:block;margin-top:10px;color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.prt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.prt-btns .btn svg{width:16px;height:16px;margin-left:6px;transition:translate .35s var(--e-out-strong)}
+.prt-btns .btn:hover svg{translate:2px -2px}
+
+/* ĐỐI TÁC DOANH NGHIỆP - logo wall + testimonials bento */
+.dn-sub{color:var(--ink-64)}
+.wall{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.wall > span{aspect-ratio:3/2;border-radius:var(--r-md);display:grid;place-items:center;padding:14px 16px;transition:background-color .3s var(--e-sine)}
+.wall img{max-height:34px;max-width:100%;width:auto;object-fit:contain;transition:scale .4s var(--e-sine)}
+@media (hover:hover){ .wall > span:hover img{scale:1.08} }
+.testi{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:16px;margin-top:16px}
+.tcard{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(24px,2.6vw,40px);border-radius:var(--r-lg);background:var(--ink-4)}
+.tcard--feat{grid-row:span 2}
+.tcard-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sample{padding:4px 10px;border-radius:var(--r-sm);border:1px dashed var(--ink-32);color:var(--ink-64);white-space:nowrap;font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.tcard-logo{height:28px;width:auto;max-width:120px;object-fit:contain;align-self:flex-start}
+.tcard--feat .tcard-logo{height:34px}
+.tcard .mark{display:block;width:32px;height:32px;color:var(--flute);margin-top:28px}
+.tcard blockquote p{margin-top:16px;font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.tcard--feat blockquote p{font-size:46px;line-height:54px;letter-spacing:-.035em;font-weight:600}
+.tcard figcaption{display:flex;align-items:center;gap:14px}
+.tcard figcaption b{display:block;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.tcard figcaption b + span{display:block;margin-top:2px;color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--light-blue);color:var(--brand);display:grid;place-items:center;flex:none;font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.tcard figcaption .ph{margin-top:4px}
+.tcard .mark{margin-top:24px}
+
+/* HỢP TÁC - homepage option 2 "framed reveal": the frame grows from a small card to full width while pinned,
+   then the info + form slide in from both edges; scrim is Royal Purple */
+.fsec{position:relative;height:185vh}
+.fstage{position:sticky;top:0;height:100vh;min-height:680px;padding:84px 0 12px;display:flex}
+.fstage > .wrap{flex:1;display:flex;width:100%}
+.frame{position:relative;flex:1;overflow:hidden;border-radius:var(--r-lg);clip-path:inset(var(--ct,0%) var(--cs,0%) var(--cb,0%) var(--cs,0%) round 12px);background:var(--deep)}
+.frame-img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;transform:translateY(var(--py,0%)) scale(var(--fs,1))}
+.frame-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(78,42,132,.95) 0%,rgba(78,42,132,.75) 40%,rgba(78,42,132,.2) 100%);opacity:var(--so,1)}
+.frame-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(16px,3vh,40px) clamp(24px,4vw,56px)}
+.finfo{display:flex;flex-direction:column;gap:48px;color:#fff;transform:translateX(var(--ix,0%));opacity:var(--io,1)}
+.finfo .h2{}
+.fsec .form{transform:translateX(var(--fx,0%));opacity:var(--io,1)}
+.coop-contact{display:flex;flex-direction:column;gap:14px}
+.coop-contact a{display:flex;align-items:center;gap:12px;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.coop-contact svg{width:20px;height:20px;flex:none;color:var(--light-blue)}
+.coop-contact .lb{color:var(--light-64);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.form{background:var(--lift);border-radius:var(--r-lg);padding:24px 28px;box-shadow:0 4px 80px rgba(37,18,55,.08);display:flex;flex-direction:column;gap:14px}
+.form-fields{display:flex;flex-direction:column;gap:12px}
+.form h3{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.input{width:100%;height:48px;padding:0 16px;border-radius:var(--r-md);border:1px solid transparent;background:var(--depth);color:var(--ink);font:inherit;outline:none;transition:border-color .2s;appearance:none;font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
+textarea.input{height:auto;min-height:96px;padding:10px 16px;resize:vertical;line-height:24px}
+.input::placeholder{color:var(--ink-48)}
+.input:focus{border-color:var(--ink-32)}
+select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23260841' stroke-width='1.5'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.input.err{border-color:var(--error)}
+.form .btn{width:100%;height:46px;margin-top:4px}
+.form-done{display:none;text-align:center;padding:48px 8px}
+.form-done p{margin-top:8px;color:var(--ink-64)}
+.form.sent .form-fields{display:none}
+.form.sent .form-done{display:block}
+
+/* ============ Responsive ============ */
+@media (max-width:1240px){ .menu-btn,.hd.is-split .menu-btn{padding:0 8px;font-size:14px;line-height:16px;letter-spacing:0;font-weight:600} .hd-main{gap:12px} }
+@media (max-width:1080px){
+  .prt{grid-template-columns:1fr}
+  .prt--flip .prt-media{order:0}
+  .cert-row{grid-template-columns:1fr}
+  .cert{padding:28px 0}
+  .cert + .cert{border-left:0;border-top:1px solid var(--ink-8)}
+  .wall{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .testi{grid-template-columns:1fr}
+  .tcard--feat{grid-row:auto}
+  .fsec{height:auto}
+  .fstage{position:static;height:auto;min-height:0;padding:0 0 var(--section)}
+  .frame{clip-path:none}
+  .frame-in{grid-template-columns:1fr;padding:clamp(24px,4vw,40px)}
+  .hd-nav{display:none}
+  .hd-toggle{display:block;margin-left:auto}
+  .hd-mega,.nav-overlay{display:none}
+  .footer-top{grid-template-columns:1fr;gap:48px}
+}
+@media (max-width:720px){
+        .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .frame-in{padding:20px}
+  :root{--pad:16px;--section:80px}
+  .hd.is-split .hd-row{width:calc(100% - 16px);margin-top:8px;grid-template-columns:1fr;grid-template-areas:"main"}
+  .hd-bg.b{display:none}
+  .hd-utils,.hd-cta{display:none}
+  .ahero{padding-top:104px}
+  .ahero-scrim{background:linear-gradient(180deg,rgba(78,42,132,.9) 0%,rgba(78,42,132,.82) 60%,rgba(78,42,132,.6) 100%)}   /* text spans the full width on phones */
+  .footer{margin:0;border-radius:0;padding-top:64px}
+  .footer-links{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .footer-pat{width:80%;height:50%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ahero-sub{opacity:1;translate:0 0}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important}
+  .fade{opacity:1}
+  .ahero-head h1 > span{opacity:1;translate:0 0}
+  .ahero-eyebrow{opacity:1;translate:0 0}
+}
+
+/* phones: headings step down to the smaller scale step their old clamp() reached (type scale, 2026-11-26) */
+@media (max-width:720px){
+  .display{font-size:36px;line-height:42px;letter-spacing:-.03em}
+  .h1{font-size:36px;line-height:42px;letter-spacing:-.03em}
+  .h2{font-size:28px;line-height:34px;letter-spacing:-.025em}
+  .h3{font-size:24px;line-height:30px;letter-spacing:-.02em}
+  .h5{font-size:20px;line-height:26px;letter-spacing:-.02em}
+  .ahero-head h1{font-size:36px;line-height:42px;letter-spacing:-.03em}
+  .ahero-sub{font-size:16px;line-height:24px;letter-spacing:0}
+  .prt-txt h3{font-size:28px;line-height:34px;letter-spacing:-.025em}
+  .pstat b{font-size:36px;line-height:42px;letter-spacing:-.03em}
+  .tcard blockquote p{font-size:20px;line-height:26px;letter-spacing:-.02em}
+  .tcard--feat blockquote p{font-size:28px;line-height:34px;letter-spacing:-.025em}
+}
+
+.req{color:var(--error)}   /* required-field star (consistency sweep, 2026-12-04) */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+<header class="hd" id="siteHeader">
+  <span class="hd-bg a" aria-hidden="true"></span><span class="hd-bg b" aria-hidden="true"></span>
+  <div class="hd-row" id="hdRow">
+    <div class="hd-utils" id="hdUtils">
+      <span class="info">Viện Khoa học Ứng dụng PSO · <a href="tel:0902893823">Hotline 0902 893 823</a></span>
+      <span class="tools">
+        <a class="tool" href="../Chung-nhan-hoc-vien/index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="9" rx="1.3"/><path d="M4 5.5h5M4 8h3"/><circle cx="11.2" cy="8.6" r="1.7"/><path d="m10.2 10 -.5 3.7 1.5-.9 1.5.9-.5-3.7"/></svg><span class="cert-label">Chứng nhận học viên</span></a>
+        <button class="tool" type="button" aria-label="Tìm kiếm" title="Tìm kiếm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button>
+        <span class="lang"><a href="https://pso.edu.vn/" aria-current="true">VN</a><span>|</span><a href="https://pso.edu.vn/en/" lang="en">EN</a></span>
+      </span>
+    </div>
+    <div class="hd-main" id="hdMain">
+      <a class="hd-logo" href="../Homepage/index.html" aria-label="Viện PSO - trang chủ"><img src="../Logo/PSO.svg" alt="PSO Institute of Applied Science"></a>
+      <nav class="hd-nav" id="hdNav" aria-label="Điều hướng chính">
+        <ul class="menu" id="menu">
+      <li class="menu-item"><button class="menu-btn" aria-expanded="false" aria-controls="dd0">Thạc sĩ<svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dropdown" id="dd0"><li><a href="../Chuong-trinh/MBA-Talent/index.html">MBA Talent</a></li><li><a href="../Chuong-trinh/PSO-MBA/index.html">PSO MBA</a></li><li><a href="../Chuong-trinh/PSO-Global/index.html">PSO Global</a></li><li><a href="../Chuong-trinh/Western-MBA/index.html">Western MBA</a></li><li><a href="../Vay-hoc-thac-si/index.html">Vay học thạc sĩ</a></li></ul></li>
+      <li class="menu-item"><button class="menu-btn" aria-expanded="false" aria-controls="dd1">Đào tạo ngắn hạn<svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dropdown" id="dd1"><li><a href="../Dao-tao-ngan-han/CEO-MasterClass/index.html">CEO MasterClass</a></li><li><a href="../Dao-tao-ngan-han/AI-Transformation/index.html">AI Transformation for Business Leaders</a></li><li><a href="../Dao-tao-ngan-han/AI-Mastery-for-Work/index.html">AI Mastery for Work</a></li></ul></li>
+      <li class="menu-item"><button class="menu-btn" aria-expanded="false" aria-controls="dd2">PSO Professional Certificate<svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dropdown" id="dd2"><li><a href="../Chung-chi/ACEEP/index.html">ACEEP</a></li><li><a href="../Chung-chi/ACCA/index.html">ACCA</a><a class="dd-sub" href="../Chung-chi/ACCA-Applied-Knowledge/index.html">Applied Knowledge</a><a class="dd-sub" href="../Chung-chi/ACCA-Applied-Skills/index.html">Applied Skills</a></li><li><a href="../Chung-chi/CIM/index.html">CIM</a><a class="dd-sub" href="../Chung-chi/CIM-Level-4/index.html">Level 4</a></li><li><a href="../Chung-chi/CIMA/index.html">CIMA</a><a class="dd-sub" href="../Chung-chi/CIMA-CGMA/index.html">CGMA</a></li></ul></li>
+      <li class="menu-item"><button class="menu-btn" aria-expanded="false" aria-controls="dd3">Cộng đồng<svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dropdown" id="dd3"><li><a href="../Tieu-diem/index.html">PSO Insight</a></li><li><a href="../PSO-Connect/index.html">PSO Connect</a></li><li><a href="../Su-kien/index.html">Sự kiện</a></li><li><a href="../Tin-tuc/index.html">Tin tức</a></li><li><a href="../Cau-chuyen-hoc-vien/index.html">Câu chuyện cảm hứng</a></li><li><a href="../Cam-nang/index.html">Cẩm nang học thạc sĩ</a></li></ul></li>
+      <li class="menu-item"><button class="menu-btn" aria-expanded="false" aria-controls="dd4">Về PSO<svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="dropdown" id="dd4"><li><a href="../Ve-PSO/index.html">Về PSO</a></li><li><a href="index.html" aria-current="page">Đối tác</a></li><li><a href="../Giang-vien/index.html">Giảng viên &amp; Chuyên gia</a></li><li><a href="../Lien-he/index.html">Liên hệ</a></li></ul></li>
+        </ul>
+        <span class="hd-pill" aria-hidden="true"></span>
+      </nav>
+      <button class="hd-toggle" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <a class="btn btn-primary hd-cta" id="hdCta" href="../Homepage/index.html#tu-van"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Đăng ký tư vấn</a>
+  </div>
+  <div class="hd-mega" id="mega" aria-hidden="true">
+    <div class="hd-mega-card">
+      <div class="mega-inner">
+        <div class="mega-pane active" data-i="0"><div class="mega-col"><a class="big" href="../Chuong-trinh/MBA-Talent/index.html" data-title="MBA Talent" data-desc="Chương trình học bổng MBA thường niên do Viện ISB và Đại học Western Sydney khởi xướng, trao cơ hội thành công cho những tài năng trẻ.">MBA Talent</a><a class="big" href="../Chuong-trinh/PSO-MBA/index.html" data-title="PSO MBA" data-desc="Mô hình đào tạo nhà quản lý trẻ, chứng nhận bởi Đại học Western Sydney – #1 đại học ảnh hưởng toàn cầu. 2 năm, On-campus &amp; Online.">PSO MBA</a><a class="big" href="../Chuong-trinh/PSO-Global/index.html" data-title="PSO Global" data-desc="Chương trình du học thạc sĩ cùng PSO, mở rộng góc nhìn quốc tế cho nhà quản lý.">PSO Global</a><a class="big" href="../Chuong-trinh/Western-MBA/index.html" data-title="Western MBA" data-desc="Bệ phóng sự nghiệp dành cho các quản lý cấp trung với lịch trình linh hoạt.">Western MBA</a></div><div class="mega-col"><a class="big" href="../Vay-hoc-thac-si/index.html" data-title="Vay học thạc sĩ" data-desc="Giải pháp tài chính giúp bạn chủ động chi phí khi theo học chương trình thạc sĩ.">Vay học thạc sĩ</a></div><a class="mega-feat" href="../Homepage/index.html#chuong-trinh"><img src="../Homepage/assets/option-2/mentoring.webp" alt="" loading="lazy"><span class="glass"><b>Chương trình Thạc sĩ</b><span class="mf-desc">Bằng thạc sĩ quốc tế cho người đi làm, học tại Việt Nam hoặc du học.</span></span></a></div>
+        <div class="mega-pane" data-i="1"><div class="mega-col"><a class="big" href="../Dao-tao-ngan-han/CEO-MasterClass/index.html" data-title="CEO MasterClass" data-desc="Lãnh đạo thực tiễn, tạo tăng trưởng bền vững: 12 buổi Online &amp; Offline, lớp học như một hội đồng BOD phản biện chiến lược. Khai giảng 06/03/2027.">CEO MasterClass</a><a class="big" href="../Dao-tao-ngan-han/AI-Transformation/index.html" data-title="AI Transformation for Business Leaders" data-desc="Vận hành AI trong doanh nghiệp: rời lớp với lộ trình AI Operating Model ra kết quả thực trong 90 ngày.">AI Transformation for Business Leaders</a></div><div class="mega-col"><a class="big" href="../Dao-tao-ngan-han/AI-Mastery-for-Work/index.html" data-title="AI Mastery for Work" data-desc="Ứng dụng AI tự động hóa công việc: xây AI workflow cho công việc thật trong 12 giờ học, 2 tuần.">AI Mastery for Work</a></div><a class="mega-feat" href="../Homepage/index.html#chuong-trinh"><img src="../Homepage/assets/option-2/presenting.avif" alt="" loading="lazy"><span class="glass"><b>Đào tạo ngắn hạn</b><span class="mf-desc">MasterClass và khóa học AI giúp nhà quản lý nâng cấp kỹ năng nhanh.</span></span></a></div>
+        <div class="mega-pane" data-i="2"><div class="mega-col"><a class="big" href="../Chung-chi/ACEEP/index.html" data-title="ACEEP" data-desc="Chương trình Thương mại Điện tử Xuyên Biên giới do Amazon Seller Education Vietnam phát triển, Viện ISB và Viện PSO cấp bằng; học online qua LMS.">ACEEP</a><a class="big" href="../Chung-chi/ACCA/index.html" data-title="ACCA" data-desc="Luyện thi ACCA Qualification (Applied Knowledge, Applied Skills) với lộ trình rõ ràng, bài bản tại Viện PSO – đối tác chính thức của ACCA.">ACCA</a><a class="sub" href="../Chung-chi/ACCA-Applied-Knowledge/index.html" data-title="ACCA · Applied Knowledge" data-desc="Luyện thi ACCA Qualification (Applied Knowledge, Applied Skills) với lộ trình rõ ràng, bài bản tại Viện PSO – đối tác chính thức của ACCA.">Applied Knowledge</a><a class="sub" href="../Chung-chi/ACCA-Applied-Skills/index.html" data-title="ACCA · Applied Skills" data-desc="Luyện thi ACCA Qualification (Applied Knowledge, Applied Skills) với lộ trình rõ ràng, bài bản tại Viện PSO – đối tác chính thức của ACCA.">Applied Skills</a></div><div class="mega-col"><a class="big" href="../Chung-chi/CIM/index.html" data-title="CIM" data-desc="Ôn luyện chứng chỉ marketing quốc tế CIM Level 4 tại TP.HCM, trang bị kiến thức và kỹ năng đạt yêu cầu chứng chỉ.">CIM</a><a class="sub" href="../Chung-chi/CIM-Level-4/index.html" data-title="CIM · Level 4" data-desc="Ôn luyện chứng chỉ marketing quốc tế CIM Level 4 tại TP.HCM, trang bị kiến thức và kỹ năng đạt yêu cầu chứng chỉ.">Level 4</a><a class="big" href="../Chung-chi/CIMA/index.html" data-title="CIMA" data-desc="Chứng chỉ CGMA từ CIMA mang lại lợi thế cho sự nghiệp kế toán và quản lý trong môi trường toàn cầu.">CIMA</a><a class="sub" href="../Chung-chi/CIMA-CGMA/index.html" data-title="CIMA · CGMA" data-desc="Chứng chỉ CGMA từ CIMA mang lại lợi thế cho sự nghiệp kế toán và quản lý trong môi trường toàn cầu.">CGMA</a></div><a class="mega-feat" href="../Homepage/index.html#chuong-trinh"><img src="../Homepage/assets/option-2/writing.avif" alt="" loading="lazy"><span class="glass"><b>PSO Professional Certificate</b><span class="mf-desc">Lộ trình chứng chỉ quốc tế ACEEP, ACCA, CIM và CIMA.</span></span></a></div>
+        <div class="mega-pane" data-i="3"><div class="mega-col"><a class="big" href="../Tieu-diem/index.html" data-title="PSO Insight" data-desc="Góc nhìn, phân tích và bài viết chuyên môn từ chuyên gia PSO.">PSO Insight</a><a class="big" href="../PSO-Connect/index.html" data-title="PSO Connect" data-desc="Các hoạt động kết nối cộng đồng học viên và cựu học viên PSO, như MBA Connect.">PSO Connect</a><a class="big" href="../Su-kien/index.html" data-title="Sự kiện" data-desc="MBA Talk, webinar và hội thảo chuyên đề cùng chuyên gia và doanh nhân.">Sự kiện</a></div><div class="mega-col"><a class="big" href="../Tin-tuc/index.html" data-title="Tin tức" data-desc="Tin tức mới nhất về Viện PSO, các chương trình và học viên.">Tin tức</a><a class="big" href="../Cau-chuyen-hoc-vien/index.html" data-title="Câu chuyện cảm hứng" data-desc="Câu chuyện thật từ học viên và cựu học viên PSO.">Câu chuyện cảm hứng</a><a class="big" href="../Cam-nang/index.html" data-title="Cẩm nang học thạc sĩ" data-desc="Hướng dẫn chọn chương trình, chuẩn bị hồ sơ và lên lộ trình học thạc sĩ.">Cẩm nang học thạc sĩ</a></div><a class="mega-feat" href="../Cau-chuyen-hoc-vien/index.html"><img src="../Homepage/assets/option-2/team.webp" alt="" loading="lazy"><span class="glass"><b>Cộng đồng PSO</b><span class="mf-desc">Kết nối với 2000+ học viên tại nhiều tập đoàn đa quốc gia.</span></span></a></div>
+        <div class="mega-pane" data-i="4"><div class="mega-col"><a class="big" href="../Ve-PSO/index.html" data-title="Về PSO" data-desc="Hệ sinh thái đào tạo sau đại học với phương pháp luận độc quyền Problem Solving in Organisation.">Về PSO</a><a class="big" href="index.html" aria-current="page" data-title="Đối tác" data-desc="Các trường đại học, tổ chức giáo dục quốc tế và 50+ doanh nghiệp đồng hành cùng PSO.">Đối tác</a></div><div class="mega-col"><a class="big" href="../Giang-vien/index.html" data-title="Giảng viên &amp; Chuyên gia" data-desc="100+ chuyên gia đầu ngành và học giả quốc tế giảng dạy tại PSO.">Giảng viên &amp; Chuyên gia</a><a class="big" href="../Lien-he/index.html" data-title="Liên hệ" data-desc="Hotline 0902 893 823 · admission@pso.edu.vn">Liên hệ</a></div><a class="mega-feat" href="#top"><img src="../Homepage/assets/option-2/speaker.avif" alt="" loading="lazy"><span class="glass"><b>Viện Khoa học Ứng dụng PSO</b><span class="mf-desc">Phương pháp luận độc quyền Problem Solving in Organisation.</span></span></a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="hd-sheet" id="hdSheet" aria-hidden="true">
+  <div class="sheet-menu"></div>
+  <div class="sheet-foot">
+    <a class="btn btn-light" href="../Homepage/index.html#tu-van"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Đăng ký tư vấn</a>
+    <a href="../Chung-nhan-hoc-vien/index.html">Chứng nhận học viên</a>
+    <span>Hotline 0902 893 823 · admission@pso.edu.vn</span>
+  </div>
+</div>
+
+
+<!-- ================= HERO ================= -->
+<section class="ahero on-dark" id="top" aria-labelledby="hero-title">
+  <!-- Background: the handshake photo from the homepage form, under a Royal Purple scrim -->
+  <img class="ahero-bg" src="../Homepage/assets/option-2/consult.webp" alt="">
+  <div class="ahero-scrim" aria-hidden="true"></div>
+  <div class="ahero-head" id="heroHead">
+    <span class="eyebrow ahero-eyebrow">Đối tác</span>
+    <h1 id="hero-title"><span>Không ai tự phong mình uy tín.</span> <span>Đối tác chọn hợp tác mới là bằng chứng.</span></h1>
+    <p class="ahero-sub">PSO Institute kết nối hai mạng lưới - học thuật: 3 đại học quốc tế (Western Sydney University, Monash University, University of Waikato) cùng các tổ chức cấp chứng chỉ ACCA, CIM, CIMA; và doanh nghiệp: hơn 50 công ty đã hợp tác tuyển dụng, đào tạo nội bộ và trao học bổng cùng PSO.</p>
+    <a class="btn btn-light" href="#hop-tac">Đề xuất hợp tác</a>
+  </div>
+</section>
+
+<main id="main">
+
+  <!-- ================= ĐỐI TÁC GIÁO DỤC (visual: logo + 1 dòng/trường) ================= -->
+  <section class="section" id="giao-duc" aria-labelledby="gd-title">
+    <div class="wrap">
+      <div class="head-row"><div class="fade"><h2 class="h2" id="gd-title">Đối tác giáo dục</h2></div></div>
+      <!-- One split row per partner (layout: Avenir "structured path" block). Brief line kept verbatim under each name.
+           Descriptions, stats and websites added at the user's request from Wikipedia / the partners' sites (2026-11-03) - marcom to review.
+           Photos: Wikimedia Commons stand-ins, credits hidden on the page at the user's request. CC BY-SA photos legally need a visible credit,
+           so replace them with PSO's or the partners' own photos before launch:
+             StoryBuilder · CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Western_Sydney_University_Science_Building,_Parramatta.jpg
+             Monash Information Technology · CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Woodside_Building_for_Technology_and_Design,_Monash_University,_Clayton_campus.jpg
+             Waikato Wordwizard · CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:Waikato_University_Student_Centre.jpg
+             Tran Trong Nhan · CC BY-SA 1.0 (ISB row) - https://commons.wikimedia.org/wiki/File:Campus_A_of_University_of_Economics_Ho_Chi_Minh_City,_Sep_2022.jpg -->
+      <div class="prts">
+        <article class="prt" id="wsu" aria-labelledby="wsu-t">
+          <div class="prt-media fade">
+            <img class="prt-img" src="assets/wsu.jpg" alt="" loading="lazy">
+          </div>
+          <div class="prt-txt fade d2">
+            <h3 id="wsu-t">Western Sydney University</h3>
+            <p class="prt-line">Western Sydney University (hạng 370 thế giới, QS 2027)</p>
+            <p class="prt-desc">Đại học nghiên cứu công lập đa cơ sở tại khu vực Greater Western Sydney, bang New South Wales, Úc. Western Sydney University là đơn vị cấp bằng thạc sĩ cho chương trình PSO MBA.</p>
+            <div class="prt-stats"><div class="pstat"><b>370</b><span>Hạng thế giới · QS 2027</span></div><div class="pstat"><b>1989</b><span>Năm thành lập</span></div></div>
+            <div class="prt-btns"><a class="btn btn-primary" href="https://www.westernsydney.edu.au/" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </article>
+        <article class="prt prt--flip" id="monash" aria-labelledby="monash-t">
+          <div class="prt-media fade">
+            <img class="prt-img" src="assets/monash.jpg" alt="" loading="lazy">
+          </div>
+          <div class="prt-txt fade d2">
+            <h3 id="monash-t">Monash University</h3>
+            <p class="prt-line">Monash University (hạng 36 thế giới, QS 2026, Group of Eight)</p>
+            <p class="prt-desc">Đại học nghiên cứu công lập tại Melbourne, Úc, thành lập năm 1958 và mang tên Sir John Monash. Monash là thành viên Group of Eight - nhóm 8 đại học nghiên cứu hàng đầu nước Úc, với các cơ sở tại bang Victoria, Malaysia và Indonesia.</p>
+            <div class="prt-stats"><div class="pstat"><b>36</b><span>Hạng thế giới · QS 2026</span></div><div class="pstat"><b>1958</b><span>Năm thành lập</span></div></div>
+            <div class="prt-btns"><a class="btn btn-primary" href="https://www.monash.edu/" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </article>
+        <article class="prt" id="waikato" aria-labelledby="waikato-t">
+          <div class="prt-media fade">
+            <img class="prt-img" src="assets/waikato.jpg" alt="" loading="lazy">
+          </div>
+          <div class="prt-txt fade d2">
+            <h3 id="waikato-t">University of Waikato</h3>
+            <p class="prt-line">University of Waikato (hạng 293 thế giới, top 1.5% toàn cầu, QS 2027)</p>
+            <p class="prt-desc">Đại học nghiên cứu công lập tại Hamilton, New Zealand, thành lập năm 1964 và có thêm cơ sở tại Tauranga. Waikato có thế mạnh về quản trị, khoa học máy tính, trí tuệ nhân tạo và khoa học môi trường; học viên PSO Global có thể tiếp tục chương trình thạc sĩ tại đây.</p>
+            <div class="prt-stats"><div class="pstat"><b>293</b><span>Hạng thế giới · QS 2027</span></div><div class="pstat"><b>1.5%</b><span>Top đại học toàn cầu</span></div></div>
+            <div class="prt-btns"><a class="btn btn-primary" href="https://www.waikato.ac.nz/" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </article>
+        <article class="prt prt--flip" id="isb" aria-labelledby="isb-t">
+          <div class="prt-media fade">
+            <img class="prt-img" src="assets/isb-ueh.jpg" alt="" loading="lazy">
+          </div>
+          <div class="prt-txt fade d2">
+            <h3 id="isb-t">ISB - Đại học Kinh tế TP.HCM (UEH)</h3>
+            <p class="prt-line">ISB (đối tác trong nước, đồng tổ chức PSO MBA &amp; MBA Talent)</p>
+            <p class="prt-desc">ISB là viện đào tạo quốc tế thuộc Đại học Kinh tế TP.HCM (UEH), trường đại học trọng điểm quốc gia thành lập năm 1976. ISB cùng PSO đồng tổ chức hai chương trình PSO MBA và MBA Talent.</p>
+            <div class="prt-stats"><div class="pstat"><b>2</b><span>Chương trình đồng tổ chức</span></div><div class="pstat"><b>1976</b><span>Năm thành lập UEH</span></div></div>
+            <div class="prt-btns"><a class="btn btn-primary" href="https://isb.edu.vn/" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </article>
+        <div class="certs" id="chung-chi" aria-label="ACCA, CIM, CIMA">
+          <div class="cert-row">
+            <div class="cert fade">
+              <div class="cert-logo"><img src="../educational%20partner/14%201-1.svg" alt="ACCA"></div>
+              <h4>ACCA</h4>
+              <p>Hiệp hội Kế toán Công chứng Anh quốc, thành lập năm 1904, là tổ chức kế toán chuyên nghiệp toàn cầu với hơn 750.000 hội viên và học viên tại 180 quốc gia. PSO đào tạo ôn thi văn bằng ACCA.</p>
+              <a class="link" href="https://www.accaglobal.com/" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="cert fade d2">
+              <div class="cert-logo"><img src="../educational%20partner/Frame.svg" alt="CIM - The Chartered Institute of Marketing"></div>
+              <h4>CIM</h4>
+              <p>Viện Marketing Chartered của Vương quốc Anh, thành lập năm 1911, với hơn 30.000 hội viên và trung tâm học tập tại 36 quốc gia. PSO đào tạo ôn thi chứng chỉ CIM.</p>
+              <a class="link" href="https://www.cim.co.uk/" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="cert fade d3">
+              <div class="cert-logo"><img src="../educational%20partner/14%202.svg" alt="AICPA &amp; CIMA"></div>
+              <h4>CIMA</h4>
+              <p>Viện Kế toán Quản trị Chartered của Vương quốc Anh, chuyên đào tạo và cấp chứng chỉ kế toán quản trị cho người làm trong doanh nghiệp; nay thuộc AICPA &amp; CIMA. PSO đào tạo ôn thi chứng chỉ CIMA.</p>
+              <a class="link" href="https://www.aicpa-cima.com/" target="_blank" rel="noopener noreferrer">Tìm hiểu thêm<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ĐỐI TÁC DOANH NGHIỆP (visual: logo wall + testimonials) ================= -->
+  <!-- Brief line reads "- logo wall 50+ doanh nghiệp (…)"; "logo wall" is the visual note, so the page shows the rest of the line. -->
+  <section class="section" id="doanh-nghiep" aria-labelledby="dn-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="fade"><h2 class="h2" id="dn-title">Đối tác doanh nghiệp</h2></div>
+        <p class="dn-sub fade d2">50+ doanh nghiệp (CapitaLand, Samsung, Unilever, Nestlé, Shopee, Vinamilk, Bosch, KFC, Sanofi...).</p>
+      </div>
+      <div class="wall fade" id="wall" role="list" aria-label="Logo doanh nghiệp đối tác"></div>
+
+      <!-- Testimonials: Bosch quote is from the brief (credential). Sanofi and KFC quotes and titles are SAMPLE text written as stand-ins
+           (marked "Nội dung mẫu" on the page) - replace with the real quotes, titles and photos from marcom before launch. -->
+      <div class="testi">
+        <figure class="tcard tcard--feat fade">
+          <blockquote>
+            <img class="tcard-logo" src="../Partners/Asset%2043.svg" alt="Bosch">
+            <svg class="mark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M17 10c-6.1 1.5-10 6.4-10 13v8h11V20h-6c.3-3.7 2.4-6.2 6.3-7.3zM34 10c-6.1 1.5-10 6.4-10 13v8h11V20h-6c.3-3.7 2.4-6.2 6.3-7.3z"/></svg>
+            <p>"Nhân tài giỏi không tự nhiên mà có - họ được đào tạo ra."</p>
+          </blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">QA</span><span><b>Trần Ngọc Quỳnh Anh</b><span>Head of HR Bosch VN</span></span></figcaption>
+        </figure>
+        <figure class="tcard fade d2">
+          <blockquote>
+            <div class="tcard-top"><img class="tcard-logo" src="../Partners/Asset%2016.svg" alt="Sanofi"><span class="sample">Nội dung mẫu</span></div>
+            <svg class="mark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M17 10c-6.1 1.5-10 6.4-10 13v8h11V20h-6c.3-3.7 2.4-6.2 6.3-7.3zM34 10c-6.1 1.5-10 6.4-10 13v8h11V20h-6c.3-3.7 2.4-6.2 6.3-7.3z"/></svg>
+            <p>"Chúng tôi chọn PSO vì chương trình gắn chặt với bài toán thực tế của doanh nghiệp. Nhân sự sau khóa học tự tin hơn khi dẫn dắt dự án và ra quyết định."</p>
+          </blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">QN</span><span><b>Tôn Nữ Quỳnh Như</b><span>Đại diện Nhân sự, Sanofi Việt Nam</span></span></figcaption>
+        </figure>
+        <figure class="tcard fade d3">
+          <blockquote>
+            <div class="tcard-top"><img class="tcard-logo" src="../Partners/Asset%2034.svg" alt="KFC"><span class="sample">Nội dung mẫu</span></div>
+            <svg class="mark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M17 10c-6.1 1.5-10 6.4-10 13v8h11V20h-6c.3-3.7 2.4-6.2 6.3-7.3zM34 10c-6.1 1.5-10 6.4-10 13v8h11V20h-6c.3-3.7 2.4-6.2 6.3-7.3z"/></svg>
+            <p>"Hợp tác cùng PSO giúp đội ngũ quản lý trẻ của chúng tôi có thêm phương pháp giải quyết vấn đề bài bản, áp dụng được ngay vào vận hành hằng ngày."</p>
+          </blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">TT</span><span><b>Võ Thị Thu</b><span>Đại diện Nhân sự, KFC Việt Nam</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA · HỢP TÁC ================= -->
+  <!-- Contacts: admissions hotline/email as stand-ins (user decision) until marcom confirms the partnership email + phone. -->
+  <!-- Layout: homepage option 2 "framed reveal" form (scroll-pinned), with a Royal Purple scrim. -->
+  <section class="fsec" id="hop-tac" aria-labelledby="coop-title">
+    <div class="fstage">
+      <div class="wrap">
+        <div class="frame" id="frame">
+          <img class="frame-img" src="../Homepage/assets/option-2/boardroom.avif" alt="">
+          <div class="frame-scrim"></div>
+          <div class="frame-in">
+            <div class="finfo">
+              <h2 class="h2" id="coop-title">Một chương trình, một học bổng, hoặc một ý tưởng hợp tác đang chờ được bàn tới.</h2>
+              <div class="coop-contact">
+                <span class="lb">Liên hệ hợp tác</span>
+                <a href="tel:0902893823"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0902 893 823</a>
+                <a href="mailto:admission@pso.edu.vn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>admission@pso.edu.vn</a>
+              </div>
+            </div>
+            <form class="form" id="coopForm" novalidate>
+              <div class="form-fields">
+                <h3>Gửi đề xuất hợp tác</h3>
+                <div class="field"><label for="c-org">Tên tổ chức <span class="req">*</span></label><input class="input" id="c-org" placeholder="Nhập tên tổ chức" name="organization" autocomplete="organization" required></div>
+                <div class="field"><label for="c-type">Loại hình hợp tác</label>
+                  <select class="input" id="c-type" name="type">
+                    <option>Giáo dục</option>
+                    <option>Doanh nghiệp</option>
+                    <option>Khác</option>
+                  </select>
+                </div>
+                <div class="field"><label for="c-person">Người liên hệ &amp; chức danh <span class="req">*</span></label><input class="input" id="c-person" placeholder="Nhập người liên hệ & chức danh" name="contact" autocomplete="name" required></div>
+                <div class="field"><label for="c-reach">Email/SĐT <span class="req">*</span></label><input class="input" id="c-reach" placeholder="Nhập email/SĐT" name="reach" autocomplete="email" required></div>
+                <div class="field"><label for="c-msg">Nội dung hợp tác mong muốn <span class="req">*</span></label><textarea class="input" id="c-msg" placeholder="Nhập nội dung hợp tác mong muốn" name="message" rows="4" required></textarea></div>
+                <button class="btn btn-primary" type="submit">Gửi đề xuất hợp tác</button>
+              </div>
+              <div class="form-done" role="status">
+                <h3>Cảm ơn bạn!</h3>
+                <p>Đội ngũ PSO sẽ liên hệ trong 24 giờ làm việc.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER (shared with homepage option 2) ================= -->
+<!-- ================= FOOTER (dark, pattern bottom-right) ================= -->
+<footer class="footer on-dark">
+  <pso-pattern class="footer-pat" base="#260841" light="#A570E5" flip shift="-1"></pso-pattern>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="footer-logo" src="../Logo/PSO.svg" alt="PSO Institute of Applied Science">
+        <div class="contact">
+          <div class="c-row"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 9h8v12M2 21h20M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span><div><b>Quản lý chương trình</b>05 Trương Quốc Dung, Phường Phú Nhuận, TP. HCM</div></div>
+          <div class="c-row"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Văn phòng tuyển sinh</b>Tầng 4 - SIHUB, 123 Trương Định, Phường Xuân Hòa, TP. HCM</div></div>
+          <div class="c-row"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><b>Cơ sở đào tạo</b>Các cơ sở của Viện ISB</div></div>
+          <div class="c-row"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Hotline</b><a href="tel:0902893823">0902 893 823</a></div></div>
+          <div class="c-row"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><a href="mailto:admission@pso.edu.vn">admission@pso.edu.vn</a></div></div>
+        </div>
+      <div class="socials" aria-label="Kết nối với chúng tôi">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v1.9H8v3.2h2.6V21H14v-9.3h2.7l.4-3.2z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C16.2 5 12 5 12 5s-4.2 0-7.1.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2 9.9 2 11.6v1.6c0 1.7.2 3.4.2 3.4s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.6.2 6.7.2 6.7.2s4.2 0 7.1-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.7.2-3.4v-1.6C22 9.9 22 8.2 22 8.2zM10 14.7V9.3l5.2 2.7z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.9 5.9 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></a>
+      </div>
+      </div>
+      <div class="footer-links">
+    <div><h4>Thạc sĩ</h4><ul><li><a href="../Chuong-trinh/MBA-Talent/index.html">MBA Talent</a></li><li><a href="../Chuong-trinh/PSO-MBA/index.html">PSO MBA</a></li><li><a href="../Chuong-trinh/PSO-Global/index.html">PSO Global</a></li><li><a href="../Chuong-trinh/Western-MBA/index.html">Western MBA</a></li><li><a href="../Vay-hoc-thac-si/index.html">Vay học thạc sĩ</a></li></ul></div>
+    <div><h4>Đào tạo ngắn hạn</h4><ul><li><a href="../Dao-tao-ngan-han/CEO-MasterClass/index.html">CEO MasterClass</a></li><li><a href="../Dao-tao-ngan-han/AI-Transformation/index.html">AI Transformation for Business Leaders</a></li><li><a href="../Dao-tao-ngan-han/AI-Mastery-for-Work/index.html">AI Mastery for Work</a></li></ul></div>
+    <div><h4>PSO Professional Certificate</h4><ul><li><a href="../Chung-chi/ACEEP/index.html">ACEEP</a></li><li><a href="../Chung-chi/ACCA/index.html">ACCA</a></li><li><a href="../Chung-chi/CIM/index.html">CIM</a></li><li><a href="../Chung-chi/CIMA/index.html">CIMA</a></li></ul></div>
+    <div><h4>Cộng đồng</h4><ul><li><a href="../Tieu-diem/index.html">PSO Insight</a></li><li><a href="../PSO-Connect/index.html">PSO Connect</a></li><li><a href="../Su-kien/index.html">Sự kiện</a></li><li><a href="../Tin-tuc/index.html">Tin tức</a></li><li><a href="../Cau-chuyen-hoc-vien/index.html">Câu chuyện cảm hứng</a></li><li><a href="../Cam-nang/index.html">Cẩm nang học thạc sĩ</a></li></ul></div>
+    <div><h4>Về PSO</h4><ul><li><a href="../Ve-PSO/index.html">Về PSO</a></li><li><a href="index.html" aria-current="page">Đối tác</a></li><li><a href="../Giang-vien/index.html">Giảng viên &amp; Chuyên gia</a></li><li><a href="../Lien-he/index.html">Liên hệ</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Viện Khoa học Ứng dụng PSO</span><span><a href="../Chinh-sach-bao-mat/index.html">Chính sách bảo mật</a> · <a href="../Dieu-khoan-su-dung/index.html">Điều khoản</a></span></div>
+  </div>
+</footer>
+
+<script src="../pattern/pso-pattern.js"></script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desktop = matchMedia('(min-width: 1081px)'), mobile = matchMedia('(max-width: 720px)');
+  /* No single-word last lines: bind the last two words of every heading */
+  document.querySelectorAll('h1, h2, h3, .pg-title').forEach(function (h) {
+    var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = w.nextNode())) if (/\S/.test(n.nodeValue)) last = n;
+    if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+)\s*$/, '\u00a0$1');
+  });
+  var clamp = function (v, a, b) { return Math.min(Math.max(v, a), b); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var ease = function (t) { return -(Math.cos(Math.PI * t) - 1) / 2; };   // sine.inOut (design-system motion token)
+  /* ---------- HEADER v3: Split Dock (glass shape morph) ---------- */
+  var hd = document.getElementById('siteHeader');
+  var hdMain = document.getElementById('hdMain'), hdUtils = document.getElementById('hdUtils'), hdCta = document.getElementById('hdCta');
+  var hdNav = document.getElementById('hdNav'), pill = hdNav.querySelector('.hd-pill');
+  var menu = document.getElementById('menu'), sheet = document.getElementById('hdSheet');
+  var overlay = document.getElementById('navOverlay'), mega = document.getElementById('mega');
+  var bgA = hd.querySelector('.hd-bg.a'), bgB = hd.querySelector('.hd-bg.b'), hdRow = document.getElementById('hdRow');
+  var split = null, morphT;
+  function place(el, r) { el.style.left = r.left + 'px'; el.style.top = r.top + 'px'; el.style.width = r.width + 'px'; el.style.height = r.height + 'px'; }
+  function layoutBg() {
+    if (split) {
+      var m = hdMain.getBoundingClientRect(), u = hdUtils.getBoundingClientRect(), c = hdCta.getBoundingClientRect();
+      var right = c.width ? c.right + 10 : (u.width ? u.right : m.right);
+      var off = hd.classList.contains('utils-on') ? 36 : 0;   // the strip offset is applied to the glass via translate
+      place(bgA, { left: m.left, top: m.top - off, width: right - m.left, height: m.height });   // one pill around everything
+    } else {
+      var r = hdRow.getBoundingClientRect();                      // both layers collapse back into the full bar
+      place(bgA, r); place(bgB, r);
+    }
+  }
+  /* Smart animate: every element that exists in both states (logo, nav items, utilities, CTA)
+     glides and resizes from its old box to its new one (FLIP), in step with the glass pill */
+  var SMART_EASE = 'cubic-bezier(.65,0,.35,1)', SMART_MS = 450;
+  function smartEls() { return [hd.querySelector('.hd-logo img')].concat([].slice.call(hd.querySelectorAll('.hd-row .menu-btn, .hd-utils .tool, .hd-utils .lang')), [hdCta]); }
+  function setSplit(on) {
+    if (on === split) return;
+    var first = split === null; split = on;
+    if (first || reduce || !desktop.matches) { hd.classList.toggle('is-split', on); hd.classList.add('no-anim'); layoutBg(); return; }
+    var els = smartEls(), before = els.map(function (el) { return el.getBoundingClientRect(); });
+    hd.classList.toggle('is-split', on); layoutBg();
+    els.forEach(function (el, k) {
+      var a = before[k], b = el.getBoundingClientRect();
+      if (!b.width || !a.width || !el.animate) return;
+      var dx = a.left - b.left, dy = a.top - b.top, s = el.tagName === 'IMG' ? a.height / b.height : 1;
+      el.animate([{ transformOrigin: '0 0', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' },
+                  { transformOrigin: '0 0', transform: 'none' }], { duration: SMART_MS, easing: SMART_EASE });
+    });
+    if (hd.classList.contains('mega-open')) setTimeout(function () { pillTo(items.filter(function (it) { return it.classList.contains('active'); })[0]); }, SMART_MS);
+  }
+  addEventListener('resize', function () { layoutBg(); });
+  var lastY = scrollY;
+  function headerState() {
+    var y = scrollY;
+    if (y < lastY - 4) hd.classList.add('utils-on');                 // scrolling up: Royal utility strip slides down
+    else if (y > lastY + 4 || y <= 60) hd.classList.remove('utils-on'); // scrolling down / back at top: tuck it away
+    lastY = y;
+    setSplit(y > 60 || mobile.matches); if (hd.classList.contains('no-anim')) requestAnimationFrame(function () { hd.classList.remove('no-anim'); }); }
+
+  /* Sliding pill indicator */
+  var items = [].slice.call(menu.querySelectorAll('.menu-item'));
+  function pillTo(it) {
+    if (!it) { hdNav.classList.remove('pill-on'); return; }
+    var b = it.querySelector('.menu-btn'), nr = hdNav.getBoundingClientRect(), r = b.getBoundingClientRect();
+    pill.style.left = (r.left - nr.left) + 'px'; pill.style.width = r.width + 'px';
+    hdNav.classList.add('pill-on');
+  }
+
+  /* Mega: clip-path curtain + staggered link reveal + Ken Burns feature image */
+  var panes = [].slice.call(mega.querySelectorAll('.mega-pane')), closeT;
+  panes.forEach(function (p) { p.querySelectorAll('.mega-col a').forEach(function (a, k) { a.style.setProperty('--k', k); }); });
+  function openMega(i) {
+    clearTimeout(closeT);
+    var was = hd.classList.contains('mega-open');
+    items.forEach(function (it, j) { it.classList.toggle('active', j === i); it.querySelector('.menu-btn').setAttribute('aria-expanded', j === i); });
+    panes.forEach(function (p, j) { p.classList.toggle('active', j === i); });
+    hd.classList.add('mega-open'); overlay.classList.add('show'); mega.setAttribute('aria-hidden', 'false');
+    pillTo(items[i]);
+  }
+  function closeMega() {
+    hd.classList.remove('mega-open'); overlay.classList.remove('show'); mega.setAttribute('aria-hidden', 'true');
+    items.forEach(function (it) { it.classList.remove('active'); it.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); });
+    pillTo(null);
+  }
+  function soonClose() { if (desktop.matches) closeT = setTimeout(closeMega, 160); }
+  items.forEach(function (it, i) {
+    var btn = it.querySelector('.menu-btn');
+    btn.addEventListener('click', function () {
+      if (desktop.matches) { if (hd.classList.contains('mega-open') && it.classList.contains('active')) closeMega(); else openMega(i); return; }
+      var open = !it.classList.contains('open');
+      items.forEach(function (o) { o.classList.remove('open'); o.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); });
+      it.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    });
+  });
+  /* mega opens on click, not hover (user, 2026-11-30): a click outside the header + panel closes it */
+  document.addEventListener('click', function (e) { if (hd.classList.contains('mega-open') && !hdMain.contains(e.target) && !mega.contains(e.target)) closeMega(); });
+  overlay.addEventListener('click', closeMega);
+
+  /* Mega feature card: description follows the hovered link */
+  panes.forEach(function (p) {
+    var card = p.querySelector('.mega-feat'), g = card.querySelector('.glass');
+    var tEl = g.querySelector('b'), dEl = g.querySelector('.mf-desc');
+    var def = { t: tEl.textContent, d: dEl.textContent, h: card.getAttribute('href') }, cur = def.t, swapT;
+    function show(t, d, h) {
+      if (t === cur) return; cur = t; clearTimeout(swapT); g.classList.add('swap');
+      swapT = setTimeout(function () { tEl.textContent = t; dEl.textContent = d; card.setAttribute('href', h); g.classList.remove('swap'); }, 160);
+    }
+    p.querySelectorAll('.mega-col a').forEach(function (a) {
+      var on = function () { show(a.dataset.title, a.dataset.desc, a.getAttribute('href')); };
+      a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+    });
+    p.addEventListener('mouseleave', function () { show(def.t, def.d, def.h); });
+  });
+
+  /* Mobile: circular clip-path sheet with staggered items (menu is moved into the sheet) */
+  var toggle = hd.querySelector('.hd-toggle'), sheetMenu = sheet.querySelector('.sheet-menu');
+  items.forEach(function (it, k) { it.style.setProperty('--k', k); });
+  function setSheet(open) {
+    if (open) sheetMenu.appendChild(menu);
+    hd.classList.toggle('menu-open', open); sheet.classList.toggle('open', open);
+    sheet.setAttribute('aria-hidden', !open); toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) setTimeout(function () { if (!sheet.classList.contains('open')) hdNav.insertBefore(menu, pill); }, 450);
+  }
+  toggle.addEventListener('click', function () { setSheet(!sheet.classList.contains('open')); });
+  document.querySelectorAll('.mega a, .hd-sheet a').forEach(function (a) { a.addEventListener('click', function () { closeMega(); if (sheet.classList.contains('open')) setSheet(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMega(); if (sheet.classList.contains('open')) setSheet(false); } });
+
+  /* Fade in once */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.fade').forEach(function (el) { io.observe(el); });
+
+  /* ---------- HERO: headline + sub rise ---------- */
+  var heroHead = document.getElementById('heroHead');
+  requestAnimationFrame(function () { heroHead.classList.add('in'); });
+
+  /* ---------- LOGO WALL: all corporate partner logos ---------- */
+  var corp = ["Asset 10", "Asset 12", "Asset 13", "Asset 15", "Asset 16", "Asset 17", "Asset 18", "Asset 22", "Asset 23", "Asset 26", "Asset 30", "Asset 31", "Asset 32", "Asset 34", "Asset 35", "Asset 36", "Asset 38", "Asset 39", "Asset 40", "Asset 41", "Asset 42", "Asset 43", "Asset 44", "Asset 45", "Asset 46", "Asset 48", "Asset 49", "Asset 5", "Asset 50", "Asset 51", "Asset 6", "Asset 7", "Asset 8", "Asset 9", "Group 2219", "Layer 1-2", "Layer 2", "g10", "g392", "g4387", "home-credit-international-a-s-logo-vector", "layer1", "layer1 (2)", "path20", "path3659"];
+  document.getElementById('wall').innerHTML = corp.map(function (n) { return '<span><img src="../Partners/' + encodeURIComponent(n) + '.svg" alt="" loading="lazy"></span>'; }).join('');
+
+  /* ---------- HỢP TÁC form: front-end check only ----------
+     TODO (Tech): send the fields to the partnership inbox / CRM, then show the thank-you state on success. */
+  var form = document.getElementById('coopForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    form.querySelectorAll('.input[required]').forEach(function (f) {
+      var bad = !f.value.trim();
+      f.classList.toggle('err', bad); if (bad) ok = false;
+    });
+    if (ok) form.classList.add('sent'); else form.querySelector('.input.err').focus();
+  });
+
+  /* ---------- HỢP TÁC: scroll-pinned framed reveal (same timing as the homepage form) ---------- */
+  var fsec = document.getElementById('hop-tac'), frame = document.getElementById('frame');
+  function formState() {
+    if (!desktop.matches || reduce) { frame.removeAttribute('style'); return; }
+    var r = fsec.getBoundingClientRect(), span = r.height - innerHeight, lead = innerHeight * .8;
+    var p = clamp((lead - r.top) / (lead + span), 0, 1);            // starts while the section is still entering
+    var a = ease(clamp(p / .5, 0, 1)), b = ease(clamp((p - .22) / .45, 0, 1));
+    var st = frame.style;
+    st.setProperty('--ct', lerp(12, 0, a).toFixed(2) + '%');
+    st.setProperty('--cs', lerp(30, 0, a).toFixed(2) + '%');
+    st.setProperty('--cb', lerp(12, 0, a).toFixed(2) + '%');
+    st.setProperty('--fs', lerp(1.3, 1, a).toFixed(3));
+    st.setProperty('--so', b.toFixed(3));
+    st.setProperty('--ix', lerp(-115, 0, b).toFixed(2) + '%');
+    st.setProperty('--fx', lerp(115, 0, b).toFixed(2) + '%');
+    st.setProperty('--io', b.toFixed(3));
+    var exit = clamp(-r.bottom / innerHeight + 1, 0, 1);
+    st.setProperty('--py', (exit * 10).toFixed(2) + '%');
+  }
+
+  function onScroll() { headerState(); formState(); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+<!-- Header search panel (shared): search/search.js + search/index.js -->
+<script src="../shared/form-scroll.js" defer></script>
+<script src="../search/search.js" defer></script>
+</body>
+</html>
