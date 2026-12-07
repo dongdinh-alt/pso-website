@@ -1,6 +1,6 @@
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var desktop = matchMedia('(min-width: 1081px)'), mobile = matchMedia('(max-width: 720px)');
+  var desktop = matchMedia('(min-width: 1024px)'), navDesk = matchMedia('(min-width: 1280px)'), mobile = matchMedia('(max-width: 767px)');
   /* No single-word last lines: bind the last two words of every heading */
   document.querySelectorAll('h1, h2, h3, .pg-title').forEach(function (h) {
     var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n, last = null;
@@ -37,7 +37,7 @@
   function setSplit(on) {
     if (on === split) return;
     var first = split === null; split = on;
-    if (first || reduce || !desktop.matches) { hd.classList.toggle('is-split', on); hd.classList.add('no-anim'); layoutBg(); return; }
+    if (first || reduce || !navDesk.matches) { hd.classList.toggle('is-split', on); hd.classList.add('no-anim'); layoutBg(); return; }
     var els = smartEls(), before = els.map(function (el) { return el.getBoundingClientRect(); });
     hd.classList.toggle('is-split', on); layoutBg();
     els.forEach(function (el, k) {
@@ -83,11 +83,11 @@
     items.forEach(function (it) { it.classList.remove('active'); it.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); });
     pillTo(null);
   }
-  function soonClose() { if (desktop.matches) closeT = setTimeout(closeMega, 160); }
+  function soonClose() { if (navDesk.matches) closeT = setTimeout(closeMega, 160); }
   items.forEach(function (it, i) {
     var btn = it.querySelector('.menu-btn');
     btn.addEventListener('click', function () {
-      if (desktop.matches) { if (hd.classList.contains('mega-open') && it.classList.contains('active')) closeMega(); else openMega(i); return; }
+      if (navDesk.matches) { if (hd.classList.contains('mega-open') && it.classList.contains('active')) closeMega(); else openMega(i); return; }
       var open = !it.classList.contains('open');
       items.forEach(function (o) { o.classList.remove('open'); o.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); });
       it.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);

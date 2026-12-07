@@ -55,7 +55,7 @@
 
 /* Course cards - the whole card links to the course page (↗ = pso.edu.vn); lift on hover, the photo never zooms */
 .ocs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
-.oc{display:flex;flex-direction:column;gap:20px;padding:12px 12px 20px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8);color:var(--ink);transition:translate .4s var(--e-sine),box-shadow .4s var(--e-sine)}
+.oc{display:flex;flex-direction:column;gap:20px;padding:12px 12px 20px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8);color:var(--ink);transition:translate .5s var(--e-sine),box-shadow .5s var(--e-sine)}
 .oc-img{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--depth)}
 .oc-img img{width:100%;height:100%;object-fit:cover}
 .oc-body{display:flex;flex-direction:column;gap:12px;flex:1;padding:0 12px}
@@ -67,8 +67,8 @@
 .oc-meta > div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--ink-8);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .oc-meta dt{color:var(--ink-64)}
 .oc-foot{display:flex;justify-content:flex-end;margin-top:auto;padding-top:12px}   /* button in the right corner (user, 2026-11-27); the whole card is still the link */
-.go-tile{flex:none;width:32px;height:32px;border-radius:var(--r-md);background:var(--ink-8);color:var(--ink);display:grid;place-items:center;transition:background-color .35s var(--e-sine),color .35s var(--e-sine)}
-.go-tile svg{width:16px;height:16px;transition:translate .35s var(--e-out-strong)}
+.go-tile{flex:none;width:32px;height:32px;border-radius:var(--r-md);background:var(--ink-8);color:var(--ink);display:grid;place-items:center;transition:background-color .3s var(--e-sine),color .3s var(--e-sine)}
+.go-tile svg{width:16px;height:16px;transition:translate .3s var(--e-out-strong)}
 @media (hover:hover){ .oc:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px var(--ink-8),0 20px 50px rgba(37,18,55,.1)} .oc:hover .oc-foot .btn{background:var(--brand);border-color:var(--light-8);color:#fff} .oc:hover .oc-foot .btn-icon{width:24px} .oc:hover .oc-foot .btn-icon svg{transform:none} }
 .ocs[style*="--n:2"] .oc-img{aspect-ratio:16/9}
 /* a single course: photo left, text right */
@@ -85,7 +85,7 @@
 .lad-slot{display:flex;align-items:flex-end;min-height:104px;padding-bottom:14px}   /* same height in every column, so the stairs stay even */
 .lad-entry{position:relative;padding:12px 14px;border-radius:var(--r-md);background:var(--light-blue);color:var(--ink);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .lad-entry::after{content:"";position:absolute;left:22px;bottom:-6px;width:12px;height:12px;border-radius:0 0 3px 0;background:inherit;transform:rotate(45deg)}
-.lad-step{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:20px 18px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8);color:var(--ink);transition:background-color .35s var(--e-sine)}   /* plain card: no one-sided rule (user, 2026-11-27) */
+.lad-step{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:20px 18px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8);color:var(--ink);transition:background-color .3s var(--e-sine)}   /* plain card: no one-sided rule (user, 2026-11-27) */
 .ppanels .lad-step{background:var(--canvas);box-shadow:none}
 .lad-eb{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;color:var(--brand);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .lad-eb span{color:var(--ink-48)}
@@ -125,12 +125,12 @@
 .lad-cert{margin:0;width:128px;aspect-ratio:618/800;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--ink-8),0 12px 32px rgba(37,18,55,.12)}   /* the whole certificate, as a sheet of paper (holder name removed from the file) */
 .lad-cert img{width:100%;height:100%;object-fit:cover}
 /* narrower containers (inside the programme panel): base band and goal stack under the levels */
-@container (max-width:1180px){
+@container (max-width:1151px){
   .lad-slot{min-height:148px}
 }
-@container (max-width:760px){ .lad-row--2{grid-template-columns:1fr} }
+@container (max-width:767px){ .lad-row--2{grid-template-columns:1fr} }
 /* phones / very narrow: one column, no stairs */
-@container (max-width:680px){
+@container (max-width:671px){
   .lad-grid{grid-template-columns:1fr;row-gap:20px}
   .lad-col,.lad-row{grid-column:1;grid-row:auto}
   .lad-col{padding-top:0}
@@ -267,7 +267,7 @@
 
 /* awarding-body logo in the course sidebar may need a taller box than the 26px programme logos (lockups with a tagline) */
 .pside-logo[style*="--lh"]{height:var(--lh)}
-@media (max-width:1080px){ .pside-logo[style*="--lh"]{height:calc(var(--lh) * .75)} }
+@media (max-width:1023px){ .pside-logo[style*="--lh"]{height:calc(var(--lh) * .75)} }
 
 /* plain stat band also on pages without a body theme class (the programme rule is body[class] ...) */
 .statband.statband--plain{padding:0;background:none;color:var(--ink);border-radius:0;overflow:visible}
@@ -297,7 +297,7 @@
 .cfig-img img{display:block;width:100%;height:auto}
 
 /* ---------- responsive ---------- */
-@media (max-width:1080px){
+@media (max-width:1023px){
   .feats{grid-template-columns:repeat(2,minmax(0,1fr))}   /* feature cards 2-up on tablets, 1-up on phones (were 1-up from 1080px) */
   .fgs--cards .fg:nth-child(n){padding:24px;border:0}   /* figure cards keep their padding on tablets (the ruled strip's odd-cell rule stripped it - also fixes the programme pages) */
   .ohead,.oab,.pl{grid-template-columns:1fr}
@@ -315,7 +315,7 @@
   .res-donut{width:100%;max-width:280px;justify-self:center}
   .prof{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 }
-@media (max-width:720px){
+@media (max-width:767px){
   .oadv-txt .h2{font-size:24px;line-height:30px;letter-spacing:-.02em}
   .feats{grid-template-columns:1fr}
   .acc-topics,.cfig{grid-template-columns:1fr}
@@ -393,8 +393,8 @@ body.theme-aceep .cfig-ic,body.theme-aceep .feat:hover .feat-ic{background:#fff}
 body.theme-aceep .ahero-scrim{background:linear-gradient(180deg,rgba(217,30,43,.7) 0,rgba(217,30,43,0) 170px),linear-gradient(90deg,rgba(217,30,43,.9) 0%,rgba(243,39,53,.7) 42%,rgba(243,39,53,.12) 68%,rgba(243,39,53,0) 100%)}   /* top band keeps the white header links readable on the banner's pale right side */
 body.theme-aceep .ahero-logo{height:clamp(36px,3vw,44px)}
 body.theme-aceep .perk{background:rgba(217,30,43,.55);border-color:rgba(255,255,255,.28)}   /* the banner turns white on the right: tinted glass keeps the white text readable */
-@media (max-width:1080px){ .ahero-art{display:none} }
-@media (max-width:720px){ body.theme-aceep .ahero-scrim{background:linear-gradient(180deg,rgba(217,30,43,.92) 0%,rgba(243,39,53,.85) 60%,rgba(255,134,114,.7) 100%)} }
+@media (max-width:1023px){ .ahero-art{display:none} }
+@media (max-width:767px){ body.theme-aceep .ahero-scrim{background:linear-gradient(180deg,rgba(217,30,43,.92) 0%,rgba(243,39,53,.85) 60%,rgba(255,134,114,.7) 100%)} }
 
 /* highlighted ladder step: dots white like its text, on every theme (user, 2026-12-01) */
 body[class*="theme-"] .lad-step.is-cur ul.dots li::before,.lad-step.is-cur ul.dots li::before{background:#fff}

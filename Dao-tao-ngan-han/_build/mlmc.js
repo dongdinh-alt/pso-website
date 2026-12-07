@@ -10,7 +10,7 @@
   var hero = $('.ml-hero'), vid = $('.ml-hero-video'), htxt = $('.ml-hero-txt');
   requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('ready'); }); });
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (vid && !reduce && !saveData && matchMedia('(min-width: 721px)').matches) {
+  if (vid && !reduce && !saveData && matchMedia('(min-width: 768px)').matches) {
     vid.src = vid.getAttribute('data-src');
     vid.addEventListener('playing', function () { vid.classList.add('on'); }, { once: true });
     var pv = vid.play(); if (pv && pv.catch) pv.catch(function () {});
@@ -52,7 +52,7 @@
   /* ---------- Scroll: hero parallax, overview grid drift, stack photos snap ---------- */
   var grid = $('.ml-ov-grid'), ov = $('.ml-ov'), stack = $('.ml-stack'), ticking = false;
   function floats() {
-    if (!stack || innerWidth < 1200) return;
+    if (!stack || innerWidth < 1280) return;
     var top = stack.getBoundingClientRect().top, vh = innerHeight;
     // shifted only while the stack straddles the middle of the screen: photos swap ends as it arrives,
     // and swap back once it has scrolled past (user, 2026-12-02). 8% hysteresis on both edges.
@@ -118,7 +118,7 @@
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () {
       select(t);
-      if (matchMedia('(max-width: 1199px)').matches) {
+      if (matchMedia('(max-width: 1279px)').matches) {
         var card = $('.ml-cur-card'), r = card.getBoundingClientRect(), hr = $('.hd-row'), hb = hr ? Math.max(0, hr.getBoundingClientRect().bottom) : 0;
         if (r.top > innerHeight * .6) scrollTo({ top: r.top + scrollY - hb - 16, behavior: reduce ? 'auto' : 'smooth' });
       }

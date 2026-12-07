@@ -28,6 +28,17 @@ cd Dao-tao-ngan-han/_build && python3 build.py      # AI course landings
 cd Dao-tao-ngan-han/_build && python3 ceo.py && python3 mlmc.py
 ```
 
+## Breakpoints and motion
+
+Tailwind defaults, written desktop-first:
+
+- `@media (max-width:1279px)` = `max-xl`: small desktop; the header switches to the burger menu
+- `@media (max-width:1023px)` = `max-lg`: tablet
+- `@media (max-width:767px)` = `max-md`: phone
+- `(min-width:1024px)` = `lg`: desktop-only behaviour
+
+Transition and animation durations use Tailwind's steps: 75, 100, 150, 200, 300, 500, 700 and 1000ms.
+
 ## Media
 
 - Photos are served as `.webp`, with the original JPG/PNG kept beside them.

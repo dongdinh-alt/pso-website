@@ -108,7 +108,7 @@ body.theme-western :is(.btn-primary, .btn-light):not(.hd-cta):hover{background:v
 body.theme-western .on-dark .btn-light:hover{background:var(--western-purple);color:#fff}   /* maroon surfaces: purple hover stays visible */
 body.theme-western .coop-contact svg{color:var(--light-88)}   /* light icon on the dark form frame; Maroon disappeared on the Maroon scrim (user, 2026-11-25) */
 
-@media (max-width:720px){
+@media (max-width:767px){
   body.theme-talent .ahero-scrim{background:linear-gradient(180deg,rgba(8,41,99,.9) 0%,rgba(8,41,99,.82) 60%,rgba(8,41,99,.6) 100%)}
   body.theme-western .ahero-scrim{background:linear-gradient(180deg,rgba(153,0,51,.88) 0%,rgba(78,45,131,.85) 60%,rgba(78,45,131,.65) 100%)}
   body.theme-global .ahero-scrim{background:linear-gradient(180deg,rgba(247,50,63,.88) 0%,rgba(78,42,132,.85) 60%,rgba(78,42,132,.65) 100%)}

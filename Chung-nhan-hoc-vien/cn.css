@@ -12,7 +12,7 @@
 [hidden]{display:none !important}
 
 .h4{font-size:28px;line-height:34px;letter-spacing:-.025em;font-weight:600}
-@media (max-width:720px){ .h4{font-size:24px;line-height:30px;letter-spacing:-.02em} }
+@media (max-width:767px){ .h4{font-size:24px;line-height:30px;letter-spacing:-.02em} }
 
 /* Breadcrumb (b3) */
 .cn-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:28px;color:var(--ink-48);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
@@ -29,7 +29,7 @@
 .cn-head h1{margin-bottom:20px}
 .cn.has-q .cn-head h1{margin-bottom:28px}
 .cn-lead{margin-bottom:40px;color:var(--ink-64);font-size:20px;line-height:28px}
-.cn-head > *{opacity:0;translate:0 20px;transition:opacity .8s var(--e-out-strong),translate .9s var(--e-out-strong)}
+.cn-head > *{opacity:0;translate:0 20px;transition:opacity .7s var(--e-out-strong),translate 1s var(--e-out-strong)}
 .cn-head.in > *{opacity:1;translate:0 0}
 .cn-head.in > :nth-child(2){transition-delay:.08s}
 .cn-head.in > :nth-child(3){transition-delay:.16s}
@@ -65,7 +65,7 @@
 .cn-feats .feat-n{color:var(--ink-48);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .cn-feats h3{margin-top:auto;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
 .cn-feats p{color:var(--ink-64);font-size:16px;line-height:24px}
-.cn-feats .feat{opacity:0;translate:0 20px;transition:opacity .7s var(--e-out-strong),translate .8s var(--e-out-strong)}
+.cn-feats .feat{opacity:0;translate:0 20px;transition:opacity .7s var(--e-out-strong),translate .7s var(--e-out-strong)}
 .cn-feats.in .feat{opacity:1;translate:0 0}
 .cn-feats.in .feat:nth-child(2){transition-delay:.08s}
 .cn-feats.in .feat:nth-child(3){transition-delay:.16s}
@@ -81,7 +81,7 @@
 .cn-row-meta svg{width:14px;height:14px;color:var(--ink-48)}
 .cn-row-end{display:flex;align-items:center;gap:20px}
 .cn-row-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.cn-go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink-4);color:var(--ink);transition:background-color .3s,color .3s,translate .4s var(--e-out-strong)}
+.cn-go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink-4);color:var(--ink);transition:background-color .3s,color .3s,translate .5s var(--e-out-strong)}
 .cn-go svg{width:16px;height:16px}
 @media (hover:hover){
   .cn-row:hover h3{color:var(--brand)}
@@ -89,7 +89,7 @@
 }
 .cn-row:focus-visible,.cn-card:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:var(--r-md)}
 .cn mark{background:none;color:var(--brand);box-shadow:inset 0 -.32em 0 var(--light-blue)}
-.cn-out.swap{animation:sr-in .4s var(--e-out-strong)}
+.cn-out.swap{animation:sr-in .5s var(--e-out-strong)}
 
 /* Empty / no match */
 .cn-empty{padding:40px 0 8px}
@@ -110,7 +110,7 @@
 .cn-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:56px 0 24px}
 .cn-sec-h span{color:var(--ink-48);font-size:16px;line-height:24px}
 .cn-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cn-card{display:flex;flex-direction:column;gap:20px;padding:16px 16px 24px;border-radius:var(--r-lg);background:var(--depth);transition:background-color .4s var(--e-sine),box-shadow .4s var(--e-sine),translate .5s var(--e-out-strong)}
+.cn-card{display:flex;flex-direction:column;gap:20px;padding:16px 16px 24px;border-radius:var(--r-lg);background:var(--depth);transition:background-color .5s var(--e-sine),box-shadow .5s var(--e-sine),translate .5s var(--e-out-strong)}
 .cn-card .cert-fit{border-radius:var(--r-sm);box-shadow:0 1px 2px rgba(37,18,55,.06),0 6px 16px -8px rgba(37,18,55,.2);transition:translate .5s var(--e-out-strong)}
 .cn-card-body{display:flex;flex-direction:column;gap:8px;padding:4px 8px 0}
 .cn-card h3{transition:color .3s var(--e-sine);font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
@@ -129,7 +129,7 @@
 /* ---------- Certificate: large render + sticky verify panel ---------- */
 .cn-cv{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,3vw,48px);align-items:start}
 .cn-stage{position:relative;padding:clamp(24px,3vw,48px);border-radius:var(--r-lg);background:var(--depth);perspective:1800px}
-.cn-stage .cert-fit{border-radius:var(--r-sm);box-shadow:0 30px 60px -30px rgba(37,18,55,.45),0 2px 6px rgba(37,18,55,.08);transition:transform .6s var(--e-out-strong);transform-style:preserve-3d}
+.cn-stage .cert-fit{border-radius:var(--r-sm);box-shadow:0 30px 60px -30px rgba(37,18,55,.45),0 2px 6px rgba(37,18,55,.08);transition:transform .7s var(--e-out-strong);transform-style:preserve-3d}
 .cn-stage .cert-fit{animation:cn-in 1s var(--e-out-strong) both}
 @keyframes cn-in{from{opacity:0;transform:translateY(24px) rotateX(8deg)}to{opacity:1;transform:none}}
 .cn-zoom{position:absolute;right:16px;top:16px;z-index:2}
@@ -160,7 +160,7 @@
 .cn-li:hover span{text-decoration:underline;text-underline-offset:3px}
 
 /* Toast */
-.cn-toast{position:fixed;left:50%;bottom:24px;z-index:150;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--r-md);background:var(--deep);color:#fff;translate:-50% 24px;opacity:0;pointer-events:none;transition:opacity .3s,translate .45s var(--e-out-strong);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-toast{position:fixed;left:50%;bottom:24px;z-index:150;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--r-md);background:var(--deep);color:#fff;translate:-50% 24px;opacity:0;pointer-events:none;transition:opacity .3s,translate .5s var(--e-out-strong);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .cn-toast.on{opacity:1;translate:-50% 0}
 .cn-toast svg{width:16px;height:16px;color:var(--flute)}
 
@@ -177,14 +177,14 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width:1080px){
+@media (max-width:1023px){
   .cn-search{grid-template-columns:minmax(0,1fr)}
   .cn-art{max-width:560px;width:100%;margin:8px auto 0}
   .cn-cv{grid-template-columns:minmax(0,1fr)}
   .cn-panel{position:static}
   .cn-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:720px){
+@media (max-width:767px){
   .cn-lead{font-size:16px;line-height:24px;margin-bottom:28px}
   .cn-modes .tab{padding:8px 16px}
   .cn-feats,.cn-cards{grid-template-columns:minmax(0,1fr)}

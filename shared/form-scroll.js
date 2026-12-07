@@ -75,7 +75,7 @@
      Scrolling down past 5% of the reveal (user, 2026-12-04; was 25%) glides on its own to 100% (form fully in, same point
      as the CTA target above). Re-arms once the reader scrolls back above the start. Any upward wheel,
      touch or key cancels the glide. Desktop only (the reveal is desktop only); off for reduced motion. */
-  var desk = matchMedia('(min-width: 1081px)');
+  var desk = matchMedia('(min-width: 1024px)');
   var secs = Array.prototype.slice.call(document.querySelectorAll('.fsec'));
   if (!secs.length || reduce) return;
   var lastY = scrollY, anim = null, armed = secs.map(function () { return true; });

@@ -9,7 +9,7 @@
   var hero = $('.mc-hero'), media = $('.mc-hero-media'), htxt = $('.mc-hero-txt'), vid = $('.mc-hero-video');
   requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('ready'); }); });
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (vid && !reduce && !saveData && matchMedia('(min-width: 721px)').matches) {
+  if (vid && !reduce && !saveData && matchMedia('(min-width: 768px)').matches) {
     vid.src = vid.getAttribute('data-src');
     vid.addEventListener('playing', function () { vid.classList.add('on'); }, { once: true });
     var p = vid.play(); if (p && p.catch) p.catch(function () {});
@@ -35,7 +35,7 @@
      Hysteresis (50% / 58%) so it does not flicker at the threshold. Desktop >=1200 only. */
   var stack = $('.mc-stack');
   function floats() {
-    if (!stack || innerWidth < 1200) return;
+    if (!stack || innerWidth < 1280) return;
     var top = stack.getBoundingClientRect().top, vh = innerHeight;   // shift as the section reaches mid-screen (user, 2026-12-02)
     // shifted only while the stack straddles the middle of the screen: photos swap ends as it arrives,
     // and swap back once it has scrolled past (user, 2026-12-02). 8% hysteresis on both edges.
@@ -148,7 +148,7 @@
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () {
       select(t);
-      if (matchMedia('(max-width: 1080px)').matches) {   // stacked layout: bring the opened panel into view
+      if (matchMedia('(max-width: 1023px)').matches) {   // stacked layout: bring the opened panel into view
         var card = $('.mc-cur-card'), r = card.getBoundingClientRect();
         var hr = $('.hd-row'), hb = hr ? Math.max(0, hr.getBoundingClientRect().bottom) : 0;
         if (r.top > innerHeight * .6) scrollTo({ top: r.top + scrollY - hb - 16, behavior: reduce ? 'auto' : 'smooth' });

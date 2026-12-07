@@ -6,7 +6,7 @@
    backgrounds are cleared with !important so no theme / hover tile fill can come back; colours follow the theme accent.
    ===================================================================== */
 :is(.feat-ic,.pf-ic,.stm-ic,.pt-ic,.sj-ic,.cfig-ic,.lad-base-ic,.lad-goal-ic,.ob-ic){display:flex;align-items:flex-start;justify-content:flex-start;width:auto;height:auto;margin-top:0;border-radius:0;background:none !important;box-shadow:none !important;border:0 !important;color:var(--brand)}
-:is(.feat-ic,.pf-ic,.stm-ic,.pt-ic,.sj-ic,.cfig-ic,.lad-base-ic,.lad-goal-ic,.ob-ic) svg{stroke-width:1.5;transition:translate .4s var(--e-out-strong)}
+:is(.feat-ic,.pf-ic,.stm-ic,.pt-ic,.sj-ic,.cfig-ic,.lad-base-ic,.lad-goal-ic,.ob-ic) svg{stroke-width:1.5;transition:translate .5s var(--e-out-strong)}
 .feat-ic svg,.cfig-ic svg{width:32px;height:32px}                 /* card heads */
 .pt-ic svg,.sj-ic svg,.lad-base-ic svg,.lad-goal-ic svg,.ob-ic svg{width:28px;height:28px}
 .stm-ic svg{width:24px;height:24px}
