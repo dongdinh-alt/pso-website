@@ -346,6 +346,7 @@
 .lp-input.err{border-color:var(--error)}
 select.lp-input{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23251237' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px}
 fieldset.lp-field{border:0;min-width:0}
+fieldset.lp-field legend{padding:0;margin-bottom:8px}   /* a legend is not a grid item, so the 8px label gap is set here (user, 2026-12-08) */
 .lp-opts{display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:768px){ .lp-opts{grid-template-columns:repeat(3,minmax(0,1fr))} }
 .lp-opt{position:relative}

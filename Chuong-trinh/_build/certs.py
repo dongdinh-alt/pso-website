@@ -761,11 +761,11 @@ ORG_CIM = {
                 {'ic': 'target', 'h': 'Ứng dụng thực tiễn', 'p': 'Chương trình CIM chú trọng tính ứng dụng vào thực tiễn, giúp bạn vận dụng kiến thức Marketing vào bối cảnh kinh doanh thực tế và nâng cao năng lực nghề nghiệp.'}]}]},
         {'slug': 'lo-trinh', 'eyebrow': 'Lộ trình', 'h2': 'Ba cấp độ chứng chỉ CIM',   # headline: Claude
          'lead': 'Chương trình đào tạo của CIM có cấu trúc linh hoạt và được thiết kế để đáp ứng nhu cầu của Marketers hiện nay.',
-         'comment': 'From "KHÓA HỌC NỔI BẬT" (level, certificate, structure). Same ladder as the ACCA / CIMA hubs.',
-         'blocks': [{'type': 'ladder', 'steps': [
-             {'eb': 'Level 3', 'h': 'Foundation Certificate in Professional & Digital Marketing', 'href': L3_EXT, 'p': 'Cấu trúc: 1 môn cốt lõi và 1 môn tự chọn'},
+         'comment': 'From "KHÓA HỌC NỔI BẬT" (level, certificate, structure). Same ladder as the ACCA / CIMA hubs. Level 3 + 6: plain cards, no link; no arrow on any level (user, 2026-12-08).',
+         'blocks': [{'type': 'ladder', 'no_arrow': True, 'steps': [
+             {'eb': 'Level 3', 'h': 'Foundation Certificate in Professional & Digital Marketing', 'p': 'Cấu trúc: 1 môn cốt lõi và 1 môn tự chọn'},
              {'eb': 'Level 4', 'h': 'Certificate in Professional & Digital Marketing', 'href': L4, 'p': 'Cấu trúc: 1 môn cốt lõi và 3 môn tự chọn'},
-             {'eb': 'Level 6', 'h': 'Diploma', 'href': L6_EXT, 'p': 'Module: 3 môn bắt buộc & 2 môn tự chọn',
+             {'eb': 'Level 6', 'h': 'Diploma', 'p': 'Module: 3 môn bắt buộc & 2 môn tự chọn',
               'list': ['Diploma in Professional Marketing', 'Diploma in Professional Digital Marketing', 'Diploma in Sustainable Marketing']}]}]},
         {'slug': 'khoa-hoc', 'eyebrow': 'Khóa học tại PSO', 'h2': 'Khóa học nổi bật', 'comment': 'Source "KHÓA HỌC NỔI BẬT". Level 3 and Level 6 have no page on this site yet → they open pso.edu.vn (↗).',
          'blocks': [{'type': 'courses', 'items': [

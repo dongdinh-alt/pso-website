@@ -552,7 +552,7 @@ def r_ladder(b):
                 f'<h4>{txt(s["h"])}</h4>{"<p class=lad-sub>" + txt(s["sub"]) + "</p>" if s.get("sub") else ""}{"<p>" + txt(s["p"]) + "</p>" if s.get("p") else ""}'
                 f'{dots(s.get("list"))}{grp}{"<p class=lad-award>" + txt(s["award"]) + "</p>" if s.get("award") else ""}'
                 + (f'<span class="lad-here">{esc(b.get("here", "Khóa học này"))}</span>' if is_cur else '')
-                + (go_tile(s['href']) if tag == 'a' else '') + f'</{tag}></div>')
+                + (go_tile(s['href']) if tag == 'a' and not b.get('no_arrow') else '') + f'</{tag}></div>')   # no_arrow: the whole card is the link, no arrow tile (CIM, user 2026-12-08)
     # one row under the levels: requirement (5/12) + goal (7/12) showing the whole certificate (user, 2026-11-27)
     g, bs = b.get('goal'), b.get('base')
     goal = (f'<div class="lad-goal fade"><div class="lad-goal-txt"><span class="lad-goal-ic" aria-hidden="true">{ic("award")}</span><h4>{txt(g["h"])}</h4><p>{txt(g["p"])}</p></div>'

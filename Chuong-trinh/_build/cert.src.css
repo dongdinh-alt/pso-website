@@ -79,7 +79,7 @@
 .oc-body > p:not(.oc-sub){color:var(--ink-64);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 .oc-meta{margin-top:4px;border-top:1px solid var(--ink-8)}
 .oc-meta > div{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 0;border-bottom:1px solid var(--ink-8);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
-@media (min-width:768px){ .oc-meta > div{grid-template-columns:112px minmax(0,1fr);gap:16px} }
+@media (min-width:768px){ .oc-meta > div{grid-template-columns:136px minmax(0,1fr);gap:16px} }   /* fits "Chứng chỉ cao nhất" on one line (user, 2026-12-08) */
 .oc-meta dt{color:var(--ink-64)}
 .oc-foot{display:flex;justify-content:flex-end;margin-top:auto;padding-top:12px}   /* button in the right corner (user, 2026-11-27); the whole card is still the link */
 .go-tile{flex:none;width:32px;height:32px;border-radius:var(--r-md);background:var(--ink-8);color:var(--ink);display:grid;place-items:center;transition:background-color .3s var(--e-sine),color .3s var(--e-sine)}
@@ -108,7 +108,7 @@
 .lad-eb{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;color:var(--brand);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .lad-eb span{color:var(--ink-48)}
 .lad-eb span::before{content:"·";margin-right:8px}
-.is-link .lad-eb{padding-right:40px}
+.is-link:has(.go-tile) .lad-eb{padding-right:40px}
 .lad-step h4{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
 .lad-step > p:not(.lad-award):not(.lad-gl){color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .lad-sub{margin-top:-4px}
