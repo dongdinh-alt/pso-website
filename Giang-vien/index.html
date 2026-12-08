@@ -519,7 +519,7 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 <main id="main">
 
   <!-- ================= 2 · BỘ LỌC THEO CHƯƠNG TRÌNH + PLAYLIST ================= -->
-  <!-- Tabs set by the user: PSO MBA / PSO Global / Western MBA / MBA Talent / MBA Stack Plus / PSO Executive (= the "Chuyên gia thực chiến" group)
+  <!-- Tabs set by the user: PSO MBA / PSO Global / Western MBA / MBA Talent / PSO Executive (MBA Stack Plus hidden 2026-12-08) (= the "Chuyên gia thực chiến" group)
        (the brief listed PSO MBA / MBA Talent / PSO Global / Shortcourse / Professional Certificate).
        Default "Tất cả" shows everyone. A programme with a playlist shows it above the grid; others hide the block. -->
   <section class="section" id="giang-vien" aria-label="Giảng viên &amp; chuyên gia" style="padding-top:clamp(56px,6vw,88px)">
@@ -530,7 +530,6 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
           <button class="tab" role="tab" type="button" data-prog="PSO MBA" aria-selected="false" tabindex="-1">PSO MBA</button>
           <button class="tab" role="tab" type="button" data-prog="MBA Talent" aria-selected="false" tabindex="-1">MBA Talent</button>
           <button class="tab" role="tab" type="button" data-prog="PSO Global" aria-selected="false" tabindex="-1">PSO Global</button>
-          <button class="tab" role="tab" type="button" data-prog="MBA Stack Plus" aria-selected="false" tabindex="-1">MBA Stack Plus</button>
           <button class="tab" role="tab" type="button" data-prog="Western MBA" aria-selected="false" tabindex="-1">Western MBA</button>
           <button class="tab" role="tab" type="button" data-prog="Đào tạo ngắn hạn" aria-selected="false" tabindex="-1">Đào tạo ngắn hạn</button>
           <button class="tab" role="tab" type="button" data-prog="PSO Professional Certificate" aria-selected="false" tabindex="-1">PSO Professional Certificate</button>
@@ -797,6 +796,8 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
   var TABTAGS = { 'Đào tạo ngắn hạn': ['PSO Executive'], 'PSO Professional Certificate': ['ACEEP', 'ACCA', 'CIM', 'CIMA'] };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var TAGCLS = { 'PSO MBA': 'mba', 'PSO Global': 'global', 'Western MBA': 'western', 'MBA Talent': 'talent', 'MBA Stack Plus': 'stack', 'PSO Executive': 'exec' };
+  var HIDDEN = ['MBA Stack Plus'];   // hidden programme: no tab, no tag on cards (user, 2026-12-08); the data keeps it
+  PEOPLE.forEach(function (p) { p.tags = p.tags.filter(function (t) { return HIDDEN.indexOf(t) < 0; }); });
   var tagsHtml = function (p) { return p.tags.map(function (t) { return '<span class="tag tag-p-' + TAGCLS[t] + '">' + esc(t) + '</span>'; }).join(''); };
 
   function render() {
