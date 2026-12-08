@@ -298,12 +298,14 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 .frame-img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;transform:translateY(var(--py,0%)) scale(var(--fs,1))}
 .frame-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(78,42,132,.95) 0%,rgba(78,42,132,.75) 40%,rgba(78,42,132,.2) 100%);opacity:var(--so,1)}
 .frame-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(16px,3vh,40px) clamp(24px,4vw,56px)}
-.finfo{display:flex;flex-direction:column;gap:48px;color:#fff;transform:translateX(var(--ix,0%));opacity:var(--io,1)}
+.finfo{display:flex;flex-direction:column;gap:24px;color:#fff;transform:translateX(var(--ix,0%));opacity:var(--io,1)}   /* tighter on phones (user, 2026-12-08) */
+@media (min-width:768px){ .finfo{gap:48px} }
 .finfo .h2{}
 .fsec .form{transform:translateX(var(--fx,0%));opacity:var(--io,1)}
-.coop-contact{display:flex;flex-direction:column;gap:14px}
-.coop-contact a{display:flex;align-items:center;gap:12px;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
-.coop-contact svg{width:20px;height:20px;flex:none;color:var(--light-blue)}
+.coop-contact{display:flex;flex-direction:column;gap:10px}
+.coop-contact a{display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px;letter-spacing:0;font-weight:600}   /* b1 on phones (user, 2026-12-08) */
+.coop-contact svg{width:18px;height:18px;flex:none;color:var(--light-blue)}
+@media (min-width:768px){ .coop-contact{gap:14px} .coop-contact a{gap:12px;font-size:20px;line-height:26px;letter-spacing:-.02em} .coop-contact svg{width:20px;height:20px} }
 .coop-contact .lb{color:var(--light-64);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .form{background:var(--lift);border-radius:var(--r-lg);padding:24px 28px;box-shadow:0 4px 80px rgba(37,18,55,.08);display:flex;flex-direction:column;gap:14px}
 .form-fields{display:flex;flex-direction:column;gap:12px}
@@ -365,13 +367,13 @@ video.ahero-bg{pointer-events:none}
 /* ---------- PROGRAM SHELL - sidebar + panel ---------- */
 .prog{display:grid;grid-template-columns:272px minmax(0,1fr);gap:clamp(40px,4.4vw,72px);align-items:start;padding-top:0;padding-bottom:var(--section)}
 @media (min-width:1024px){ .prog{padding-top:72px} }
-.pside{position:sticky;top:68px;display:flex;flex-direction:column;gap:16px}
-@media (min-width:768px){ .pside{top:76px} }
-@media (min-width:1024px){ .pside{top:112px} }   /* tighter (user, 2026-11-26) */
+.pside{--stick:68px;position:sticky;top:var(--stick);display:flex;flex-direction:column;gap:16px}
+@media (min-width:768px){ .pside{--stick:76px} }
+@media (min-width:1024px){ .pside{--stick:112px} }   /* tighter (user, 2026-11-26) */
 /* when the Royal utility strip slides in on scroll-up (header .utils-on, +36px), the sticky sidebar moves down with it so the gap under the header stays the same (user, 2026-11-26) */
 .pside{transition:top .5s var(--e-out-strong)}
-@media (min-width:1024px){ body:has(.hd.is-split.utils-on) .pside{top:148px} }
-@media (min-width:768px) and (max-width:1023px){ body:has(.hd.is-split.utils-on) .pside{top:112px} }
+@media (min-width:1024px){ body:has(.hd.is-split.utils-on) .pside{--stick:148px} }
+@media (min-width:768px) and (max-width:1023px){ body:has(.hd.is-split.utils-on) .pside{--stick:112px} }
 .pside-head{display:flex;flex-direction:row;gap:12px;padding:0 4px}
 @media (min-width:1024px){ .pside-head{flex-direction:column} }
 .pside-logo{height:20px;width:auto;align-self:flex-start}
@@ -943,7 +945,8 @@ body[class] .statband.statband--plain{padding:0;background:none;color:var(--ink)
 .form .btn-row .btn-secondary{flex:none;width:46px;padding:0}   /* square back button; the shared .form .btn{width:100%} had stretched it and pushed Gửi đăng ký out (fix 2026-12-01) */
 .form .btn-row .btn-secondary svg{display:block;width:16px;height:16px}
 .form .req{color:var(--error)}
-.finfo .eyebrow{margin-bottom:-28px;color:var(--light-64)}
+.finfo .eyebrow{margin-bottom:-12px;color:var(--light-64)}
+@media (min-width:768px){ .finfo .eyebrow{margin-bottom:-28px} }
 .fnote{color:var(--light-88);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 
 /* quick facts: ruled cells, no boxes */
@@ -1149,6 +1152,11 @@ body[class] .statband.statband--plain{padding:0;background:none;color:var(--ink)
   /* sidebar → sticky chip bar under the header; CTAs move to the bottom bar */
   .pside{z-index:20;gap:0;margin:0 calc(var(--pad) * -1);padding:10px var(--pad) 0;background:rgba(248,247,251,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--ink-8)}
   .pside-head{align-items:center;justify-content:space-between;padding:0 0 8px}
+  .pside-logo{align-self:center}   /* logo centred on the menu button (user, 2026-12-08) */
+  /* once stuck, the bar's tint runs up to the top of the page, under the floating header: no content shows through the gap (user, 2026-12-08).
+     margin and padding cancel out, so the bar's content stays where it was. .is-stuck is set by program.js */
+  .pside.is-stuck{top:0;margin-top:calc(var(--stick) * -1);padding-top:calc(var(--stick) + 10px);transition:none}
+  .pside.is-stuck.stuck-ready{transition:padding-top .5s var(--e-out-strong),margin-top .5s var(--e-out-strong)}   /* follows the utility strip on tablets */
   
   /* sidebar → sticky bar: logo left, burger menu right (current section + icon); the menu drops down as a Lift card */
   

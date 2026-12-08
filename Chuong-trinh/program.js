@@ -212,6 +212,16 @@
     document.addEventListener('click', function (e) { if (pside.classList.contains('open') && !e.target.closest('.pside')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pside.classList.contains('open')) { setMenu(false); pmBtn.focus(); } });
     desktop.addEventListener('change', function () { setMenu(false); });
+    // below 1024 the stuck bar fills the strip under the header (.is-stuck); stuck = its top has reached the sticky offset
+    var stuckOn = false;
+    function checkStuck() {
+      var lim = stuckOn ? 0 : parseFloat(getComputedStyle(pside).top) || 0;
+      var on = !desktop.matches && pside.getBoundingClientRect().top <= lim + 0.5;
+      if (on === stuckOn) return;
+      stuckOn = on; pside.classList.toggle('is-stuck', on); pside.classList.remove('stuck-ready');
+      if (on) requestAnimationFrame(function () { requestAnimationFrame(function () { if (stuckOn) pside.classList.add('stuck-ready'); }); });
+    }
+    addEventListener('scroll', checkStuck, { passive: true }); addEventListener('resize', checkStuck); desktop.addEventListener('change', checkStuck); checkStuck();
   }
   function spy() {
     var line = (desktop.matches ? 140 : 170), i = 0;

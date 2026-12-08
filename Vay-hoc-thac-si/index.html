@@ -369,7 +369,8 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 @media (min-width:768px){ .why p{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600} }
 
 /* ĐĂNG KÝ - framed reveal info side */
-.finfo .eyebrow{margin-bottom:-28px;color:var(--light-64)}
+.finfo .eyebrow{margin-bottom:-12px;color:var(--light-64)}
+@media (min-width:768px){ .finfo .eyebrow{margin-bottom:-28px} }
 .fnote{color:var(--light-88);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 .form .req{color:var(--error)}
 
@@ -387,12 +388,14 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 .frame-in{position:relative;height:100%;display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,80px);align-items:center;padding:20px}
 @media (min-width:768px){ .frame-in{padding:clamp(24px,4vw,40px)} }
 @media (min-width:1024px){ .frame-in{grid-template-columns:minmax(0,1fr) minmax(0,460px);padding:clamp(16px,3vh,40px) clamp(24px,4vw,56px)} }
-.finfo{display:flex;flex-direction:column;gap:48px;color:#fff;transform:translateX(var(--ix,0%));opacity:var(--io,1)}
+.finfo{display:flex;flex-direction:column;gap:24px;color:#fff;transform:translateX(var(--ix,0%));opacity:var(--io,1)}   /* tighter on phones (user, 2026-12-08) */
+@media (min-width:768px){ .finfo{gap:48px} }
 .finfo .h2{}
 .fsec .form{transform:translateX(var(--fx,0%));opacity:var(--io,1)}
-.coop-contact{display:flex;flex-direction:column;gap:14px}
-.coop-contact a{display:flex;align-items:center;gap:12px;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
-.coop-contact svg{width:20px;height:20px;flex:none;color:var(--light-blue)}
+.coop-contact{display:flex;flex-direction:column;gap:10px}
+.coop-contact a{display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px;letter-spacing:0;font-weight:600}   /* b1 on phones (user, 2026-12-08) */
+.coop-contact svg{width:18px;height:18px;flex:none;color:var(--light-blue)}
+@media (min-width:768px){ .coop-contact{gap:14px} .coop-contact a{gap:12px;font-size:20px;line-height:26px;letter-spacing:-.02em} .coop-contact svg{width:20px;height:20px} }
 .coop-contact .lb{color:var(--light-64);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .form{background:var(--lift);border-radius:var(--r-lg);padding:24px 28px;box-shadow:0 4px 80px rgba(37,18,55,.08);display:flex;flex-direction:column;gap:14px}
 .form-fields{display:flex;flex-direction:column;gap:12px}
