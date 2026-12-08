@@ -6,12 +6,12 @@
    - Matching ignores Vietnamese diacritics ("hoc bong" finds "Học bổng"); matched words are highlighted.
    - Keyboard: ↑ ↓ to move, Enter to open, Esc to close; focus stays inside the panel while it is open.
    - Enter with nothing selected = full results page (Tim-kiem/index.html?q=...).
-   Index: search/index.js (generated from the site's data), loaded the first time search is used.
+   Index: assets/search/index.js (generated from the site's data), loaded the first time search is used.
    ===================================================================== */
 (function () {
   var hd = document.getElementById('siteHeader'), hdMain = hd && hd.querySelector('.hd-main');
   if (!hd || !hdMain) return;
-  var ROOT = new URL('../', document.currentScript.src).href;
+  var ROOT = new URL('../../', document.currentScript.src).href;   // site root: this file lives in assets/search/
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var CSS = '' +
@@ -126,10 +126,10 @@
     page: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>'
   };
   var SUGGEST = [
-    { t: 'Chương trình Thạc sĩ', d: 'Bằng thạc sĩ quốc tế cho người đi làm, học tại Việt Nam hoặc du học.', u: 'Homepage/index.html#chuong-trinh', img: 'Homepage/assets/option-2/mentoring.webp' },
-    { t: 'PSO Insight', d: 'Góc nhìn, phân tích và bài viết chuyên môn từ chuyên gia PSO.', u: 'Tieu-diem/index.html', img: 'Homepage/assets/option-2/writing.avif' },
-    { t: 'Sự kiện', d: 'MBA Talk, webinar và hội thảo chuyên đề cùng chuyên gia và doanh nhân.', u: 'Su-kien/index.html', img: 'Homepage/assets/option-2/presenting.avif' },
-    { t: 'Cẩm nang học thạc sĩ', d: 'Hướng dẫn chọn chương trình, chuẩn bị hồ sơ và lên lộ trình học thạc sĩ.', u: 'Cam-nang/index.html', img: 'Homepage/assets/option-2/advising.avif' }
+    { t: 'Chương trình Thạc sĩ', d: 'Bằng thạc sĩ quốc tế cho người đi làm, học tại Việt Nam hoặc du học.', u: 'Trang-chu/index.html#chuong-trinh', img: 'Trang-chu/assets/option-2/mentoring.webp' },
+    { t: 'PSO Insight', d: 'Góc nhìn, phân tích và bài viết chuyên môn từ chuyên gia PSO.', u: 'Tieu-diem/index.html', img: 'Trang-chu/assets/option-2/writing.avif' },
+    { t: 'Sự kiện', d: 'MBA Talk, webinar và hội thảo chuyên đề cùng chuyên gia và doanh nhân.', u: 'Su-kien/index.html', img: 'Trang-chu/assets/option-2/presenting.avif' },
+    { t: 'Cẩm nang học thạc sĩ', d: 'Hướng dẫn chọn chương trình, chuẩn bị hồ sơ và lên lộ trình học thạc sĩ.', u: 'Cam-nang/index.html', img: 'Trang-chu/assets/option-2/advising.avif' }
   ];
   var QUICK = ['MBA', 'ACCA', 'Học bổng', 'IELTS', 'CEO MasterClass', 'AI'];
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
@@ -203,7 +203,7 @@
   }
   function load() {
     if (INDEX || loading) return; loading = true;
-    var sc = document.createElement('script'); sc.src = ROOT + 'search/index.js'; sc.async = true;
+    var sc = document.createElement('script'); sc.src = ROOT + 'assets/search/index.js'; sc.async = true;
     sc.onload = function () {
       INDEX = (window.PSO_SEARCH || []).map(function (e, i) { e._i = i; e._t = norm(e.t); e._x = norm(e.x + ' ' + e.m + ' ' + e.ty); return e; });
       panel.classList.remove('busy'); if (input.value.trim()) search();

@@ -77,7 +77,7 @@ s = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content=
 s = s.replace('</style>', '</style>\n<link rel="stylesheet" href="cn.css">', 1)
 s = re.sub(r'<main id="main">.*?</main>\n', MAIN, s, 1, flags=re.S)
 # drop the search page's own index + results script, keep shell scripts
-s = re.sub(r'<script src="\.\./search/index\.js"></script>\s*<script>.*?</script>\s*', '<script src="data.js"></script>\n<script src="cn.js"></script>\n', s, 1, flags=re.S)
+s = re.sub(r'<script src="\.\./assets/search/index\.js"></script>\s*<script>.*?</script>\s*', '<script src="data.js"></script>\n<script src="cn.js"></script>\n', s, 1, flags=re.S)
 # this page is the destination of the "Chứng nhận học viên" utility link
 s = s.replace('href="https://certificate.pso.edu.vn/vi"', 'href="index.html"')
 OUT.write_text(s, encoding='utf8')

@@ -35,7 +35,7 @@ SHELL_TOP = SHELL_TOP.replace(' aria-current="page"', '').replace('href="../../D
 # main-site footer too (user, 2026-12-02: "Use main footer") - replaces the source CEO footer bar
 SHELL_FOOT = deeper(SRC[SRC.index('<!-- ================= FOOTER (dark'):SRC.index('</footer>') + 9]).replace(' aria-current="page"', '')
 SHELL_FOOT = SHELL_FOOT.replace('href="../../Dao-tao-ngan-han/CEO-MasterClass/index.html"', 'href="../../Dao-tao-ngan-han/CEO-MasterClass/index.html" aria-current="page"')
-SHELL_JS = SRC[SRC.index('<script src="../pattern/pso-pattern.js">'):SRC.index('</body>')]
+SHELL_JS = SRC[SRC.index('<script src="../assets/pattern/pso-pattern.js">'):SRC.index('</body>')]
 SHELL_JS = deeper(re.sub(r"\n\s*/\* -+ HERO: headline \+ sub rise -+ \*/\n\s*var heroHead = .*?\n\s*requestAnimationFrame\(function \(\) \{ heroHead\.classList\.add\('in'\); \}\);", '', SHELL_JS))
 assert 'heroHead' not in SHELL_JS
 CSS = rd('Dao-tao-ngan-han/_build/ceo.css')
@@ -385,7 +385,7 @@ def page():
 {SHELL_JS}<script src="{A}lottie/lottie_light.min.js" defer></script>
 <script>
 {JS}</script>
-<script src="../../shared/form-scroll.js" defer></script>
+<script src="../../assets/shared/form-scroll.js" defer></script>
 </body>
 </html>
 '''

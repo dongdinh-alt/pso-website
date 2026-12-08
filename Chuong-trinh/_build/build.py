@@ -395,7 +395,7 @@ def r_band(b):
         return (f'<div class="cband cb-topics fade"><div class="cb-topics-top"><div class="cband-txt">{eb}{h}{p}</div><div class="acts">{acts}</div></div>'
                 f'<div class="cb-chips">{chips}</div></div>')
     if b.get('style') == 'global':   # PSO Global sub-brand band (user, 2026-11-26): red→royal gradient, white PSO Global logo, no PSO pattern
-        logo = f'<img class="cb-logo" src="{R}Logo/PSOGlobal.svg" alt="PSO Global">'
+        logo = f'<img class="cb-logo" src="{R}assets/Logo/PSOGlobal.svg" alt="PSO Global">'
         return f'<div class="cband cband--global on-dark fade"><div class="cband-txt">{logo}{eb}{h}{p}</div><div class="acts">{acts}</div></div>'
     if b.get('style') == 'blue':   # Light Blue band, Periwinkle pattern light (DS roles) - user, 2026-11-26
         pat = '<pso-pattern class="pat-corner" flip reach="1" min-flute="28" base="#DEE5FF" light="#7473C0" light-opacity="0.55" aria-hidden="true"></pso-pattern>'
@@ -875,7 +875,7 @@ def doc_html(P, hero, main, form, schema, c2ic, gen='programs.py'):
     if not loc.startswith('Chuong-trinh/'):   # certificate pages: mark their own links in the menus as the current page
         me = f'href="{R}{loc}/index.html"'
         hdr = hdr.replace(me + '>', me + ' aria-current="page">'); ftr = ftr.replace(me + '>', me + ' aria-current="page">')
-    hdr = hdr.replace(f'href="{R}Homepage/index.html#tu-van"', 'href="#dang-ky"')
+    hdr = hdr.replace(f'href="{R}Trang-chu/index.html#tu-van"', 'href="#dang-ky"')
     pbar = (f'<div class="pbar" id="pbar"><a class="btn btn-secondary" href="{P["cta2"][1]}">{c2ic}{esc(P["cta2"][0])}</a>'
             f'<a class="btn btn-primary" href="#dang-ky">Đăng ký tư vấn</a></div>')
     lbox = (f'<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Video" aria-hidden="true"><button class="lbox-x" type="button" aria-label="Đóng video">'
@@ -907,12 +907,12 @@ def doc_html(P, hero, main, form, schema, c2ic, gen='programs.py'):
 {pbar}
 {lbox}
 {ftr}
-<script src="{R}pattern/pso-pattern.js"></script>
+<script src="{R}assets/pattern/pso-pattern.js"></script>
 <script src="{up}program.js"></script>
-<script src="{R}shared/tabs.js"></script>
-<!-- Header search panel (shared): search/search.js + search/index.js -->
-<script src="{R}shared/form-scroll.js" defer></script>
-<script src="{R}search/search.js" defer></script>
+<script src="{R}assets/shared/tabs.js"></script>
+<!-- Header search panel (shared): assets/search/search.js + assets/search/index.js -->
+<script src="{R}assets/shared/form-scroll.js" defer></script>
+<script src="{R}assets/search/search.js" defer></script>
 </body>
 </html>
 '''
@@ -957,7 +957,7 @@ THEMES = {
     # MBA Talent: Talent brand guide. No PSO fluted pattern - every pso-pattern in the content becomes the Talent chevron pattern.
     'mba-talent': ('talent', {}, 'talent'),
     'pso-global': ('global', {}, 'none'),   # gradient Electric Red -> Royal Purple; no PSO pattern in the content (user, 2026-11-13)
-    'western-mba': ('western', {}, 'none'),   # Western palette from Logo/WMBA.svg (maroon #990033 primary + purple #4E2D83); no PSO pattern in the content (user, 2026-11-13)
+    'western-mba': ('western', {}, 'none'),   # Western palette from assets/Logo/WMBA.svg (maroon #990033 primary + purple #4E2D83); no PSO pattern in the content (user, 2026-11-13)
 }
 def theme(P, out):
     t = THEMES.get(P['slug'])
@@ -969,7 +969,7 @@ def theme(P, out):
     for k, v in pats.items(): mid = mid.replace(k, v)
     if own == 'talent':
         mid, n = re.subn(r'<pso-pattern class="([^"]*)"[^>]*></pso-pattern>', r'<talent-pattern class="\1" aria-hidden="true"></talent-pattern>', mid)
-        out = out.replace('<script src="../../pattern/pso-pattern.js"></script>', '<script src="../../pattern/pso-pattern.js"></script>\n<script src="../../pattern/talent-pattern.js"></script>')
+        out = out.replace('<script src="../../assets/pattern/pso-pattern.js"></script>', '<script src="../../assets/pattern/pso-pattern.js"></script>\n<script src="../../assets/pattern/talent-pattern.js"></script>')
     if own == 'none':
         mid = re.sub(r'<pso-pattern [^>]*></pso-pattern>', '', mid)
     return out[:a] + mid + out[b:]

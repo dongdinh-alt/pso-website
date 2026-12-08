@@ -43,15 +43,15 @@ ICONS = {
 }
 
 PH = '[Cần bổ sung dữ liệu thực tế]'
-FORM_IMG = R + 'Homepage/assets/option-2/advising.avif'
+FORM_IMG = R + 'Trang-chu/assets/option-2/advising.avif'
 BROCHURE = '#'   # TODO marcom: brochure PDF links per programme
 FORM_NOTE = 'Để lại thông tin, tư vấn viên PSO liên hệ trực tiếp với bạn trong 24h.'   # from brief tab 5 sub (shortened by Claude)
 
 NETS = {'type': 'nets', 'eyebrow': 'Mạng lưới học tập suốt đời', 'title': 'Học xong, cộng đồng vẫn ở lại.',
         'comment': 'Section 11 (PSO Connect · MBA Talk · PSO Insight). Title + one-line descriptions are Claude\'s (brief asks for 1 line each, none given); "PSO Talent Connect", "MBA Connect" → "PSO Connect" (C12).',
         'items': [
-            {'h': 'PSO Connect', 'logo': 'Logo/PSO%20Connect.svg', 'href': R + 'PSO-Connect/index.html', 'p': 'Cộng đồng dành riêng cho các cựu học viên MBA của PSO cùng xây dựng mạng lưới giá trị, chia sẻ kinh nghiệm và mở ra cơ hội phát triển bản thân.'},
-            {'h': 'MBA Talk', 'logo': 'Logo/PSO%20MBA%20talk.svg', 'href': R + 'Su-kien/index.html', 'p': 'Chuỗi hội thảo chia sẻ về xu hướng và insights trong 4 lĩnh vực Tài chính, Nhân sự, Marketing, Quản lý dữ liệu.'},
+            {'h': 'PSO Connect', 'logo': 'assets/Logo/PSO%20Connect.svg', 'href': R + 'PSO-Connect/index.html', 'p': 'Cộng đồng dành riêng cho các cựu học viên MBA của PSO cùng xây dựng mạng lưới giá trị, chia sẻ kinh nghiệm và mở ra cơ hội phát triển bản thân.'},
+            {'h': 'MBA Talk', 'logo': 'assets/Logo/PSO%20MBA%20talk.svg', 'href': R + 'Su-kien/index.html', 'p': 'Chuỗi hội thảo chia sẻ về xu hướng và insights trong 4 lĩnh vực Tài chính, Nhân sự, Marketing, Quản lý dữ liệu.'},
             {'h': 'PSO Insight', 'href': R + 'Tieu-diem/index.html', 'p': 'Góc nhìn, phân tích và bài viết chuyên môn từ chuyên gia PSO.'},
         ]}
 
@@ -79,13 +79,13 @@ PSO_MBA_FAQ = [   # questions verbatim from psomba.com/pso-mba/faqs/ (brief 9.5.
 ]
 F = dict(PSO_MBA_FAQ)
 PSO_MBA = {
-    'slug': 'pso-mba', 'folder': 'PSO-MBA', 'name': 'PSO MBA', 'brief_tab': '7. PSO MBA', 'logo': 'Logo/PSOMBA.svg',
+    'slug': 'pso-mba', 'folder': 'PSO-MBA', 'name': 'PSO MBA', 'brief_tab': '7. PSO MBA', 'logo': 'assets/Logo/PSOMBA.svg',
     'desc': 'Là mô hình đào tạo nhà quản lý trẻ, PSO MBA được chứng nhận bởi Đại học Western Sydney, Australia, xếp hạng #1 đại học ảnh hưởng trên toàn cầu.',
     'cta2': ('Tải Brochure', BROCHURE),
     'side_facts': [('Bằng cấp', 'MBA Western Sydney University'), ('Thời gian học', '2 năm'), ('Hình thức', 'On-campus & Online')],
     'hero': {
-        'comment': 'Brief section 1. Visual: the PSO MBA promo video used on psomba.com (Homepage/assets/option-2/pso-mba.mp4). EN headline: "Practise management before you are promoted to it." Fact labels are Claude\'s.',
-        'video': R + 'Homepage/assets/option-2/pso-mba-720.mp4', 'poster': R + 'Homepage/assets/option-2/hero-mba.webp',
+        'comment': 'Brief section 1. Visual: the PSO MBA promo video used on psomba.com (Trang-chu/assets/option-2/pso-mba.mp4). EN headline: "Practise management before you are promoted to it." Fact labels are Claude\'s.',
+        'video': R + 'Trang-chu/assets/option-2/pso-mba-720.mp4', 'poster': R + 'Trang-chu/assets/option-2/hero-mba.webp',
         # no logo and no eyebrow above the headline (user, 2026-11-25) - the headline names the programme
         'h1': 'PSO MBA\nPurpose. Transform. Impact', 'h1_sm': True,   # brief 2026-11-25; two lines at h2 size so it clears the speaker's face (user, 2026-12-01; the "-" separator became the line break)
         'sub': 'Là mô hình đào tạo nhà quản lý trẻ, PSO MBA được chứng nhận bởi Đại học Western Sydney, Australia, xếp hạng #1 đại học ảnh hưởng trên toàn cầu.',
@@ -279,7 +279,7 @@ TALENT_STEPS = [('Tham dự Info Session',), ('Tìm hiểu chương trình',), (
 TALENT_DL = [{'style': 'wash', 'eb': 'Tài liệu ứng tuyển', 'h': '2 file cần tải', 'ps': ['Gửi form đề cử cho người giới thiệu, rồi nộp đơn ứng tuyển trước hạn.'],
               'acts': [('Form đề cử', '#', 'secondary', 'dl'), ('Đơn ứng tuyển PDF', '#', 'primary', 'dl')]}]
 MBA_TALENT = {
-    'slug': 'mba-talent', 'folder': 'MBA-Talent', 'name': 'MBA Talent', 'brief_tab': '8. MBA Talent', 'logo': 'Logo/MBATALENT-ngang-mau.svg',
+    'slug': 'mba-talent', 'folder': 'MBA-Talent', 'name': 'MBA Talent', 'brief_tab': '8. MBA Talent', 'logo': 'assets/Logo/MBATALENT-ngang-mau.svg',
     'desc': 'MBA Talent là chương trình học bổng thường niên của Viện ISB và Đại học Western Sydney dành cho quản lý cấp trung: học bổng 25%, 50% hoặc 100% học phí.',
     'cta2': ('Tải thông tin', '#'),   # TODO: info PDF; label 'Tải thông tin' (user, 2026-11-25)
     'side_facts': [('Bằng cấp', 'MBA Western Sydney University'), ('Thời gian học', '2 năm'), ('Hình thức', 'Kết hợp,\nưu tiên học trực tiếp')],   # \n = line break (user, 2026-11-25)   # from the FAQ (11.4)
@@ -453,7 +453,7 @@ def _faq(uni, deg, dur, fee, sched2, teach2):
     return [(q, dur if a is None else a) for q, a in school_faq(uni, deg, fee, sched2, teach2)]
 
 PSO_GLOBAL = {
-    'slug': 'pso-global', 'folder': 'PSO-Global', 'name': 'PSO Global', 'brief_tab': '9. PSO Global', 'logo': 'Logo/PSOGlobal.svg',
+    'slug': 'pso-global', 'folder': 'PSO-Global', 'name': 'PSO Global', 'brief_tab': '9. PSO Global', 'logo': 'assets/Logo/PSOGlobal.svg',
     'desc': 'Bắt đầu tại Việt Nam, tích lũy kiến thức và kỹ năng trước khi chuyển tiếp đến Úc hoặc New Zealand, giúp bạn tối ưu thời gian và trải nghiệm học tập',
     'cta2': ('Tải Brochure', BROCHURE),
     'side_facts': [('Bằng cấp', 'Bằng của trường gốc'), ('Thời gian học', '2 năm'), ('Hình thức', 'Giai đoạn 1 tại TP.HCM, giai đoạn 2 tại Úc / New Zealand hoặc Việt Nam')],   # from hero sub + section 3.0; 2 năm = "02 Giai đoạn, 02 năm học" (13.x)
@@ -619,10 +619,10 @@ _take(PSO_GLOBAL, 'tong-quan', 'Vay học')
 
 # Section photos (user, 2026-11-09: "add stock photos so sections are more captivating") - a wide photo under the
 # section heading; existing project stock, none repeated on a page
-O2 = R + 'Homepage/assets/option-2/'
+O2 = R + 'Trang-chu/assets/option-2/'
 for P, pics in [(PSO_MBA, {'chuong-trinh-hoc': ('../assets/pso-mba-class.webp', '50% 40%'), 'tuyen-sinh': (O2 + 'focus.avif', '50% 35%'),
                            'hoc-phi-hoc-bong': (O2 + 'boardroom.avif', '50% 50%'), 'vay-hoc': (O2 + 'consult.webp', '50% 50%')}),
-                (MBA_TALENT, {'chuong-trinh-hoc': (R + 'Homepage/assets/programs/expertise-1.avif', '50% 30%'), 'tuyen-sinh': (O2 + 'manager.avif', '50% 30%'),
+                (MBA_TALENT, {'chuong-trinh-hoc': (R + 'Trang-chu/assets/programs/expertise-1.avif', '50% 30%'), 'tuyen-sinh': (O2 + 'manager.avif', '50% 30%'),
                               'hoc-phi-hoc-bong': (O2 + 'boardroom.avif', '50% 50%')}),
                 (PSO_GLOBAL, {'so-sanh': (O2 + 'laptops.avif', '50% 45%')})]:
     for slug, (src, pos) in pics.items(): _tab(P, slug)['img'] = (src, pos)
@@ -642,9 +642,9 @@ _as(PSO_MBA, 'tong-quan', 'Vì sao PSO MBA', type='points', cards=True, items=_b
 _as(PSO_MBA, 'tong-quan', 'Mạng lưới học tập suốt đời', type='linkrows', items=NETS['items'])
 _sub = _blk(PSO_MBA, 'chuong-trinh-hoc', 'Danh sách môn học')['items']
 _as(PSO_MBA, 'chuong-trinh-hoc', 'Danh sách môn học', type='curriculum', items=[
-    {'eb': 'Giai đoạn 1', 'h': 'Nền tảng', 'p': _sub[0]['ps'][0], 'list': _sub[0]['list'], 'img': R + 'Homepage/assets/option-2/peers.avif',
+    {'eb': 'Giai đoạn 1', 'h': 'Nền tảng', 'p': _sub[0]['ps'][0], 'list': _sub[0]['list'], 'img': R + 'Trang-chu/assets/option-2/peers.avif',
      'box': {'h': 'Practice Component', 'p': 'Tập trung tối ưu năng lực thực chiến, các học phần Practice Component thuộc chương trình PSO Executive được dẫn dắt bởi những chuyên gia đến từ doanh nghiệp lớn và tập đoàn đa quốc gia, tập trung vào kỹ năng giải quyết vấn đề thực tế.'}},   # source note as a soft box (user, 2026-12-01)
-    {'eb': 'Giai đoạn 2', 'h': 'Quản trị đổi mới trong kinh doanh', 'p': _sub[1]['ps'][0], 'list': _sub[1]['list'], 'img': R + 'Homepage/assets/option-2/laptops.avif',
+    {'eb': 'Giai đoạn 2', 'h': 'Quản trị đổi mới trong kinh doanh', 'p': _sub[1]['ps'][0], 'list': _sub[1]['list'], 'img': R + 'Trang-chu/assets/option-2/laptops.avif',
      'sub': {'eb': 'Dự án', 'h': 'Giải quyết vấn đề trong doanh nghiệp', 'p': _sub[2]['ps'][0], 'list': _sub[2]['list']}}],   # projects belong to Giai đoạn 2, listed under its 4 subjects (user, 2026-12-01)
     note='Các môn học có thể thay đổi theo sự điều chỉnh của Đại học Western Sydney: Leading Contemporary Organisation · Environmental Management: A Business Perspective · Project Management.')   # Practice Component sentence moved into the box
 _as(PSO_MBA, 'chuong-trinh-hoc', 'Phương pháp PSO', type='statement', kicker='Problem Solving in Organisation',   # ⚠ brief 9.1.4 note: how cases, projects and assessment run is still missing - placeholder removed from the page (user, 2026-11-25)
@@ -656,7 +656,7 @@ _cs = _blk(PSO_MBA, 'chuong-trinh-hoc', 'Hình thức & địa điểm')['items'
 _as(PSO_MBA, 'chuong-trinh-hoc', 'Hình thức & địa điểm', type='rows', items=[   # brief 9.1.5 (2026-11-25)
     {'k': 'Hình thức', 'ps': ['On-campus và Online']}, {'k': 'Thời lượng', 'ps': ['2 năm']},
     {'k': 'Cơ sở học', 'sub': _cs['h'], 'ps': _cs['ps']}],
-    video=(R + 'Homepage/assets/option-2/pso-mba.mp4', R + 'Homepage/assets/option-2/hero-mba.webp', 'Video giới thiệu PSO MBA'))   # player (user, 2026-11-25); ⚠ swap in the campus video from brief 9.1.5 when it arrives - the PSO MBA promo stands in
+    video=(R + 'Trang-chu/assets/option-2/pso-mba.mp4', R + 'Trang-chu/assets/option-2/hero-mba.webp', 'Video giới thiệu PSO MBA'))   # player (user, 2026-11-25); ⚠ swap in the campus video from brief 9.1.5 when it arrives - the PSO MBA promo stands in
 _en = _take(PSO_MBA, 'tuyen-sinh', 'Điều kiện tiếng Anh')
 _as(PSO_MBA, 'tuyen-sinh', 'Điều kiện học vấn', type='rows', eyebrow='Điều kiện học thuật', items=[   # brief 9.2.2-9.2.3 wording (2026-11-25); split from English (user, 2026-11-26)
     {'k': 'Học vấn', 'list': ['Tốt nghiệp chương trình Cử nhân hoặc cao hơn thuộc khối ngành Kinh tế tại một trường Đại học được Western Sydney Việt Nam công nhận; HOẶC',
@@ -706,9 +706,9 @@ _as(PSO_MBA, 'hoc-phi-hoc-bong', 'Thanh toán', type='rows', items=[{'k': 'Trả
 _as(PSO_MBA, 'vay-hoc', 'Điều kiện', type='points', cards=True, items=_blk(PSO_MBA, 'vay-hoc', 'Điều kiện')['items'])
 
 # MBA Talent
-# Alumni companies show as logos from Partners/ (user, 2026-11-25; Medlog + PMAX files supplied by the user the same day).
-_CO_LOGO = {'Home Credit': 'Partners/home-credit-international-a-s-logo-vector.svg', 'Nestlé': 'Partners/Asset 7.svg', 'adidas': 'Partners/Asset 51.svg',
-            'Samsung': 'Partners/path20.svg', 'Nike': 'Partners/nike.png', 'Medlog': 'Partners/medlog.png', 'PMAX': 'Partners/pmax.png'}
+# Alumni companies show as logos from assets/Partners/ (user, 2026-11-25; Medlog + PMAX files supplied by the user the same day).
+_CO_LOGO = {'Home Credit': 'assets/Partners/home-credit-international-a-s-logo-vector.svg', 'Nestlé': 'assets/Partners/Asset 7.svg', 'adidas': 'assets/Partners/Asset 51.svg',
+            'Samsung': 'assets/Partners/path20.svg', 'Nike': 'assets/Partners/nike.png', 'Medlog': 'assets/Partners/medlog.png', 'PMAX': 'assets/Partners/pmax.png'}
 for _a in _blk(MBA_TALENT, 'tong-quan', 'Học viên MBA Talent đến đâu')['items']:
     if _a['co'] in _CO_LOGO: _a['logo'] = _CO_LOGO[_a['co']]
 _as(MBA_TALENT, 'tong-quan', 'Ai phù hợp', type='points', items=_blk(MBA_TALENT, 'tong-quan', 'Ai phù hợp')['items'])
@@ -728,7 +728,7 @@ TOPICS = [('Điều kiện & IELTS', CAM + 'hoc-thac-si-can-ielts-bao-nhieu'), (
           ('Học thạc sĩ khi đang đi làm', CAM + 'chuong-trinh-thac-si-cho-nguoi-di-lam'), ('Bằng quốc tế & công nhận', CAM + 'bang-thac-si-quoc-te-co-duoc-cong-nhan-tai-viet-nam-khong')]
 
 # PSO MBA
-_band(PSO_MBA, 'chuong-trinh-hoc', 'Xem toàn bộ lộ trình trong brochure').update(variant='photo', img=R + 'Homepage/assets/option-2/presenting.avif',
+_band(PSO_MBA, 'chuong-trinh-hoc', 'Xem toàn bộ lộ trình trong brochure').update(variant='photo', img=R + 'Trang-chu/assets/option-2/presenting.avif',
     ps=['2 năm, 10 môn học và dự án kinh doanh - tất cả trong một tài liệu.'],   # line is Claude's
     acts=[('Tải Brochure', BROCHURE, 'primary', 'dl'), ('Đăng ký tư vấn', '#dang-ky', 'secondary')])
 _band(PSO_MBA, 'tuyen-sinh', 'Nộp hồ sơ / Đăng ký tư vấn').update(variant='advisor',
@@ -796,7 +796,7 @@ WMBA_FAQ = [
 ]
 WMBA_P1 = ['Integrated Business Experience', 'Managing Information System', 'Information for Decision Making', 'Leading for Social Impact', 'Frontiers of Branding', 'Strategic Business Management']
 WESTERN_MBA = {
-    'slug': 'western-mba', 'folder': 'Western-MBA', 'name': 'Western MBA', 'brief_tab': 'pso.edu.vn/chuong-trinh/western-mba (no brief tab)', 'logo': 'Logo/WMBA.svg',
+    'slug': 'western-mba', 'folder': 'Western-MBA', 'name': 'Western MBA', 'brief_tab': 'pso.edu.vn/chuong-trinh/western-mba (no brief tab)', 'logo': 'assets/Logo/WMBA.svg',
     'desc': 'Bệ phóng sự nghiệp dành cho các quản lý cấp trung với lịch trình linh hoạt, học từ các giảng viên, chuyên gia hàng đầu, kết nối cộng đồng quản lý, rèn luyện tư duy lãnh đạo chuẩn quốc tế, và nhận tấm bằng Thạc sĩ danh giá từ Western Sydney University.',
     'cta2': ('Ứng tuyển', WMBA_APPLY),   # the source sidebar's second button
     'side_facts': [('Bằng cấp', 'Bằng MBA Western Sydney University'), ('Thời gian học', '21-24 tháng'), ('Hình thức', 'Hybrid (Live & On-campus)')],

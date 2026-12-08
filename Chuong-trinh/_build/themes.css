@@ -49,7 +49,7 @@ body.theme-talent .tag-wash{background:var(--talent-blue);color:#fff}
 body.theme-talent .card--peri{color:#fff}
 /* form contact icons (hotline, email): Talent Red - the soft hover tint they used is invisible on Navy (user, 2026-11-13) */
 body.theme-talent .coop-contact svg{color:var(--talent-periwinkle)}   /* light icon on the dark form frame; red disappeared on the Navy scrim (user, 2026-11-25) */
-/* Talent pattern (pattern/talent-pattern.js, artwork pattern/pattern 2.svg): Navy chevrons at 14% on light surfaces,
+/* Talent pattern (assets/pattern/talent-pattern.js, artwork assets/pattern/pattern 2.svg): Navy chevrons at 14% on light surfaces,
    Electric Blue at 45% on Navy surfaces; one full-strength Red chevron either way */
 body.theme-talent talent-pattern{--tp-fill:rgba(8,41,99,.14)}   /* a texture behind content: buttons and text stay readable; the red chevron stays full strength */
 body.theme-talent :is(.plan--feat, .card--royal, .cband--royal, .cb-center, .statband, .card--peri, .cb-strip--deep) talent-pattern{--tp-fill:rgba(19,72,255,.45)}
@@ -85,7 +85,7 @@ body.theme-global .intake.is-next .intake-c::before{background:#FEE9EB}
 body.theme-global .intake-badge{background:var(--global-grad)}
 body.theme-global .intake.is-next .intake-t b{color:var(--global-red)}
 
-/* ---------- Western MBA - palette from the Western MBA logo (Logo/WMBA.svg): Western Maroon #990033 + Western Purple #4E2D83 (user, 2026-11-13).
+/* ---------- Western MBA - palette from the Western MBA logo (assets/Logo/WMBA.svg): Western Maroon #990033 + Western Purple #4E2D83 (user, 2026-11-13).
    Maroon is the primary colour: brand surfaces, actions, accents. Purple is secondary (glows, hovers). No PSO pattern in the content. ---------- */
 body.theme-western :is(.ahero, main, .pbar, .lbox){
   --western-maroon:#990033;--western-purple:#4E2D83;

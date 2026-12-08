@@ -7,7 +7,7 @@ Plain HTML/CSS/JS with no framework and no build step to serve it. Every folder 
 
 | Folder | Content |
 |---|---|
-| `Homepage/` | Homepage (`Homepage/index.html`). `option-2/` only redirects there. |
+| `Trang-chu/` | Trang chủ, the homepage (`Trang-chu/index.html`) |
 | `Chuong-trinh/` | Master's programmes: PSO MBA, MBA Talent, PSO Global, Western MBA |
 | `Chung-chi/` | Professional certificates: ACEEP, ACCA, CIMA, CIM |
 | `Dao-tao-ngan-han/` | Short courses: CEO MasterClass, Marketing Leadership, AI Transformation, AI Mastery |
@@ -15,8 +15,8 @@ Plain HTML/CSS/JS with no framework and no build step to serve it. Every folder 
 | `Tin-tuc/`, `Tieu-diem/`, `Su-kien/`, `Cam-nang/`, `Cau-chuyen-hoc-vien/` | News, PSO Insight, events, guides, student stories |
 | `PSO-Connect/`, `Vay-hoc-thac-si/`, `Chung-nhan-hoc-vien/`, `Tim-kiem/` | Talent connect, study loans, certificate lookup, search results |
 | `Chinh-sach-bao-mat/`, `Dieu-khoan-su-dung/` | Privacy policy, terms of use |
-| `shared/`, `search/`, `pattern/` | Shared scripts (tabs, form scroll, search) and the PSO pattern + fonts |
-| `Logo/`, `Partners/`, `educational partner/` | Logos |
+| `assets/shared/`, `assets/search/`, `assets/pattern/` | Shared scripts (tabs, form scroll, search) and the PSO pattern + fonts |
+| `assets/Logo/`, `assets/Partners/`, `assets/educational partner/` | Logos |
 
 ## Generated pages
 

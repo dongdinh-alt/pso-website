@@ -19,9 +19,9 @@ def _i(d): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 R = '../../'
 A = R + 'Chung-chi/assets/'
-O2 = R + 'Homepage/assets/option-2/'
+O2 = R + 'Trang-chu/assets/option-2/'
 FORM_IMG = R + 'Chuong-trinh/assets/pso-mba-class.webp'   # real PSO class, checked for cut-off heads in the frame (2026-11-25)
-CERT_LOGO = 'Logo/PSOProfessionalCertificate.svg'
+CERT_LOGO = 'assets/Logo/PSOProfessionalCertificate.svg'
 ACCA, CIMA, CIM = R + 'Chung-chi/ACCA/index.html', R + 'Chung-chi/CIMA/index.html', R + 'Chung-chi/CIM/index.html'
 AK, AS = R + 'Chung-chi/ACCA-Applied-Knowledge/index.html', R + 'Chung-chi/ACCA-Applied-Skills/index.html'
 L4, CGMA = R + 'Chung-chi/CIM-Level-4/index.html', R + 'Chung-chi/CIMA-CGMA/index.html'
@@ -118,7 +118,7 @@ ADVISOR_WHO = ('Đội ngũ tư vấn tuyển sinh', 'Hotline 0902 893 823 · ad
 # =====================================================================
 ACCA_AK = {
     'theme': 'acca', 'slug': 'acca-applied-knowledge', 'out': 'Chung-chi/ACCA-Applied-Knowledge', 'gen': 'certs.py', 'name': 'ACCA Applied Knowledge',
-    'brief_tab': 'pso.edu.vn/acca-applied-knowledge', 'logo': 'educational%20partner/14%201-1.svg', 'logo_h': 30, 'logo_alt': 'ACCA Silver Learning Partner',   # awarding body's logo in the sidebar (user, 2026-11-27)
+    'brief_tab': 'pso.edu.vn/acca-applied-knowledge', 'logo': 'assets/educational%20partner/14%201-1.svg', 'logo_h': 30, 'logo_alt': 'ACCA Silver Learning Partner',   # awarding body's logo in the sidebar (user, 2026-11-27)
     'desc': 'Chương trình nền tảng giúp xây dựng kiến thức cốt lõi về Kế toán, Tài chính và Quản trị theo chuẩn quốc tế cốt lõi và sẵn sàng bước tiếp trên hành trình chinh phục ACCA Qualification.',
     'cta2': ('Về văn bằng ACCA', ACCA),   # second CTA = the parent hub (Claude; the source has no brochure)
     'side_facts': [('Cấp độ', 'Applied Knowledge · 3 môn'), ('Chứng nhận', 'Diploma in Accounting and Business'), ('Hình thức', 'Face-to-face tại TP.HCM')],
@@ -189,7 +189,7 @@ ACCA_AK = {
 
 ACCA_AS = {
     'theme': 'acca', 'slug': 'acca-applied-skills', 'out': 'Chung-chi/ACCA-Applied-Skills', 'gen': 'certs.py', 'name': 'ACCA Applied Skills',
-    'brief_tab': 'pso.edu.vn/acca-applied-skills', 'logo': 'educational%20partner/14%201-1.svg', 'logo_h': 30, 'logo_alt': 'ACCA Silver Learning Partner',   # awarding body's logo in the sidebar (user, 2026-11-27)
+    'brief_tab': 'pso.edu.vn/acca-applied-skills', 'logo': 'assets/educational%20partner/14%201-1.svg', 'logo_h': 30, 'logo_alt': 'ACCA Silver Learning Partner',   # awarding body's logo in the sidebar (user, 2026-11-27)
     'desc': 'Applied Skills là cấp độ then chốt chuyển hóa kiến thức nền tảng thành kỹ năng thực tiễn, làm chủ các công cụ quản trị tài chính, kiểm toán, thuế và báo cáo.',
     'cta2': ('Về văn bằng ACCA', ACCA),
     'side_facts': [('Cấp độ', 'Applied Skills · 6 môn'), ('Chứng nhận', 'Advanced Diploma in Accounting and Business'), ('Khai giảng', 'FR/F7 · 02/12/2026')],
@@ -263,7 +263,7 @@ ACCA_AS = {
 
 CIM_L4 = {
     'slug': 'cim-level-4', 'out': 'Chung-chi/CIM-Level-4', 'gen': 'certs.py', 'name': 'CIM Level 4', 'title': 'Chứng chỉ CIM Level 4',
-    'brief_tab': 'pso.edu.vn/cim/cim-level-4', 'logo': 'Logo/CIM.svg', 'logo_alt': 'CIM - The Chartered Institute of Marketing',   # awarding body's logo in the sidebar (user, 2026-11-27)
+    'brief_tab': 'pso.edu.vn/cim/cim-level-4', 'logo': 'assets/Logo/CIM.svg', 'logo_alt': 'CIM - The Chartered Institute of Marketing',   # awarding body's logo in the sidebar (user, 2026-11-27)
     'desc': 'Khóa học CIM Level 4 giúp học viên nâng cao năng lực hoạch định và triển khai chiến lược Marketing chuyên nghiệp.',
     'cta2': ('Về chứng chỉ CIM', CIM),
     'side_facts': [('Cấp độ', 'CIM Level 4 · 4 module'), ('Chứng chỉ', 'Certificate in Professional & Digital Marketing'), ('Khai giảng', '01/11/2026 (dự kiến)')],
@@ -369,7 +369,7 @@ CIMA_CGMA = {
     'side_facts': [('Cấp độ', '4 cấp độ, Certificate → Strategic'), ('Chứng chỉ', 'CIMA Diplomas · ACMA/FCMA · CGMA'), ('Đối tượng', 'Sinh viên năm 3-4 UEH-ISB/WSU')],
     'hero': {
         'comment': 'Source h1 + intro. Eyebrow: Claude ("Chứng chỉ CIMA", the parent). Photo: project stock (expertise-2.avif); the source cover is a stock composite with an AI look.',
-        'img': R + 'Homepage/assets/programs/expertise-2.avif', 'pos': '60% 30%', 'eyebrow': 'Chứng chỉ CIMA', 'h1': 'CGMA Finance Leadership Programme (University)', 'h1_sm': True, 'half': True,
+        'img': R + 'Trang-chu/assets/programs/expertise-2.avif', 'pos': '60% 30%', 'eyebrow': 'Chứng chỉ CIMA', 'h1': 'CGMA Finance Leadership Programme (University)', 'h1_sm': True, 'half': True,
         'sub': 'CGMA Finance Leadership Programme (University) được thiết kế để cung cấp cho bạn những kỹ năng và kiến thức cần để thành công và thăng tiến ở các cấp độ khác nhau trong sự nghiệp của mình.',
         'facts': [('Lộ trình', '4 cấp độ, từ cơ bản đến nâng cao'), ('Chứng chỉ cao nhất', 'ACMA/FCMA và CGMA designation'), ('Chi phí', '02 gói Skills Core và Skills Plus')]},
     'form': {'h2': 'Kể mục tiêu của bạn, PSO liên hệ trong 24h.', 'note': FORM_NOTE, 'img': FORM_IMG,
@@ -632,7 +632,7 @@ ORG_ACCA = {
                 {'ic': 'coins', 'h': 'Gia tăng thu nhập', 'p': 'Nhân sự sở hữu văn bằng ACCA thường có mức thu nhập vượt trội hơn so với kế toán thông thường và được đánh giá cao trong xác thực năng lực chuyên môn'},
                 {'ic': 'award', 'h': 'Đánh giá cao bởi Big4 & MNCs', 'p': 'ACCA Qualification là một trong những văn bằng danh giá được các công ty kiểm toán hàng đầu và các doanh nghiệp đa quốc gia ưu tiên tuyển dụng'},
                 {'ic': 'globe', 'h': 'Cơ hội việc làm toàn cầu', 'p': 'Mở rộng con đường sự nghiệp tại các công ty đa quốc gia và thị trường quốc tế trên 180 quốc gia mà ACCA có mặt.'}]},
-            {'type': 'photolist', 'img': R + 'Homepage/assets/programs/expertise-1.avif', 'pos': '50% 30%', 'eyebrow': 'Dành cho học viên tại Việt Nam', 'title': 'Một văn bằng, nhiều lối đi tiếp',   # title: Claude
+            {'type': 'photolist', 'img': R + 'Trang-chu/assets/programs/expertise-1.avif', 'pos': '50% 30%', 'eyebrow': 'Dành cho học viên tại Việt Nam', 'title': 'Một văn bằng, nhiều lối đi tiếp',   # title: Claude
              'items': [{'ic': 'layers', 'h': 'Chuyển đổi hoặc liên thông nhiều chứng chỉ', 'p': 'Sở hữu Văn bằng ACCA có cơ hội thi chuyển đổi sang hầu hết các chứng chỉ nghề nghiệp như CPA VN, CA Canada, CA New Zealand, CPA Australia…'},
                        {'ic': 'scale', 'h': 'Được miễn các môn Luật và Thuế tương ứng', 'p': 'Là Hiệp hội duy nhất tại Việt Nam ký kết với Bộ tài chính để đưa môn Luật (Việt Nam) và Thuế (Việt Nam) vào Văn Bằng, học viên muốn theo đổi chứng chỉ hành nghề Kiểm toán CPA VN sẽ được miễn các môn Luật và Thuế tương ứng.'},
                        {'ic': 'cap', 'h': 'Cơ hội nhận bằng B.Sc & MS.c tại Đại học London', 'p': 'Với lộ trình học ACCA học viên sẽ có cơ hội lấy bằng Cử nhân Kế toán Chuyên nghiệp (B.Sc.) và bằng Thạc sĩ Kế toán (MS.c in Professional Accountancy) của University of London.'}]}]},
@@ -712,7 +712,7 @@ ORG_CIMA = {
              'base': {'ic': 'briefcase', 'h': 'Practical experience / lifelong learning', 'p': 'Assessment of practical experience requirements (PER)'}}]},
         {'slug': 'khoa-hoc', 'eyebrow': 'Khóa học tại PSO', 'h2': 'Chi tiết chứng chỉ', 'comment': 'Source "CHI TIẾT CHỨNG CHỈ" (one course).',
          'blocks': [{'type': 'courses', 'items': [
-             {'img': R + 'Homepage/assets/programs/expertise-2.avif', 'pos': '60% 30%', 'tags': ['4 cấp độ', 'Sinh viên năm 3-4'], 'h': 'CGMA Finance Leadership Programme (University)', 'href': CGMA,
+             {'img': R + 'Trang-chu/assets/programs/expertise-2.avif', 'pos': '60% 30%', 'tags': ['4 cấp độ', 'Sinh viên năm 3-4'], 'h': 'CGMA Finance Leadership Programme (University)', 'href': CGMA,
               'p': 'CGMA Finance Leadership Programme (University) gồm 4 cấp độ: Certificate Level, Operation Level, Management Level và Strategic Level, phù hợp với từng bước phát triển sự nghiệp.',
               'meta': [('Đối tượng', 'Sinh viên năm 3-4 thuộc chương trình UEH-ISB/WSU'), ('Chi phí', '02 gói Skills Core và Skills Plus'), ('Chứng chỉ cao nhất', 'ACMA/FCMA và CGMA designation')]}]}]},
         {'slug': 'thanh-vien', 'eyebrow': 'Thành viên', 'h2': 'Thành viên CIMA',
@@ -748,7 +748,7 @@ ORG_CIM = {
     'sections': [
         {'slug': 'gioi-thieu', 'label': 'Giới thiệu', 'comment': 'Source "CHỨNG CHỈ MARKETING QUỐC TẾ TỪ [CIM]".',
          'blocks': [{'type': 'about', 'eyebrow': 'Chứng chỉ Marketing quốc tế từ', 'title': 'The Chartered Institute of Marketing',
-                     'logo': R + 'Logo/CIM.svg', 'logo_alt': 'CIM - The Chartered Institute of Marketing', 'logo_h': 44,
+                     'logo': R + 'assets/Logo/CIM.svg', 'logo_alt': 'CIM - The Chartered Institute of Marketing', 'logo_h': 44,
                      'ps': ['Chứng chỉ CIM (The Chartered Institute of Marketing) được cấp bởi Hiệp hội Marketing chuyên nghiệp lâu đời nhất Vương quốc Anh. Đây là tổ chức được thành lập từ năm 1911, do Hoàng gia Anh công nhận.',
                             'Là chứng chỉ quốc tế uy tín trong lĩnh vực Marketing và Digital Marketing, CIM giúp người học phát triển toàn diện từ kiến thức, kỹ năng đến tư duy chiến lược. Từ đó, học viên có thể áp dụng kiến thức vào công việc thực tế và phát triển năng lực để hội nhập xu hướng Marketing hiện đại.'],
                      'figs': [{'l': 'Năm thành lập', 'v': '1911'}, {'l': 'Quốc gia công nhận', 'v': '135+'}, {'l': 'Giá trị chứng chỉ', 'v': 'Trọn đời'}, {'l': 'Đợt thi mỗi năm', 'v': '06'}]}]},

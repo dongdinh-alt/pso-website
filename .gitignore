@@ -7,7 +7,7 @@
 !/README.md
 
 # site pages
-!/Homepage/
+!/Trang-chu/
 !/Ve-PSO/
 !/Doi-tac/
 !/Giang-vien/
@@ -27,17 +27,12 @@
 !/Chung-nhan-hoc-vien/
 !/Tim-kiem/
 
-# shared code + assets
-!/search/
-!/shared/
-!/pattern/
-!/Logo/
-!/Partners/
-!/educational partner/
+# shared code + assets (logos, partner logos, pattern, search, shared scripts)
+!/assets/
 
-# Homepage: only the page, its redirect and its assets (loose root files are unused exports)
-/Homepage/*.*
-!/Homepage/index.html
+# Trang chủ: only the page and its assets (loose root files are unused exports)
+/Trang-chu/*.*
+!/Trang-chu/index.html
 
 # working files inside site folders
 *.pdf

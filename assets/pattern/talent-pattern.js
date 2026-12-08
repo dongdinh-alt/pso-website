@@ -1,5 +1,5 @@
 /* <talent-pattern> - MBA Talent sub-brand pattern (replaces the PSO fluted pattern on MBA Talent pages).
-   Source artwork: pattern/pattern 2.svg (Talent brand). A tessellation of solid chevrons in columns; every other
+   Source artwork: assets/pattern/pattern 2.svg (Talent brand). A tessellation of solid chevrons in columns; every other
    column is shifted up half a step, so the chevrons interlock with small diamond gaps. All chevrons are one colour
    (Talent Navy by default), except exactly one in Talent Red in the top row.
    Geometry from the artwork (cell width W = 91.15): shoulder 0.2796 W, band thickness 0.4789 W, row pitch 0.9578 W.

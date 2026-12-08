@@ -84,14 +84,17 @@
   /* ---------- Count-up ---------- */
   function count(el) {
     var n = +el.getAttribute('data-count'), t0 = null, dur = 2000;
+    var fx = el.tagName === 'SPAN' && el.parentNode.tagName === 'B' ? [el.parentNode] : [el], sib = el.nextElementSibling;   // blur the sign with the number (user, 2026-12-08)
+    if (fx[0] === el && sib && /^[+%]$/.test(sib.textContent.trim())) fx.push(sib);
+    function blur(v) { fx.forEach(function (x) { x.style.filter = v; }); }
     if (reduce) return;
-    el.style.filter = 'blur(6px)';
+    blur('blur(6px)');
     (function step(t) {
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       el.textContent = Math.round(n * e);
-      el.style.filter = 'blur(' + (6 * (1 - Math.min(1, k * 1.12))).toFixed(2) + 'px)';
-      if (k < 1) requestAnimationFrame(step); else el.style.filter = '';
+      blur('blur(' + (6 * (1 - Math.min(1, k * 1.12))).toFixed(2) + 'px)');
+      if (k < 1) requestAnimationFrame(step); else blur('');
     })(performance.now());
   }
   var cio = io(function (es) { es.forEach(function (e) { if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -20% 0px' });

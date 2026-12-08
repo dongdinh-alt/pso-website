@@ -25,7 +25,7 @@ def deeper(s):
 HEAD_CSS = SRC[SRC.index('<style>') + 7:SRC.index('</style>')]
 BODY_TOP = SRC[SRC.index('<body class="hd-solid">'):SRC.index('<!-- ================= Chính sách bảo mật')]
 FOOTER = SRC[SRC.index('<!-- ================= FOOTER (dark'):SRC.index('</footer>') + 9]
-SCRIPTS = SRC[SRC.index('<script src="../pattern/pso-pattern.js">'):SRC.index('</body>')]
+SCRIPTS = SRC[SRC.index('<script src="../assets/pattern/pso-pattern.js">'):SRC.index('</body>')]
 SCRIPTS = re.sub(r"\n\s*/\* -+ HERO: headline \+ sub rise -+ \*/\n\s*var heroHead = .*?\n\s*requestAnimationFrame\(function \(\) \{ heroHead\.classList\.add\('in'\); \}\);", '', SCRIPTS)
 assert 'heroHead' not in SCRIPTS
 CSS = rd('Dao-tao-ngan-han/_build/landing.css')
@@ -91,7 +91,7 @@ def cards(items, c=3, num=False):   # no corner numbers on landing cards (user, 
 def personas(items):
     out = ''.join(f'<article class="lp-pcard rv" style="--i:{i}"><div class="lp-pcard-img"><img src="{img}" alt="" loading="lazy"><span class="tag tag-glass">Đối tượng {i + 1:02d}</span></div>'
                   f'<div class="lp-pcard-body"><h3>{t}</h3><p>{p}</p></div></article>' for i, (img, t, p) in enumerate(items))
-    return f'<!-- photos: project stock (Homepage/assets), swap for course photos; "Đối tượng 01/02" tags are Claude\'s --><div class="lp-grid" style="--c:2">{out}</div>'
+    return f'<!-- photos: project stock (Trang-chu/assets), swap for course photos; "Đối tượng 01/02" tags are Claude\'s --><div class="lp-grid" style="--c:2">{out}</div>'
 def method():
     items = [('book', 'Structured Learning', 'Phát triển AI-Ready Mindset giúp bạn hiểu sâu bản chất hỗ trợ của các công cụ, chủ động lựa chọn và thiết lập quy trình phù hợp.'),
              ('brief', 'Project-based Learning', 'Thực hành trên tình huống mô phỏng công việc thực tế, dưới sự hướng dẫn của AI Trainer.'),
@@ -198,8 +198,8 @@ def aitl():
 
   <section class="lp-sec" id="doi-tuong" aria-labelledby="dt-t" style="padding-top:var(--section)"><div class="wrap">
     {head('', 'Khóa học dành cho ai?').replace('<h2 ', '<h2 id="dt-t" ')}
-    {personas([('../../Homepage/assets/option-2/boardroom.avif', 'Founder/Business Owner', 'Phải quyết định rót ngân sách vào AI năm nay hay không, nên bắt đầu từ đâu và ROI nên ưu tiên phòng ban nào?'),
-               ('../../Homepage/assets/option-2/manager.avif', 'Senior Manager/Head of Department', 'Có nhiệm vụ dẫn dắt chuyển đổi AI cho phòng ban hoặc công ty, cần lộ trình cụ thể, trình bày và bảo vệ dự án AI trước ban lãnh đạo.')])}
+    {personas([('../../Trang-chu/assets/option-2/boardroom.avif', 'Founder/Business Owner', 'Phải quyết định rót ngân sách vào AI năm nay hay không, nên bắt đầu từ đâu và ROI nên ưu tiên phòng ban nào?'),
+               ('../../Trang-chu/assets/option-2/manager.avif', 'Senior Manager/Head of Department', 'Có nhiệm vụ dẫn dắt chuyển đổi AI cho phòng ban hoặc công ty, cần lộ trình cụ thể, trình bày và bảo vệ dự án AI trước ban lãnh đạo.')])}
   </div></section>
 
   <section class="lp-sec" id="ky-nang" aria-labelledby="kn-t"><div class="wrap">
@@ -330,8 +330,8 @@ def aimw():
 
   <section class="lp-sec" id="doi-tuong" aria-labelledby="dt-t"><div class="wrap">
     {head('', 'Khóa học dành cho ai?').replace('<h2 ', '<h2 id="dt-t" ')}
-    {personas([('../../Homepage/assets/option-2/writing.avif', 'Chuyên viên', 'Cá nhân muốn nâng cao năng suất làm việc, giảm thao tác lặp lại và mở rộng khả năng sáng tạo.'),
-               ('../../Homepage/assets/option-2/lecturer.webp', 'Giáo viên', 'Có nhu cầu ứng dụng AI để soạn giáo án, tài liệu giảng dạy, sắp xếp tài liệu theo yêu cầu và tự động hóa các công việc hành chính lặp lại')])}
+    {personas([('../../Trang-chu/assets/option-2/writing.avif', 'Chuyên viên', 'Cá nhân muốn nâng cao năng suất làm việc, giảm thao tác lặp lại và mở rộng khả năng sáng tạo.'),
+               ('../../Trang-chu/assets/option-2/lecturer.webp', 'Giáo viên', 'Có nhu cầu ứng dụng AI để soạn giáo án, tài liệu giảng dạy, sắp xếp tài liệu theo yêu cầu và tự động hóa các công việc hành chính lặp lại')])}
   </div></section>
 
   <section class="lp-sec" id="ky-nang" aria-labelledby="kn-t"><div class="wrap">
@@ -387,10 +387,10 @@ def page(title, desc, slug, body):
 {body}
 {foot}
 
-{scripts}<script src="../../shared/tabs.js" defer></script>
+{scripts}<script src="../../assets/shared/tabs.js" defer></script>
 <script>
 {JS}</script>
-<script src="../../shared/form-scroll.js" defer></script>
+<script src="../../assets/shared/form-scroll.js" defer></script>
 </body>
 </html>
 '''

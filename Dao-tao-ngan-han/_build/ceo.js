@@ -87,15 +87,18 @@
   var counters = $$('[data-count]');
   function count(el) {
     var n = +el.getAttribute('data-count'), pad = +(el.getAttribute('data-pad') || 0), t0 = null, dur = 2000;
+    var fx = el.tagName === 'SPAN' && el.parentNode.tagName === 'B' ? [el.parentNode] : [el], sib = el.nextElementSibling;   // blur the sign with the number (user, 2026-12-08)
+    if (fx[0] === el && sib && /^[+%]$/.test(sib.textContent.trim())) fx.push(sib);
+    function blur(v) { fx.forEach(function (x) { x.style.filter = v; }); }
     if (reduce) return;
-    el.style.filter = 'blur(6px)';
+    blur('blur(6px)');
     function step(t) {
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = String(Math.round(n * e));
       while (v.length < pad) v = '0' + v;
       el.textContent = v;
-      el.style.filter = 'blur(' + (6 * (1 - Math.min(1, k * 1.12))).toFixed(2) + 'px)';
-      if (k < 1) requestAnimationFrame(step); else el.style.filter = '';
+      blur('blur(' + (6 * (1 - Math.min(1, k * 1.12))).toFixed(2) + 'px)');
+      if (k < 1) requestAnimationFrame(step); else blur('');
     }
     requestAnimationFrame(step);
   }

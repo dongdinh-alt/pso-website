@@ -53,7 +53,7 @@ video.ahero-bg{pointer-events:none}
 @media (min-width:1024px){ .pside-head{flex-direction:column} }
 .pside-logo{height:20px;width:auto;align-self:flex-start}
 @media (min-width:1024px){ .pside-logo{height:26px} }
-/* Underline Tabs (design system) - here vertical: the shared sliding Lift button (shared/tabs.js) moves along a 1px rail */
+/* Underline Tabs (design system) - here vertical: the shared sliding Lift button (assets/shared/tabs.js) moves along a 1px rail */
 .tab{flex:none;min-width:110px;padding:10px 24px;margin-bottom:8px;border:0;border-radius:var(--r-md);background:none;color:var(--ink-64);font:inherit;cursor:pointer;transition:color .3s var(--e-sine),background-color .3s var(--e-sine);font-size:14px;line-height:16px;letter-spacing:0;font-weight:600}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--brand);background:var(--lift)}

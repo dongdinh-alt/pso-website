@@ -28,7 +28,7 @@ def deeper(s):
 BASE_CSS = deeper(SRC[SRC.index('<style>') + 7:SRC.index('</style>')])
 SHELL_TOP = deeper(SRC[SRC.index('<body class="hd-solid">') + len('<body class="hd-solid">'):SRC.index('<!-- ================= Chính sách bảo mật')]).replace(' aria-current="page"', '')
 SHELL_FOOT = deeper(SRC[SRC.index('<!-- ================= FOOTER (dark'):SRC.index('</footer>') + 9]).replace(' aria-current="page"', '')
-SHELL_JS = SRC[SRC.index('<script src="../pattern/pso-pattern.js">'):SRC.index('</body>')]
+SHELL_JS = SRC[SRC.index('<script src="../assets/pattern/pso-pattern.js">'):SRC.index('</body>')]
 SHELL_JS = deeper(re.sub(r"\n\s*/\* -+ HERO: headline \+ sub rise -+ \*/\n\s*var heroHead = .*?\n\s*requestAnimationFrame\(function \(\) \{ heroHead\.classList\.add\('in'\); \}\);", '', SHELL_JS))
 assert 'heroHead' not in SHELL_JS
 CSS = rd('Dao-tao-ngan-han/_build/mlmc.css')
@@ -331,7 +331,7 @@ def page():
 
 {SHELL_JS}<script>
 {JS}</script>
-<script src="../../shared/form-scroll.js" defer></script>
+<script src="../../assets/shared/form-scroll.js" defer></script>
 </body>
 </html>
 '''
