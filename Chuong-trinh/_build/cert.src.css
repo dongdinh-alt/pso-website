@@ -8,32 +8,41 @@
 /* ---------- Hub page: full-width sections on the canvas ---------- */
 .org{padding-bottom:var(--section);--ink-64:rgba(37,18,55,.82);--ink-48:rgba(37,18,55,.66)}   /* muted text one step darker for reading, as in the programme panel (user, 2026-11-27) */
 .osec{padding-top:var(--section);scroll-margin-top:72px}
-.ohead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,5vw,80px);align-items:end;margin-bottom:48px}
+.ohead{display:grid;grid-template-columns:1fr;gap:20px clamp(32px,5vw,80px);align-items:end;margin-bottom:32px}
+@media (min-width:768px){ .ohead{margin-bottom:48px} }
+@media (min-width:1024px){ .ohead{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} }
 .ohead > div{display:flex;flex-direction:column;gap:16px}
 .ohead > p{color:var(--ink-88);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 /* cards that sit on Canvas inside the programme panel go white on the hub's Canvas page (tone cards keep their fill) */
 .org .fgs--cards .fg:not([class*="fg--"]){background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8)}
 
 /* About: heading + logo tile | text, figures strip below */
-.oab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,80px);align-items:start}
+.oab{display:grid;grid-template-columns:1fr;gap:32px clamp(32px,5vw,80px);align-items:start}
+@media (min-width:1024px){ .oab{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} }
 .oab-l{display:flex;flex-direction:column;gap:16px}
 .oab-logo{display:flex;align-items:center;justify-content:center;min-height:168px;margin-top:16px;padding:32px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8)}
 .oab-logo img{width:auto;max-width:100%;object-fit:contain}
-.oab-r{display:flex;flex-direction:column;gap:20px;padding-top:36px}
+.oab-r{display:flex;flex-direction:column;gap:20px;padding-top:0}
+@media (min-width:1024px){ .oab-r{padding-top:36px} }
 .oab-r p{color:var(--ink-88);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 .oab-r p:first-child{color:var(--ink);font-size:20px;line-height:28px;letter-spacing:0;font-weight:400}   /* b1 lead */
-.oab-figs{margin-top:64px}
-.oab-figs .fg b{font-size:46px;line-height:54px;letter-spacing:-.035em;font-weight:600}   /* h2 figure */
+.oab-figs{margin-top:40px}
+@media (min-width:768px){ .oab-figs{margin-top:64px} }
+.oab-figs .fg b{font-size:36px;line-height:42px;letter-spacing:-.03em;font-weight:600}
+@media (min-width:768px){ .oab-figs .fg b{font-size:46px;line-height:54px;letter-spacing:-.035em} }   /* h2 figure */
 .oab-figs .fg-l{color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}   /* b3 caption */
 .oab-figs .fg{flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding-top:28px;padding-bottom:28px}
 
 /* Photo + list */
-.pl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,80px);align-items:stretch}
-.pl-img{min-height:440px;border-radius:var(--r-lg);overflow:hidden;background:var(--depth)}
+.pl{display:grid;grid-template-columns:1fr;gap:32px clamp(32px,5vw,80px);align-items:stretch}
+@media (min-width:1024px){ .pl{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} }
+.pl-img{min-height:0;border-radius:var(--r-lg);overflow:hidden;background:var(--depth)}
+@media (min-width:1024px){ .pl-img{min-height:440px} }
 .pl-img img{width:100%;height:100%;object-fit:cover}
 .pl-txt{display:flex;flex-direction:column;justify-content:center;gap:16px}
 .pl-txt .eyebrow{color:var(--brand)}
-.pl-txt .h3{font-size:28px;line-height:34px;letter-spacing:-.025em;font-weight:600}   /* h4 */
+.pl-txt .h3{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
+@media (min-width:768px){ .pl-txt .h3{font-size:28px;line-height:34px;letter-spacing:-.025em} }   /* h4 */
 .pl-lead{color:var(--ink-64);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 .pl-items{margin-top:8px;border-top:1px solid var(--ink-16)}
 .pl-items li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--ink-8)}
@@ -41,20 +50,25 @@
 .pl-items p{margin-top:6px;color:var(--ink-64);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 
 /* Student advantages (UEH.ISB / Western Sydney) - soft panel: heading + 3 rows left, photo right; no pattern (user, 2026-11-27) */
-.oadv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);max-width:1120px;margin:0 auto;border-radius:var(--r-lg);overflow:hidden;background:var(--violet-wash)}
+.oadv{display:grid;grid-template-columns:1fr;max-width:1120px;margin:0 auto;border-radius:var(--r-lg);overflow:hidden;background:var(--violet-wash)}
+@media (min-width:1024px){ .oadv{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} }
 .oadv-txt{display:flex;flex-direction:column;gap:32px;padding:clamp(32px,3.5vw,48px)}
 .oadv-txt .eyebrow{color:var(--brand)}
-.oadv-txt .h2{margin-top:12px;font-size:36px;line-height:42px;letter-spacing:-.03em}   /* h3 step: smaller title in the panel (user, 2026-11-27) */
+.oadv-txt .h2{margin-top:12px;font-size:24px;line-height:30px;letter-spacing:-.02em}
+@media (min-width:768px){ .oadv-txt .h2{font-size:36px;line-height:42px;letter-spacing:-.03em} }   /* h3 step: smaller title in the panel (user, 2026-11-27) */
 .oadv-list{border-top:1px solid var(--ink-16)}
 .oadv-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--ink-8)}
 .oadv-list li:last-child{border-bottom:0;padding-bottom:0}
 .oadv-list h3{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
 .oadv-list p{margin-top:6px;color:var(--ink-64);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
-.oadv-img{margin:0;min-height:100%;background:var(--depth)}
+.oadv-img{margin:0;min-height:0;background:var(--depth)}
+@media (min-width:1024px){ .oadv-img{min-height:100%} }
 .oadv-img img{width:100%;height:100%;object-fit:cover}
 
 /* Course cards - the whole card links to the course page (↗ = pso.edu.vn); lift on hover, the photo never zooms */
-.ocs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
+.ocs{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:768px){ .ocs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1024px){ .ocs{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))} }
 .oc{display:flex;flex-direction:column;gap:20px;padding:12px 12px 20px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8);color:var(--ink);transition:translate .5s var(--e-sine),box-shadow .5s var(--e-sine)}
 .oc-img{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--depth)}
 .oc-img img{width:100%;height:100%;object-fit:cover}
@@ -64,7 +78,8 @@
 .oc-sub{margin-top:-6px;color:var(--brand);font-size:16px;line-height:24px;letter-spacing:0;font-weight:600}   /* b2 bold */
 .oc-body > p:not(.oc-sub){color:var(--ink-64);font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 .oc-meta{margin-top:4px;border-top:1px solid var(--ink-8)}
-.oc-meta > div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--ink-8);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.oc-meta > div{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 0;border-bottom:1px solid var(--ink-8);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+@media (min-width:768px){ .oc-meta > div{grid-template-columns:112px minmax(0,1fr);gap:16px} }
 .oc-meta dt{color:var(--ink-64)}
 .oc-foot{display:flex;justify-content:flex-end;margin-top:auto;padding-top:12px}   /* button in the right corner (user, 2026-11-27); the whole card is still the link */
 .go-tile{flex:none;width:32px;height:32px;border-radius:var(--r-md);background:var(--ink-8);color:var(--ink);display:grid;place-items:center;transition:background-color .3s var(--e-sine),color .3s var(--e-sine)}
@@ -72,9 +87,12 @@
 @media (hover:hover){ .oc:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px var(--ink-8),0 20px 50px rgba(37,18,55,.1)} .oc:hover .oc-foot .btn{background:var(--brand);border-color:var(--light-8);color:#fff} .oc:hover .oc-foot .btn-icon{width:24px} .oc:hover .oc-foot .btn-icon svg{transform:none} }
 .ocs[style*="--n:2"] .oc-img{aspect-ratio:16/9}
 /* a single course: photo left, text right */
-.ocs:has(> .oc:only-child) .oc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,48px);padding:12px}
-.ocs:has(> .oc:only-child) .oc-img{aspect-ratio:auto;min-height:360px}
-.ocs:has(> .oc:only-child) .oc-body{padding:28px 28px 16px 0}
+.ocs:has(> .oc:only-child) .oc{display:grid;grid-template-columns:1fr;gap:clamp(24px,3vw,48px);padding:12px}
+@media (min-width:1024px){ .ocs:has(> .oc:only-child) .oc{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} }
+.ocs:has(> .oc:only-child) .oc-img{aspect-ratio:3/2;min-height:0}
+@media (min-width:1024px){ .ocs:has(> .oc:only-child) .oc-img{aspect-ratio:auto;min-height:360px} }
+.ocs:has(> .oc:only-child) .oc-body{padding:0 12px}
+@media (min-width:1024px){ .ocs:has(> .oc:only-child) .oc-body{padding:28px 28px 16px 0} }
 
 /* ---------- Qualification ladder (ACCA level chart, CIMA levels, CIM levels) ---------- */
 /* Levels rise left → right like stairs: the entry note sits in row 1 above its level, the level cards stand on a common
@@ -144,9 +162,11 @@
 /* ---------- CGMA pathway (CIMA pillar chart) ---------- */
 .pil{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:16px}
 .pil-lvs{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:32px}
-.pil-rail{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;padding-top:28px;background:linear-gradient(0deg,var(--light-blue),rgba(222,229,255,.4));clip-path:polygon(50% 0,100% 28px,100% 100%,0 100%,0 28px)}
+.pil-rail{grid-column:2;grid-row:1;display:none;align-items:center;justify-content:center;padding-top:28px;background:linear-gradient(0deg,var(--light-blue),rgba(222,229,255,.4));clip-path:polygon(50% 0,100% 28px,100% 100%,0 100%,0 28px)}
+@media (min-width:768px){ .pil-rail{display:flex} }
 .pil-rail span{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--brand);white-space:nowrap;font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
-.pil-lv{display:grid;grid-template-columns:168px minmax(0,1fr);gap:20px;align-items:start}
+.pil-lv{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:start}
+@media (min-width:768px){ .pil-lv{gap:20px} }
 .pil-name{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:2px solid var(--brand)}
 .pil-name .eyebrow{color:var(--ink-48)}
 .pil-name b{color:var(--brand);font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
@@ -159,27 +179,32 @@
 .pil-case{background:var(--light-blue);color:var(--brand)}
 .pil-per{box-shadow:inset 0 0 0 1px var(--ink-16);color:var(--ink);background-image:repeating-linear-gradient(135deg,rgba(37,18,55,.03) 0 6px,transparent 6px 12px)}
 .pil-subj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.pil-s{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;padding:16px;border-radius:var(--r-md);text-align:center;color:#fff}
+.pil-s{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:96px;padding:16px;border-radius:var(--r-md);text-align:left;color:#fff}
+@media (min-width:768px){ .pil-s{flex-direction:column;justify-content:center;gap:4px;text-align:center} }
 .pil-s b{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
 .pil-s span{font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .pil-s--e{background:var(--deep)}
 .pil-s--p{background:var(--brand)}
 .pil-s--f{background:#9EADE5;color:var(--ink)}   /* Lavender (chart palette), ink text for contrast */
 .pil-s--full{min-height:0;background:var(--depth);color:var(--ink)}
-.pil-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 0 2px;text-align:center;color:var(--brand);font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.pil-labels{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 0 2px;text-align:center;color:var(--brand);font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+@media (min-width:768px){ .pil-labels{display:grid} }
 
 /* ---------- Module map (CIM Level 4 structure) ---------- */
 .mm{display:flex;flex-direction:column}
-.mm-row,.mm-join{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.mm-row,.mm-join{display:grid;grid-template-columns:1fr;gap:12px;align-items:center}
+@media (min-width:768px){ .mm-row,.mm-join{grid-template-columns:200px minmax(0,1fr);gap:24px} }
 .mm-k{display:flex;flex-direction:column;gap:4px;padding-top:12px;border-top:1px solid var(--ink-16)}
 .mm-k b{color:var(--brand);font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
 .mm-k span{color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
-.mm-mods{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:8px}
+.mm-mods{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:768px){ .mm-mods{grid-template-columns:repeat(var(--n,1),minmax(0,1fr))} }
 .mm-mods--el{padding:8px;border:1.5px dashed #9EADE5;border-radius:var(--r-lg)}   /* electives: dashed Lavender group, as on the CIM chart */
 .mm-mod{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:20px;border-radius:var(--r-md);background:var(--brand);color:#fff;text-align:center}
 .mm-mod b{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
 .mm-mod span{padding-top:10px;min-width:56%;border-top:1px solid var(--light-16);color:var(--light-88);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
-.mm-join span{grid-column:2;justify-self:center;width:32px;height:32px;margin:10px 0;border-radius:var(--r-md);background:var(--light-blue);color:var(--brand);display:grid;place-items:center;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+.mm-join span{grid-column:1;justify-self:center;width:32px;height:32px;margin:10px 0;border-radius:var(--r-md);background:var(--light-blue);color:var(--brand);display:grid;place-items:center;font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
+@media (min-width:768px){ .mm-join span{grid-column:2} }
 .mm-res{display:flex;align-items:center;justify-content:center;gap:14px;min-height:96px;padding:20px;border-radius:var(--r-md);background:var(--deep);color:#fff;text-align:center}
 .mm-res svg{flex:none;width:24px;height:24px;color:var(--light-blue)}
 .mm-res b{font-size:20px;line-height:26px;letter-spacing:-.02em;font-weight:600}
@@ -207,7 +232,9 @@
 .res-list--2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
 
 /* ---------- Subject cards ---------- */
-.mods{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
+.mods{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:768px){ .mods{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1024px){ .mods{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))} }
 .mod{display:flex;flex-direction:column;gap:12px;padding:28px 24px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8)}
 .ppanels .mod{background:var(--canvas);box-shadow:none}
 .mod-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -222,7 +249,8 @@
 .mod-lt{color:var(--ink-64) !important;font-size:11px !important;line-height:12px !important;letter-spacing:.12em !important;font-weight:600 !important;text-transform:uppercase}
 .mod-lst ul.dots{display:flex;flex-direction:column;gap:8px;color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .mod-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.mod--feat{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(24px,3vw,48px);align-items:start;padding:clamp(24px,3vw,36px)}
+.mod--feat{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:24px clamp(24px,3vw,48px);align-items:start;padding:clamp(24px,3vw,36px)}
+@media (min-width:1024px){ .mod--feat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} }
 .mod--feat,.ppanels .mod--feat{background:var(--violet-wash)}
 .mod-main{display:flex;flex-direction:column;gap:16px}
 .mod--feat h4{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600}
@@ -236,11 +264,14 @@
 .mgrp-h p{color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 
 /* ---------- One lecturer, large ---------- */
-.prof{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3vw,48px);align-items:center;margin:0;padding:12px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8)}
+.prof{display:grid;grid-template-columns:1fr;gap:clamp(24px,3vw,48px);align-items:center;margin:0;padding:12px;border-radius:var(--r-lg);background:var(--lift);box-shadow:inset 0 0 0 1px var(--ink-8)}
+@media (min-width:768px){ .prof{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)} }
+@media (min-width:1024px){ .prof{grid-template-columns:minmax(0,4fr) minmax(0,7fr)} }
 .ppanels .prof{background:var(--canvas);box-shadow:none}
 .prof-img{aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;background:var(--depth)}
 .prof-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.prof-txt{display:flex;flex-direction:column;gap:14px;padding:24px 24px 24px 0}
+.prof-txt{display:flex;flex-direction:column;gap:14px;padding:8px 12px 16px}
+@media (min-width:768px){ .prof-txt{padding:24px 24px 24px 0} }
 .prof-txt > b{font-size:28px;line-height:34px;letter-spacing:-.025em;font-weight:600}   /* h4 */
 .prof-role{color:var(--brand);font-size:16px;line-height:24px;letter-spacing:0;font-weight:600}
 .prof-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -264,10 +295,9 @@
 /* 2-column figure cards keep the card padding (the plain 2x2 strip removes it on odd cells) */
 .fgs--cards.fgs--2 .fg,.fgs--cards.fgs--2 .fg:nth-child(even),.fgs--cards.fgs--2 .fg:nth-child(n+3){padding:24px;border:0}
 
-
 /* awarding-body logo in the course sidebar may need a taller box than the 26px programme logos (lockups with a tagline) */
-.pside-logo[style*="--lh"]{height:var(--lh)}
-@media (max-width:1023px){ .pside-logo[style*="--lh"]{height:calc(var(--lh) * .75)} }
+.pside-logo[style*="--lh"]{height:calc(var(--lh) * .75)}
+@media (min-width:1024px){ .pside-logo[style*="--lh"]{height:var(--lh)} }
 
 /* plain stat band also on pages without a body theme class (the programme rule is body[class] ...) */
 .statband.statband--plain{padding:0;background:none;color:var(--ink);border-radius:0;overflow:visible}
@@ -280,14 +310,16 @@
 .acc .faq-item{padding:18px 0}
 .acc-t{display:flex;flex-direction:column;gap:4px}
 .acc-n{color:var(--brand);font-size:11px;line-height:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
-.acc-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;padding-top:18px}
+.acc-topics{display:grid;grid-template-columns:1fr;gap:16px 32px;padding-top:18px}
+@media (min-width:768px){ .acc-topics{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .acc-topics li{display:flex;flex-direction:column;gap:2px;padding-left:18px;position:relative}
 .acc-topics li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--brand)}
 .acc-topics b{font-size:16px;line-height:24px;letter-spacing:0;font-weight:600;color:var(--ink)}
 .acc-topics span{color:var(--ink-64);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 
 /* ---------- Document figure (certificate sample shown whole) ---------- */
-.cfig{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,4vw,56px);align-items:center;padding:clamp(24px,3vw,40px);border-radius:var(--r-lg);background:var(--violet-wash)}
+.cfig{display:grid;grid-template-columns:1fr;gap:24px clamp(32px,4vw,56px);align-items:center;padding:clamp(24px,3vw,40px);border-radius:var(--r-lg);background:var(--violet-wash)}
+@media (min-width:768px){ .cfig{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} }
 .cfig-txt{display:flex;flex-direction:column;gap:12px}
 .cfig-ic{width:48px;height:48px;margin-bottom:8px;border-radius:var(--r-md);background:var(--lift);color:var(--brand);display:grid;place-items:center}
 .cfig-ic svg{width:24px;height:24px}
@@ -300,42 +332,23 @@
 @media (max-width:1023px){
   .feats{grid-template-columns:repeat(2,minmax(0,1fr))}   /* feature cards 2-up on tablets, 1-up on phones (were 1-up from 1080px) */
   .fgs--cards .fg:nth-child(n){padding:24px;border:0}   /* figure cards keep their padding on tablets (the ruled strip's odd-cell rule stripped it - also fixes the programme pages) */
-  .ohead,.oab,.pl{grid-template-columns:1fr}
-  .oab-r{padding-top:0}
-  .pl-img{min-height:0;aspect-ratio:3/2}
-  .ocs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ocs:has(> .oc:only-child) .oc{grid-template-columns:1fr}
-  .ocs:has(> .oc:only-child) .oc-img{min-height:0;aspect-ratio:3/2}
-  .ocs:has(> .oc:only-child) .oc-body{padding:0 12px}
-  .oadv{grid-template-columns:1fr}
-  .oadv-img{order:-1;aspect-ratio:16/9;min-height:0}
-  .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mod--feat{grid-template-columns:1fr}
+  
+  .pl-img{aspect-ratio:3/2}
+  
+  .oadv-img{order:-1;aspect-ratio:16/9;}
+  
   .res{grid-template-columns:1fr}
   .res-donut{width:100%;max-width:280px;justify-self:center}
-  .prof{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 }
 @media (max-width:767px){
-  .oadv-txt .h2{font-size:24px;line-height:30px;letter-spacing:-.02em}
   .feats{grid-template-columns:1fr}
-  .acc-topics,.cfig{grid-template-columns:1fr}
-  .ohead{margin-bottom:32px}
-  .oab-figs{margin-top:40px}
-  .oab-figs .fg b{font-size:36px;line-height:42px;letter-spacing:-.03em}
-  .pl-txt .h3{font-size:24px;line-height:30px;letter-spacing:-.02em}
-  .ocs,.mods{grid-template-columns:1fr}
-  .oc-meta > div{grid-template-columns:1fr;gap:2px}
+  
   .res-gs,.res-list--2{grid-template-columns:1fr}
   .pil{grid-template-columns:1fr}
-  .pil-rail,.pil-labels{display:none}
-  .pil-lv{grid-template-columns:1fr;gap:12px}
+  
+  .pil-lv{grid-template-columns:1fr;}
   .pil-subj{grid-template-columns:1fr}
-  .pil-s{min-height:0;flex-direction:row;justify-content:flex-start;gap:12px;text-align:left}
-  .mm-row,.mm-join{grid-template-columns:1fr;gap:12px}
-  .mm-join span{grid-column:1}
-  .mm-mods{grid-template-columns:1fr}
-  .prof{grid-template-columns:1fr}
-  .prof-txt{padding:8px 12px 16px}
+  .pil-s{min-height:0;}
 }
 
 /* =====================================================================
@@ -390,11 +403,12 @@ body.theme-aceep .statband--plain .stat{background:var(--violet-wash)}
 body.theme-aceep .cfig-ic,body.theme-aceep .feat:hover .feat-ic{background:#fff}
 /* hero = ACEEP banner + key visual on the right (as on pso.edu.vn/aceep-2026) */
 .ahero-art{position:absolute;z-index:-1;right:clamp(24px,5vw,96px);top:120px;width:auto;height:min(470px,calc(100% - 300px));pointer-events:none}
-body.theme-aceep .ahero-scrim{background:linear-gradient(180deg,rgba(217,30,43,.7) 0,rgba(217,30,43,0) 170px),linear-gradient(90deg,rgba(217,30,43,.9) 0%,rgba(243,39,53,.7) 42%,rgba(243,39,53,.12) 68%,rgba(243,39,53,0) 100%)}   /* top band keeps the white header links readable on the banner's pale right side */
+body.theme-aceep .ahero-scrim{background:linear-gradient(180deg,rgba(217,30,43,.92) 0%,rgba(243,39,53,.85) 60%,rgba(255,134,114,.7) 100%)}
+@media (min-width:768px){ body.theme-aceep .ahero-scrim{background:linear-gradient(180deg,rgba(217,30,43,.7) 0,rgba(217,30,43,0) 170px),linear-gradient(90deg,rgba(217,30,43,.9) 0%,rgba(243,39,53,.7) 42%,rgba(243,39,53,.12) 68%,rgba(243,39,53,0) 100%)} }   /* top band keeps the white header links readable on the banner's pale right side */
 body.theme-aceep .ahero-logo{height:clamp(36px,3vw,44px)}
 body.theme-aceep .perk{background:rgba(217,30,43,.55);border-color:rgba(255,255,255,.28)}   /* the banner turns white on the right: tinted glass keeps the white text readable */
 @media (max-width:1023px){ .ahero-art{display:none} }
-@media (max-width:767px){ body.theme-aceep .ahero-scrim{background:linear-gradient(180deg,rgba(217,30,43,.92) 0%,rgba(243,39,53,.85) 60%,rgba(255,134,114,.7) 100%)} }
+@media (min-width:1024px){ .ahero-head--half{width:50%} }   /* certificate heroes: text keeps to the left half, clear of the photo / key visual (user, 2026-12-08) */
 
 /* highlighted ladder step: dots white like its text, on every theme (user, 2026-12-01) */
 body[class*="theme-"] .lad-step.is-cur ul.dots li::before,.lad-step.is-cur ul.dots li::before{background:#fff}

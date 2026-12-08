@@ -6,7 +6,7 @@
   document.querySelectorAll('h1, h2, h3, .pg-title').forEach(function (h) {
     var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n, last = null;
     while ((n = w.nextNode())) if (/\S/.test(n.nodeValue)) last = n;
-    if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+)\s*$/, '\u00a0$1');
+    if (last) last.nodeValue = last.nodeValue.replace(/(\S+)\s+(\S+)\s*$/, function (m, a, b) { return (a + b).length > 16 ? m : a + '\u00a0' + b; });   // skip when the pair is too long to fit a phone line
   });
   var clamp = function (v, a, b) { return Math.min(Math.max(v, a), b); };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
@@ -51,10 +51,11 @@
     if (hd.classList.contains('mega-open')) setTimeout(function () { pillTo(items.filter(function (it) { return it.classList.contains('active'); })[0]); }, SMART_MS);
   }
   addEventListener('resize', function () { layoutBg(); });
+  hdRow.addEventListener('transitionend', function (e) { if (e.target === hdRow) layoutBg(); });   // re-fit the glass once the row has settled
   var lastY = scrollY;
   function headerState() {
     var y = scrollY;
-    if (y < lastY - 4) hd.classList.add('utils-on');                 // scrolling up: Royal utility strip slides down
+    if (y < lastY - 4 && !mobile.matches) hd.classList.add('utils-on');   // phones have no strip: the bar stays put                 // scrolling up: Royal utility strip slides down
     else if (y > lastY + 4 || y <= 60) hd.classList.remove('utils-on'); // scrolling down / back at top: tuck it away
     lastY = y;
     setSplit(y > 60 || mobile.matches); if (hd.classList.contains('no-anim')) requestAnimationFrame(function () { hd.classList.remove('no-anim'); }); }

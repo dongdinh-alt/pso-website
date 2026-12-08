@@ -21,6 +21,7 @@
   '.hd-sbtn:hover{background:var(--ink-4)}' +
   '@media (min-width:1024px){.hd.is-split .hd-sbtn{display:grid;animation:hs-pop .5s var(--e-out-strong) both}}' +
   '@media (max-width:1023px){.hd-sbtn{display:grid;margin-left:auto}.hd-sbtn + .hd-toggle{margin-left:0}}' +
+  '@media (min-width:1024px) and (max-width:1279px){.hd.is-split .hd-sbtn{margin-left:auto}.hd.is-split .hd-sbtn + .hd-toggle{margin-left:0}}' +   /* burger range: search sits beside the burger, not the logo */
   '@keyframes hs-pop{from{opacity:0;scale:.7}}' +
   /* panel - geometry and motion copied from .hd-mega */
   '.hs{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;width:min(1320px,calc(100% - 32px));clip-path:inset(0 0 100% 0 round 16px);visibility:hidden;transition:clip-path .5s cubic-bezier(.65,0,.35,1),visibility 0s .45s}' +

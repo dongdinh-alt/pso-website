@@ -827,7 +827,7 @@ def hero_html(P, c2ic):
         return f'<li class="perk"><span class="lb">{esc(k)}</span><b>{txt(v)}</b></li>'
     facts = ''.join(fact(k, v) for k, v in H['facts'])
     return (f'<section class="ahero on-dark" id="top" aria-labelledby="hero-title">\n  <!-- {H["comment"]} -->\n  {media}\n  <div class="ahero-scrim" aria-hidden="true"></div>' + (f'\n  <img class="ahero-art" src="{H["art"]}" alt="" aria-hidden="true">' if H.get('art') else '')
-            + f'\n  <div class="ahero-head" id="heroHead">' + (f'<img class="ahero-logo" src="{R}{P["logo"]}" alt="{esc(P["name"])}">' if H.get('logo') else '') + (f'<span class="eyebrow ahero-eyebrow">{esc(H["eyebrow"])}</span>' if H.get('eyebrow') else '') + f'<h1 id="hero-title"'+(' class="h1-sm"' if H.get('h1_sm') else '')+f'><span>{txt(H["h1"]).replace(chr(10), "<br>")}</span></h1><p class="ahero-sub">{txt(H["sub"])}</p>'
+            + f'\n  <div class="ahero-head' + (' ahero-head--half' if H.get('half') else '') + '" id="heroHead">' + (f'<img class="ahero-logo" src="{R}{P["logo"]}" alt="{esc(P["name"])}">' if H.get('logo') else '') + (f'<span class="eyebrow ahero-eyebrow">{esc(H["eyebrow"])}</span>' if H.get('eyebrow') else '') + f'<h1 id="hero-title"'+(' class="h1-sm"' if H.get('h1_sm') else '')+f'><span>{txt(H["h1"]).replace(chr(10), "<br>")}</span></h1><p class="ahero-sub">{txt(H["sub"])}</p>'
             f'<div class="hero-ctas"><a class="btn btn-light" href="#dang-ky">{btn_icon()}Đăng ký tư vấn</a><a class="btn btn-secondary" href="{P["cta2"][1]}">{c2ic}{esc(P["cta2"][0])}</a></div></div>'
             f'\n  <ul class="perks" id="perks" style="--n:{len(H["facts"])}" aria-label="Thông tin nhanh">{facts}</ul>\n</section>')
 

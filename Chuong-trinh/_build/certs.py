@@ -124,7 +124,7 @@ ACCA_AK = {
     'side_facts': [('Cấp độ', 'Applied Knowledge · 3 môn'), ('Chứng nhận', 'Diploma in Accounting and Business'), ('Hình thức', 'Face-to-face tại TP.HCM')],
     'hero': {
         'comment': 'Source hero (h1 + tagline + intro). Eyebrow = the source breadcrumb "Ôn thi văn bằng ACCA". Fact tiles from the page (3 môn, lớp dưới 25 học viên, Silver Learning Partner). Photo: project stock (peers.avif).',
-        'img': O2 + 'peers.avif', 'pos': '60% 40%', 'eyebrow': 'Ôn thi văn bằng ACCA', 'h1': 'ACCA Applied Knowledge',
+        'img': O2 + 'peers.avif', 'pos': '60% 40%', 'eyebrow': 'Ôn thi văn bằng ACCA', 'h1': 'ACCA Applied Knowledge', 'h1_sm': True, 'half': True,
         'sub': 'Chương trình nền tảng giúp xây dựng kiến thức cốt lõi về Kế toán, Tài chính và Quản trị theo chuẩn quốc tế cốt lõi và sẵn sàng bước tiếp trên hành trình chinh phục ACCA Qualification.',
         'facts': [('Môn học', '3 môn nền tảng'), ('Quy mô lớp', 'Dưới 25 học viên/lớp'), ('Đối tác đào tạo', 'ACCA Silver Learning Partner')]},
     'form': {'h2': 'Kể mục tiêu của bạn, PSO liên hệ trong 24h.', 'note': FORM_NOTE, 'img': FORM_IMG,
@@ -195,7 +195,7 @@ ACCA_AS = {
     'side_facts': [('Cấp độ', 'Applied Skills · 6 môn'), ('Chứng nhận', 'Advanced Diploma in Accounting and Business'), ('Khai giảng', 'FR/F7 · 02/12/2026')],
     'hero': {
         'comment': 'Source hero banner (Frame-1-scaled.jpg) carries its text in the image - the text is set here instead: line, class FR/F7, date, schedule, IQ+. ⚠ The banner says "Học live trên IQ+" while the page says Face-to-Face at TP.HCM - both kept where they appear. Photo: project stock (team.webp).',
-        'img': O2 + 'team.webp', 'pos': '65% 40%', 'eyebrow': 'Ôn thi văn bằng ACCA', 'h1': 'ACCA Applied Skills',
+        'img': O2 + 'team.webp', 'pos': '65% 40%', 'eyebrow': 'Ôn thi văn bằng ACCA', 'h1': 'ACCA Applied Skills', 'h1_sm': True, 'half': True,
         'sub': 'Giải quyết các bài toán tài chính doanh nghiệp theo chuẩn quốc tế với tư duy phân tích, năng lực quản trị, tạo đà bứt phá trên hành trình chinh phục văn bằng ACCA.',
         'facts': [('Khai giảng lớp FR/F7', '02/12/2026'), ('Lịch học', 'Thứ 4 & Thứ 6 · 18h30 - 21h30'), ('Hình thức', 'Học live trên IQ+')]},
     'form': {'h2': 'Kể mục tiêu của bạn, PSO liên hệ trong 24h.', 'note': FORM_NOTE, 'img': FORM_IMG,
@@ -269,7 +269,7 @@ CIM_L4 = {
     'side_facts': [('Cấp độ', 'CIM Level 4 · 4 module'), ('Chứng chỉ', 'Certificate in Professional & Digital Marketing'), ('Khai giảng', '01/11/2026 (dự kiến)')],
     'hero': {
         'comment': 'Source hero photo (5b069a1e4f.jpg) + h1. Eyebrow: Claude, like the ACCA pages ("Ôn thi chứng chỉ CIM"). Fact tiles from the page (structure, certificate, 50% scholarship).',
-        'img': A + 'cim-level-4.webp', 'pos': '50% 50%', 'eyebrow': 'Ôn thi chứng chỉ CIM', 'h1': 'Chứng chỉ CIM Level 4',
+        'img': A + 'cim-level-4.webp', 'pos': '50% 50%', 'eyebrow': 'Ôn thi chứng chỉ CIM', 'h1': 'Chứng chỉ CIM Level 4', 'h1_sm': True, 'half': True,
         'sub': 'Khóa học CIM Level 4 giúp học viên nâng cao năng lực hoạch định và triển khai chiến lược Marketing chuyên nghiệp.',
         'facts': [('Cấu trúc', '1 module bắt buộc + 3 module tự chọn'), ('Chứng chỉ', 'Certificate in Professional & Digital Marketing'), ('Học bổng lớp ôn luyện', 'Ưu đãi đến 50%')]},
     'form': {'h2': 'Kể mục tiêu của bạn, PSO liên hệ trong 24h.', 'note': FORM_NOTE, 'img': FORM_IMG,
@@ -369,7 +369,7 @@ CIMA_CGMA = {
     'side_facts': [('Cấp độ', '4 cấp độ, Certificate → Strategic'), ('Chứng chỉ', 'CIMA Diplomas · ACMA/FCMA · CGMA'), ('Đối tượng', 'Sinh viên năm 3-4 UEH-ISB/WSU')],
     'hero': {
         'comment': 'Source h1 + intro. Eyebrow: Claude ("Chứng chỉ CIMA", the parent). Photo: project stock (expertise-2.avif); the source cover is a stock composite with an AI look.',
-        'img': R + 'Homepage/assets/programs/expertise-2.avif', 'pos': '60% 30%', 'eyebrow': 'Chứng chỉ CIMA', 'h1': 'CGMA Finance Leadership Programme (University)',
+        'img': R + 'Homepage/assets/programs/expertise-2.avif', 'pos': '60% 30%', 'eyebrow': 'Chứng chỉ CIMA', 'h1': 'CGMA Finance Leadership Programme (University)', 'h1_sm': True, 'half': True,
         'sub': 'CGMA Finance Leadership Programme (University) được thiết kế để cung cấp cho bạn những kỹ năng và kiến thức cần để thành công và thăng tiến ở các cấp độ khác nhau trong sự nghiệp của mình.',
         'facts': [('Lộ trình', '4 cấp độ, từ cơ bản đến nâng cao'), ('Chứng chỉ cao nhất', 'ACMA/FCMA và CGMA designation'), ('Chi phí', '02 gói Skills Core và Skills Plus')]},
     'form': {'h2': 'Kể mục tiêu của bạn, PSO liên hệ trong 24h.', 'note': FORM_NOTE, 'img': FORM_IMG,
@@ -544,8 +544,8 @@ ACEEP = {
     'side_facts': [('Thời gian học', '12 modules · ~20 giờ học'), ('Hình thức', 'Online qua LMS'), ('Chứng nhận', 'Viện ISB và Viện PSO cấp')],
     'hero': {
         'comment': 'Source hero rebuilt with the ACEEP banner (red silhouette background) + the circular ACEEP 2026 key visual on the right, white ACEEP logo above the headline (user, 2026-11-27). Fact tiles from the course structure and fee.',
-        'img': A + 'aceep-banner.webp', 'pos': '0% 50%', 'art': A + 'aceep-keyvisual.webp', 'logo': True, 'eyebrow': 'ACEEP 2026 Program',
-        'h1': 'Chương trình Thương mại Điện tử\nXuyên Biên giới - ACEEP 2026',
+        'img': A + 'aceep-banner.webp', 'pos': '0% 50%', 'art': A + 'aceep-keyvisual.webp', 'logo': True,   # no eyebrow: the ACEEP logo names the page (user, 2026-12-08)
+        'h1': 'Chương trình Thương mại Điện tử Xuyên Biên giới - ACEEP 2026', 'h1_sm': True, 'half': True,   # every certificate hero: h2-size headline like PSO MBA, wraps on its own inside the left half from 1024 (user, 2026-12-08)
         'sub': 'Chương trình đào tạo chuẩn quốc tế do Amazon Seller Education Vietnam phát triển và Viện ISB và Viện PSO cấp bằng. Chương trình trang bị cho người học nền tảng kiến thức và kỹ năng thực tiễn để xây dựng, vận hành và mở rộng hoạt động kinh doanh thương mại điện tử xuyên biên giới.',
         'facts': [('Thời lượng', '12 modules · ~20 giờ học'), ('Hình thức', 'Online qua LMS, học linh hoạt'), ('Học phí', '2.900.000 VND')]},
     'form': {'h2': 'Kể mục tiêu của bạn, PSO liên hệ trong 24h.', 'note': FORM_NOTE, 'img': FORM_IMG,
@@ -614,7 +614,7 @@ ORG_ACCA = {
     'desc': 'Văn bằng ACCA có giá trị trọn đời và được công nhận rộng rãi trên toàn cầu, mang lại cho hội viên cơ hội làm việc trong lĩnh vực kế toán – tài chính – kiểm toán tại bất kỳ quốc gia nào.',
     'cta2': ('Xem khóa học', '#khoa-hoc'),
     'hero': {'comment': 'Source h1 (sentence case). Eyebrow: the page name. Fact tiles from the page and its level chart. Photo: the source\'s own "Lifelong Learning" photo.',
-             'img': A + 'acca-students.webp', 'pos': '62% 40%', 'eyebrow': 'PSO Professional Certificate · ACCA', 'h1': 'Chinh phục văn bằng ACCA\nBước đệm sự nghiệp quốc tế',
+             'img': A + 'acca-students.webp', 'pos': '62% 40%', 'eyebrow': 'PSO Professional Certificate · ACCA', 'h1': 'Chinh phục văn bằng ACCA - Bước đệm sự nghiệp quốc tế', 'h1_sm': True, 'half': True,
              'sub': 'Văn bằng ACCA có giá trị trọn đời và được công nhận rộng rãi trên toàn cầu, mang lại cho hội viên cơ hội làm việc trong lĩnh vực kế toán – tài chính – kiểm toán tại bất kỳ quốc gia nào.',
              'facts': [('Tổ chức cấp bằng', 'ACCA, Anh Quốc'), ('Mạng lưới', '257.900 hội viên tại 180 quốc gia'), ('Lộ trình', '3 cấp độ, 13 môn')]},
     'form': org_form('ACCA', ['ACCA Applied Knowledge', 'ACCA Applied Skills', 'Chưa chắc, cần tư vấn lộ trình'], ['Sinh viên năm 1-4', 'Sinh viên/ Cựu sinh viên UEH.ISB/WSU', 'Chuyên viên kế toán < 5 năm KN', 'Khác']),
@@ -677,7 +677,7 @@ ORG_CIMA = {
     'desc': 'Chứng chỉ Chartered Global Management Accountant (CGMA) không chỉ giúp bạn nâng cao năng lực chuyên môn mà còn mở ra cánh cửa sự nghiệp toàn cầu.',
     'cta2': ('Xem khóa học', '#khoa-hoc'),
     'hero': {'comment': 'Headline from the source cover ("Chứng chỉ Kế toán Quản trị Toàn cầu CGMA"); the source h1 "Khám phá các chứng chỉ quốc tế, sẵn sàng sự nghiệp toàn cầu" is identical on /cim/, so it is not used as the h1 here. Photo: project stock (lecturer.webp).',
-             'img': O2 + 'lecturer.webp', 'pos': '70% 40%', 'eyebrow': 'PSO Professional Certificate · CIMA', 'h1': 'Chứng chỉ Kế toán Quản trị\nToàn cầu CGMA',
+             'img': O2 + 'lecturer.webp', 'pos': '70% 40%', 'eyebrow': 'PSO Professional Certificate · CIMA', 'h1': 'Chứng chỉ Kế toán Quản trị Toàn cầu CGMA', 'h1_sm': True, 'half': True,
              'sub': 'Được cấp bởi CIMA, Chứng chỉ Chartered Global Management Accountant (CGMA) không chỉ giúp bạn nâng cao năng lực chuyên môn mà còn mở ra cánh cửa sự nghiệp toàn cầu.',
              'facts': [('Tổ chức cấp bằng', 'CIMA, Anh Quốc · từ 1919'), ('Mạng lưới', '696.000+ thành viên tại 196 quốc gia'), ('Lộ trình', '4 cấp độ đến CGMA')]},
     'form': org_form('CIMA', ['CGMA Finance Leadership Programme (University)', 'Chưa chắc, cần tư vấn lộ trình'], ['Sinh viên năm 3-4 UEH-ISB/WSU', 'Sinh viên trường khác', 'Đã tốt nghiệp', 'Khác']),
@@ -741,7 +741,7 @@ ORG_CIM = {
     'desc': 'Được công nhận tại hơn 135 quốc gia, CIM có giá trị trọn đời và là bệ phóng vững chắc giúp Marketer khẳng định năng lực, tạo lợi thế cạnh tranh và vươn tầm sự nghiệp toàn cầu.',
     'cta2': ('Xem khóa học', '#khoa-hoc'),
     'hero': {'comment': 'Headline from the source section "CHỨNG CHỈ MARKETING QUỐC TẾ TỪ [CIM]" (the source h1 is the same as /cima/). Photo: pso.edu.vn CIM Level 4 photo.',
-             'img': A + 'cim-meeting.webp', 'pos': '60% 40%', 'eyebrow': 'PSO Professional Certificate · CIM', 'h1': 'Chứng chỉ Marketing quốc tế\ntừ CIM',
+             'img': A + 'cim-meeting.webp', 'pos': '60% 40%', 'eyebrow': 'PSO Professional Certificate · CIM', 'h1': 'Chứng chỉ Marketing quốc tế từ CIM', 'h1_sm': True, 'half': True,
              'sub': 'Được công nhận tại hơn 135 quốc gia, CIM có giá trị trọn đời và là bệ phóng vững chắc giúp Marketer khẳng định năng lực, tạo lợi thế cạnh tranh và vươn tầm sự nghiệp toàn cầu.',
              'facts': [('Tổ chức cấp bằng', 'CIM, Anh Quốc · từ 1911'), ('Công nhận', 'Hơn 135 quốc gia'), ('Lộ trình', 'Level 3, Level 4 và Level 6')]},
     'form': org_form('CIM', ['CIM Level 4', 'CIM Level 3', 'Diploma Level 6', 'Chưa chắc, cần tư vấn lộ trình'], ['Sinh viên UEH/UEH.ISB/WSU', 'Sinh viên trường khác', 'Người đi làm trong lĩnh vực Marketing', 'Khác']),

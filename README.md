@@ -30,12 +30,13 @@ cd Dao-tao-ngan-han/_build && python3 ceo.py && python3 mlmc.py
 
 ## Breakpoints and motion
 
-Tailwind defaults, written desktop-first:
+Mobile-first, on Tailwind's default breakpoints: the base rule is the phone layout, then
 
-- `@media (max-width:1279px)` = `max-xl`: small desktop; the header switches to the burger menu
-- `@media (max-width:1023px)` = `max-lg`: tablet
-- `@media (max-width:767px)` = `max-md`: phone
-- `(min-width:1024px)` = `lg`: desktop-only behaviour
+- `@media (min-width:768px)` = `md`: tablet
+- `@media (min-width:1024px)` = `lg`: small desktop
+- `@media (min-width:1280px)` = `xl`: desktop; the header menu bar shows from here (burger below)
+
+Some small-screen-only adjustments remain as `@media (max-width:767px / 1023px / 1279px)` (= `max-md` / `max-lg` / `max-xl`). Write new CSS phone-first.
 
 Transition and animation durations use Tailwind's steps: 75, 100, 150, 200, 300, 500, 700 and 1000ms.
 
