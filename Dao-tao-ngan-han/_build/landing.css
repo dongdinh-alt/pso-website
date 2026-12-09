@@ -365,7 +365,7 @@ fieldset.lp-field legend{padding:0;margin-bottom:8px}   /* a legend is not a gri
 .lp-form.sent .lp-done{display:flex}
 
 /* ---------- sticky CTA bar ---------- */
-.lp-sticky{position:fixed;left:8px;bottom:8px;z-index:55;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 24px;border-radius:20px;background:var(--deep);color:#fff;box-shadow:0 20px 50px rgba(37,18,55,.32);translate:0 160%;transition:translate .5s var(--e-out-strong)}
+.lp-sticky{position:fixed;left:8px;bottom:8px;z-index:var(--z-overlay);display:flex;align-items:center;gap:20px;padding:8px 8px 8px 24px;border-radius:20px;background:var(--deep);color:#fff;box-shadow:0 20px 50px rgba(37,18,55,.32);translate:0 160%;transition:translate .5s var(--e-out-strong)}
 @media (min-width:768px){ .lp-sticky{left:50%;bottom:20px;translate:-50% 160%} }
 .lp-sticky.show{translate:0 0}
 @media (min-width:768px){ .lp-sticky.show{translate:-50% 0} }

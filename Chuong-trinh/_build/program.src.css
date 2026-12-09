@@ -238,7 +238,7 @@ video.ahero-bg{pointer-events:none}
 .card .big{color:var(--ink);font-size:36px;line-height:42px;letter-spacing:-.03em;font-weight:600}   /* figures in Deep, one step smaller (user, 2026-11-09) */
 .card .big small{color:var(--ink-64);margin-left:6px;font-size:16px;line-height:24px;letter-spacing:0;font-weight:400}
 .duo > .card{container-type:inline-size}
-@container (max-width:300px){ .card .big{font-size:28px;line-height:34px;letter-spacing:-.025em} }   /* narrow duo cards (1024): h3 → h4 so the figure + unit fit */
+@container (max-width:319px){ .card .big{font-size:28px;line-height:34px;letter-spacing:-.025em} }   /* narrow duo cards (1024): h3 → h4 so the figure + unit fit */
 .card .act{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .card-n{position:absolute;top:24px;right:24px;color:var(--ink-48);font-size:13px;line-height:16px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
 .card--royal{background:var(--brand);color:#fff;box-shadow:none;overflow:hidden;isolation:isolate}
@@ -323,7 +323,7 @@ video.ahero-bg{pointer-events:none}
 .vid:hover .vid-img img{scale:1.05;opacity:1}
 .vid:hover .vid-play i{background:var(--light-blue)}
 .vid:hover h4{color:var(--brand)}
-.lbox{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.82);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .4s}
+.lbox{position:fixed;inset:0;z-index:var(--z-modal);display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.82);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .4s}
 .lbox.open{opacity:1;visibility:visible;transition:opacity .5s}
 .lbox-in{position:relative;width:min(1080px,100%);aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:#000;scale:.96;transition:scale .5s var(--e-out-strong)}
 .lbox.open .lbox-in{scale:1}
@@ -814,7 +814,7 @@ body[class] .statband.statband--plain{padding:0;background:none;color:var(--ink)
 @media (min-width:1280px){ .hd-mega{display:revert} }
 @media (max-width:1279px){ .hd-nav{display:none} .hd-toggle{display:block;margin-left:auto} .nav-overlay{display:none} }   /* header: burger menu below Tailwind xl */
 /* phone-first base for rules that only exist below a breakpoint */
-.pbar{position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--ink-8),0 -12px 32px rgba(37,18,55,.08);translate:0 110%}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-progress);gap:8px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--ink-8),0 -12px 32px rgba(37,18,55,.08);translate:0 110%}
 .pbar .btn{flex:1}
 @media (min-width:1024px){ .pbar{position:revert;left:revert;right:revert;bottom:revert;z-index:revert;gap:revert;background:revert;backdrop-filter:revert;box-shadow:revert;translate:revert} .pbar .btn{flex:revert} }
 @media (max-width:1023px){
@@ -825,7 +825,7 @@ body[class] .statband.statband--plain{padding:0;background:none;color:var(--ink)
   
   .prog{display:block;}
   /* sidebar → sticky chip bar under the header; CTAs move to the bottom bar */
-  .pside{z-index:20;gap:0;margin:0 calc(var(--pad) * -1);padding:10px var(--pad) 0;background:rgba(248,247,251,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--ink-8)}
+  .pside{z-index:var(--z-sidebar);gap:0;margin:0 calc(var(--pad) * -1);padding:10px var(--pad) 0;background:rgba(248,247,251,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--ink-8)}
   .pside-head{align-items:center;justify-content:space-between;padding:0 0 8px}
   .pside-logo{align-self:center}   /* logo centred on the menu button (user, 2026-12-08) */
   /* once stuck, the bar's tint runs up to the top of the page, under the floating header: no content shows through the gap (user, 2026-12-08).
@@ -962,8 +962,8 @@ body[class] .statband.statband--plain{padding:0;background:none;color:var(--ink)
 
 /* Sub-tabs inside a long panel (PSO Global · Tổng quan, user 2026-12-01): sticky under the header while the panel scrolls,
    one Underline Tab per main heading, the sliding Lift indicator follows the section in view */
-.subnav{position:sticky;top:140px;z-index:15;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 calc(clamp(24px,4vw,64px) * -1) 40px;padding:36px clamp(24px,4vw,64px) 0;background:var(--lift);border-bottom:1px solid var(--ink-8)}
-.subnav.tabs-ind{position:sticky;top:64px;z-index:15;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 calc(clamp(24px,4vw,64px) * -1) 40px;padding:36px clamp(24px,4vw,64px) 0;background:var(--lift);border-bottom:1px solid var(--ink-8)}
+.subnav{position:sticky;top:140px;z-index:var(--z-subnav);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 calc(clamp(24px,4vw,64px) * -1) 40px;padding:36px clamp(24px,4vw,64px) 0;background:var(--lift);border-bottom:1px solid var(--ink-8)}
+.subnav.tabs-ind{position:sticky;top:64px;z-index:var(--z-subnav);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 calc(clamp(24px,4vw,64px) * -1) 40px;padding:36px clamp(24px,4vw,64px) 0;background:var(--lift);border-bottom:1px solid var(--ink-8)}
 @media (min-width:1024px){ .subnav{top:64px} }
 .subnav::-webkit-scrollbar{display:none}
 .subnav .tab{min-width:0;white-space:nowrap}
@@ -984,8 +984,8 @@ body[class] .statband.statband--plain{padding:0;background:none;color:var(--ink)
 /* ---------- Lecturer profile panel (same as Giang-vien/index.html #pp; user, 2026-12-04) ---------- */
 .lect--pop{cursor:pointer}
 .lect--pop:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
-.pp-scrim{position:fixed;inset:0;z-index:90;background:rgba(37,18,55,.32);opacity:0;pointer-events:none;transition:opacity .3s var(--e-sine)}
-.pp{position:fixed;top:8px;right:8px;bottom:8px;z-index:91;width:min(480px,calc(100% - 16px));display:flex;flex-direction:column;border-radius:var(--r-lg);background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(37,18,55,.18);transform:translateX(calc(100% + 16px));transition:transform .5s var(--e-out-strong);overflow:hidden;visibility:hidden}
+.pp-scrim{position:fixed;inset:0;z-index:var(--z-modal-scrim);background:rgba(37,18,55,.32);opacity:0;pointer-events:none;transition:opacity .3s var(--e-sine)}
+.pp{position:fixed;top:8px;right:8px;bottom:8px;z-index:var(--z-modal);width:min(480px,calc(100% - 16px));display:flex;flex-direction:column;border-radius:var(--r-lg);background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(37,18,55,.18);transform:translateX(calc(100% + 16px));transition:transform .5s var(--e-out-strong);overflow:hidden;visibility:hidden}
 .pp-open .pp-scrim{opacity:1;pointer-events:auto}
 .pp-open .pp{transform:none;visibility:visible}
 .pp-top{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 0 24px}

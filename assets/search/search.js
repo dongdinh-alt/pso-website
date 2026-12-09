@@ -27,7 +27,7 @@
   '.hs{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;width:min(1320px,calc(100% - 32px));clip-path:inset(0 0 100% 0 round 16px);visibility:hidden;transition:clip-path .5s cubic-bezier(.65,0,.35,1),visibility 0s .45s}' +
   '.hd.search-open .hs{clip-path:inset(0 0 0 0 round 16px);visibility:visible;transition:clip-path .5s cubic-bezier(.16,1,.3,1),visibility 0s}' +
   '.hs-card{display:flex;flex-direction:column;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);border-radius:16px;background:var(--lift);color:var(--ink);padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.25)}' +
-  '.hs-scrim{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .5s cubic-bezier(.65,0,.35,1),visibility 0s .45s}' +
+  '.hs-scrim{position:fixed;inset:0;z-index:var(--z-overlay,40);background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .5s cubic-bezier(.65,0,.35,1),visibility 0s .45s}' +
   '.hs-scrim.show{opacity:1;visibility:visible;transition:opacity .7s}' +
   /* field - design-system input fill (Depth) at B1 Lead size, borderless */
   '.hs-form{flex:none}' +
@@ -69,7 +69,7 @@
   '.hs-anim{opacity:0;translate:0 16px;transition:opacity 0s .45s,translate 0s .45s}' +
   '.hd.search-open .hs-anim{opacity:1;translate:0 0;transition:opacity .5s var(--e-out-strong) calc(.18s + var(--k,0) * 45ms),translate .7s var(--e-out-strong) calc(.18s + var(--k,0) * 45ms)}' +
   /* results */
-  '.hs-sugg[hidden],.hs-results[hidden],.hs-empty[hidden],.hs-all[hidden]{display:none}' +
+  '.hs-sugg[hidden],.hs-results[hidden],.hs-empty[hidden],.hs-foot[hidden]{display:none}' +
   '.hs-res-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}' +
   '.hs-res-head .hs-label{margin-bottom:10px}' +
   '.hs-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}' +
@@ -87,10 +87,11 @@
   '.hs-res a:hover .hs-go,.hs-res[aria-selected="true"] .hs-go{opacity:1;translate:0 0}' +
   '.hs-list.enter .hs-res{animation:hs-in .5s var(--e-out-strong) both;animation-delay:calc(var(--k) * 35ms)}' +
   '@keyframes hs-in{from{opacity:0;translate:0 10px}}' +
-  '.hs-all{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:10px;padding:16px 10px 6px;border:0;border-top:1px solid var(--ink-8);background:none;color:var(--brand);font:600 15px/20px var(--f-sans);text-align:left;cursor:pointer}' +
-  '.hs-all span:first-child{display:inline-flex;align-items:center;gap:8px}' +
-  '.hs-all svg{width:16px;height:16px;transition:translate .5s var(--e-out-strong)}' +
-  '.hs-all:hover svg{translate:4px 0}' +
+  '.hs-foot{margin-top:10px;padding:16px 10px 6px;border-top:1px solid var(--ink-8)}' +
+  '.hs-all{position:relative;display:inline-flex;align-items:center;max-width:100%;padding:0 0 4px;border:0;background:none;overflow:hidden;white-space:nowrap;color:var(--brand);font:600 15px/20px var(--f-sans);cursor:pointer;transition:color .3s}' +
+  '.hs-all::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transition:transform .5s linear}' +
+  '.hs-all:hover{color:var(--ink)}.hs-all:hover::after{transform:translateX(101%)}' +
+  '.hs-all-txt{overflow:hidden;text-overflow:ellipsis}' +
   '.hs-empty{padding:28px 10px 12px;color:var(--ink-64)}' +
   '.hs-empty b{display:block;margin-bottom:6px;font-size:18px;line-height:26px;color:var(--ink)}' +
   '.hs-empty a{color:var(--brand);font-weight:600}' +
@@ -163,7 +164,7 @@
           '<div class="hs-res-head"><span class="hs-label" id="hsCount"></span></div>' +
           '<ul class="hs-list" id="hsList" role="listbox" aria-label="Kết quả tìm kiếm"></ul>' +
           '<div class="hs-empty" hidden></div>' +
-          '<button class="hs-all" type="button" hidden><span>' + ICON.search.replace('<svg', '<svg style="width:18px;height:18px"') + '<span class="hs-all-txt"></span></span>' + ICON.arrow + '</button>' +
+          '<div class="hs-foot" hidden><button class="hs-all" type="button"><span class="hs-all-txt"></span></button></div>' +
         '</div>' +
       '</div>' +
       '<p class="hs-sr" aria-live="polite" id="hsLive"></p>' +
@@ -188,7 +189,7 @@
   var setPh = function () { input.placeholder = phone.matches ? 'Tìm trên PSO…' : 'Tìm chương trình, bài viết, sự kiện, giảng viên…'; };   // short on phones so it is never cut
   var _i = 0; sugg = panel.querySelector('.hs-sugg'), results = panel.querySelector('.hs-results');
   var list = panel.querySelector('.hs-list'), count = panel.querySelector('#hsCount'), empty = panel.querySelector('.hs-empty');
-  var all = panel.querySelector('.hs-all'), allTxt = panel.querySelector('.hs-all-txt'), live = panel.querySelector('#hsLive');
+  var all = panel.querySelector('.hs-all'), foot = panel.querySelector('.hs-foot'), allTxt = panel.querySelector('.hs-all-txt'), live = panel.querySelector('#hsLive');
   setPh(); phone.addEventListener('change', setPh);
 
   /* ---------- index (lazy) ---------- */
@@ -257,7 +258,7 @@
     if (!q) { setMode('sugg'); setActive(-1); live.textContent = ''; lastQ = ''; return; }
     var first = mode === 'sugg';
     setMode('results');
-    if (!INDEX) { load(); panel.classList.add('busy'); count.textContent = 'Đang tải…'; list.innerHTML = ''; empty.hidden = all.hidden = true; return; }
+    if (!INDEX) { load(); panel.classList.add('busy'); count.textContent = 'Đang tải…'; list.innerHTML = ''; empty.hidden = foot.hidden = true; return; }
     var nq = norm(q).replace(/\s+/g, ' '), toks = nq.split(' ').filter(Boolean);
     var hits = [];
     INDEX.forEach(function (e) { var s = score(e, toks, nq); if (s) hits.push([s, e]); });
@@ -279,7 +280,7 @@
     lastQ = q;
     empty.hidden = !!top.length;
     if (!top.length) empty.innerHTML = '<b>Không tìm thấy kết quả cho “' + esc(q) + '”</b>Thử từ khoá ngắn hơn hoặc khác, ví dụ “MBA”, “ACCA”, “học bổng”. Hoặc <a href="' + esc(abs('Lien-he/index.html')) + '">liên hệ đội ngũ tư vấn PSO</a>.';
-    all.hidden = !top.length; allTxt.textContent = 'Xem tất cả kết quả cho “' + q + '”';
+    foot.hidden = !top.length; allTxt.textContent = 'Xem tất cả kết quả cho “' + q + '”';
     input.setAttribute('aria-expanded', top.length ? 'true' : 'false');
     live.textContent = top.length ? hits.length + ' kết quả' : 'Không có kết quả';
   }

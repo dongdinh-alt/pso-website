@@ -30,6 +30,7 @@
   --pad:16px;--section:80px;--container:1440px;--topbar:32px;
   --e-out:cubic-bezier(.25,.46,.45,.94);--e-out-strong:cubic-bezier(.215,.61,.355,1);
   --e-in-out:cubic-bezier(.645,.045,.355,1);--e-sine:cubic-bezier(.445,.05,.55,.95);--e-dock:cubic-bezier(.65,0,.35,1);--e-curtain:cubic-bezier(.16,1,.3,1);
+  --z-subnav:10;--z-sidebar:20;--z-progress:30;--z-overlay:40;--z-sheet:45;--z-header:50;--z-float:60;--z-drawer-scrim:70;--z-drawer:75;--z-modal-scrim:80;--z-modal:85;--z-toast:90;--z-skip:100;   /* page layers (Tailwind z-<n>); in-component stacking stays -2…5 */
 }
 @media (min-width:768px){ :root{--pad:32px;--section:120px} }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -42,7 +43,7 @@ b,strong{font-weight:600}
 ul{list-style:none}
 ::selection{background:var(--light-blue);color:var(--ink)}
 .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--pad)}
-.skip{position:absolute;left:-999px;top:8px;z-index:200;background:#fff;padding:8px 12px;border-radius:var(--r-md)}
+.skip{position:absolute;left:-999px;top:8px;z-index:var(--z-skip);background:#fff;padding:8px 12px;border-radius:var(--r-md)}
 .skip:focus{left:8px}
 
 /* Type - H1–H5 reduced one step */
@@ -116,7 +117,7 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
    mega menu:   floating Lift (white) card, clip-path curtain reveal; image + description on the left,
                 one column of links on the right (staggered fade-up, sibling dim); black 70% page overlay
    ===================================================================== */
-.hd{position:fixed;top:0;left:0;right:0;z-index:60;pointer-events:none}
+.hd{position:fixed;top:0;left:0;right:0;z-index:var(--z-header);pointer-events:none}
 .hd > *{pointer-events:auto}
 .hd-row{position:relative;margin:12px 8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"utils utils" "main cta";align-items:center;column-gap:8px;padding:0 12px 0 20px;color:#fff}
 .hd-utils{grid-area:utils;display:none;justify-content:space-between;align-items:center;gap:16px;height:40px;border-bottom:1px solid var(--light-16);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
@@ -134,7 +135,7 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 .hd-lang a{display:grid;place-items:center;min-width:28px;height:40px}
 .hd-lang ~ .hd-sbtn,.hd-lang ~ .hd-toggle{flex:none}
 @media (max-width:767px){ .hd-lang ~ .hd-sbtn,.hd-lang ~ .hd-toggle{margin-left:0} .hd.is-split .hd-row .hd-main{gap:4px} }
-@media (max-width:359px){ .hd.is-split .hd-row .hd-logo img{height:18px} }
+@media (max-width:639px){ .hd.is-split .hd-row .hd-logo img{height:clamp(18px,5.6vw,20px)} }   /* max-sm: 18px at 320, 20px from ~357 */
 @media (min-width:768px){ .hd-lang{display:none} }
 .hd-main{grid-area:main;display:flex;align-items:center;gap:12px;height:68px}
 @media (min-width:1280px){ .hd-main{gap:24px} }
@@ -209,11 +210,11 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 .mega-col a.sub{font-size:14px;line-height:20px;padding:6px 0 6px 16px;color:var(--ink-64)}
 .mega-col a.sub:hover{color:var(--brand);padding-left:24px}
 .mega-pane:has(.mega-col a:hover) .mega-col a:not(:hover){filter:opacity(.35)}
-.nav-overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .2s var(--e-out),visibility 0s .2s}   /* fades out with the dissolving mega menu */
+.nav-overlay{position:fixed;inset:0;z-index:var(--z-overlay);background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .2s var(--e-out),visibility 0s .2s}   /* fades out with the dissolving mega menu */
 .nav-overlay.show{opacity:1;visibility:visible;transition:opacity .7s}
 
 /* Mobile sheet - circular clip-path reveal, staggered slide-up items */
-.hd-sheet{position:fixed;inset:0;z-index:58;background:var(--brand);color:#fff;padding:96px 20px 32px;overflow:auto;clip-path:circle(0 at calc(100% - 40px) 40px);visibility:hidden;transition:clip-path .5s var(--e-dock),visibility 0s .45s}
+.hd-sheet{position:fixed;inset:0;z-index:var(--z-sheet);background:var(--brand);color:#fff;padding:96px 20px 32px;overflow:auto;clip-path:circle(0 at calc(100% - 40px) 40px);visibility:hidden;transition:clip-path .5s var(--e-dock),visibility 0s .45s}
 .hd-sheet.open{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible;transition:clip-path .5s var(--e-dock),visibility 0s}
 .hd-sheet .menu{display:flex;flex-direction:column}
 .hd-sheet .menu-item{opacity:0;translate:0 24px;transition:opacity .3s,translate .3s}
@@ -628,7 +629,7 @@ main .btn-primary:hover{box-shadow:0 10px 28px -10px rgba(109,105,255,.7)}
 .ml-tcard .ml-tcard-more,.ml-tcard:hover .ml-tcard-more{align-self:flex-end;margin-top:8px;font-size:14px;line-height:16px;color:var(--brand)}   /* button-2 */
 .ml-tcard:hover .ml-tcard-more::after{transform:translateX(101%)}
 /* the popup is moved to <body>: give it the MLMC ink roles too */
-.ml-modal{--ink:#1A1A2E;--ink-88:rgba(26,26,46,.88);--ink-64:rgba(26,26,46,.64);--ink-8:rgba(26,26,46,.08);position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px}
+.ml-modal{--ink:#1A1A2E;--ink-88:rgba(26,26,46,.88);--ink-64:rgba(26,26,46,.64);--ink-8:rgba(26,26,46,.08);position:fixed;inset:0;z-index:var(--z-modal);display:grid;place-items:center;padding:24px}
 .ml-modal[hidden]{display:none}
 .ml-modal-bg{position:absolute;inset:0;background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .5s var(--e-out)}
 .ml-modal-box{position:relative;display:grid;grid-template-columns:1fr;gap:20px;width:min(1200px,100%);max-height:90vh;padding:40px;overflow:hidden;border-radius:24px;

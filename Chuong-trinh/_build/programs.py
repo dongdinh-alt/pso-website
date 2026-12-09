@@ -83,7 +83,7 @@ PSO_MBA = {
     'desc': 'Là mô hình đào tạo nhà quản lý trẻ, PSO MBA được chứng nhận bởi Đại học Western Sydney, Australia, xếp hạng #1 đại học ảnh hưởng trên toàn cầu.',
     'cta2': ('Tải Brochure', BROCHURE),
     'side_facts': [('Bằng cấp', 'MBA Western Sydney University'), ('Thời gian học', '2 năm'), ('Hình thức', 'On-campus & Online')],
-    'hero': {
+    'hero': { 'half': True,
         'comment': 'Brief section 1. Visual: the PSO MBA promo video used on psomba.com (Trang-chu/assets/option-2/pso-mba.mp4). EN headline: "Practise management before you are promoted to it." Fact labels are Claude\'s.',
         'video': R + 'Trang-chu/assets/option-2/pso-mba-720.mp4', 'poster': R + 'Trang-chu/assets/option-2/hero-mba.webp',
         # no logo and no eyebrow above the headline (user, 2026-11-25) - the headline names the programme
@@ -283,11 +283,12 @@ MBA_TALENT = {
     'desc': 'MBA Talent là chương trình học bổng thường niên của Viện ISB và Đại học Western Sydney dành cho quản lý cấp trung: học bổng 25%, 50% hoặc 100% học phí.',
     'cta2': ('Tải thông tin', '#'),   # TODO: info PDF; label 'Tải thông tin' (user, 2026-11-25)
     'side_facts': [('Bằng cấp', 'MBA Western Sydney University'), ('Thời gian học', '2 năm'), ('Hình thức', 'Kết hợp,\nưu tiên học trực tiếp')],   # \n = line break (user, 2026-11-25)   # from the FAQ (11.4)
-    'hero': {
+    'hero': { 'half': True,
         'comment': 'Brief section 1. Visual: MBA Challenge moment - Final Challenge meditation photo from mbatalent.edu.vn (no climbing photo on the site). EN: "An MBA scholarship for managers their companies already trust." Add a deadline countdown once the 2027 calendar exists. Fact labels are Claude\'s, values from the sub.',
         'img': '../assets/mba-talent-graduation.webp', 'pos': '50% 62%',   # UEH x Western Sydney graduation 2026 group photo (user, 2026-11-25); was the Final Challenge meditation photo
         'eyebrow': 'MBA Talent',
-        'h1': 'Học bổng MBA cho người\ndoanh nghiệp đã tin tưởng.',   # \n = line break before "doanh nghiệp" (user, 2026-11-25)
+        'h1': 'Học bổng MBA cho người\ndoanh nghiệp đã tin tưởng.', 'h1_sm': True,   # 46px in the half-width hero (user, 2026-12-08)
+          # \n = line break before "doanh nghiệp" (user, 2026-11-25)
         'sub': 'MBA Talent là chương trình học bổng thường niên của Viện ISB và Đại học Western Sydney dành cho quản lý cấp trung: học bổng 25%, 50% hoặc 100% học phí, 3 vòng tuyển chọn, mỗi năm một kỳ.',
         'facts': [('Học bổng', '25% · 50% · 100% học phí'), ('Tuyển chọn', '3 vòng đánh giá'), ('Tuyển sinh', '1 kỳ/1 năm')],   # values reworded (user, 2026-11-25)
     },
@@ -457,11 +458,12 @@ PSO_GLOBAL = {
     'desc': 'Bắt đầu tại Việt Nam, tích lũy kiến thức và kỹ năng trước khi chuyển tiếp đến Úc hoặc New Zealand, giúp bạn tối ưu thời gian và trải nghiệm học tập',
     'cta2': ('Tải Brochure', BROCHURE),
     'side_facts': [('Bằng cấp', 'Bằng của trường gốc'), ('Thời gian học', '2 năm'), ('Hình thức', 'Giai đoạn 1 tại TP.HCM, giai đoạn 2 tại Úc / New Zealand hoặc Việt Nam')],   # from hero sub + section 3.0; 2 năm = "02 Giai đoạn, 02 năm học" (13.x)
-    'hero': {
+    'hero': { 'half': True,
         'comment': 'Brief section 1.0. Visual: campus photo - pso-global.com home banner (Western Sydney Parramatta City). EN: "Start your master\'s in Ho Chi Minh City. Graduate in Australia or New Zealand." "Tiết kiệm chi phí" still needs one comparison figure. Fact labels are Claude\'s.',
         'img': '../assets/pso-global-hero.webp', 'pos': '70% 40%',
         'eyebrow': 'PSO Global',
-        'h1': 'Lộ trình linh hoạt, chinh phục chương trình Thạc sĩ quốc tế theo cách của bạn',   # brief 1.0 (2026-11-25)
+        'h1': 'Lộ trình linh hoạt, chinh phục chương trình Thạc sĩ quốc tế theo cách của bạn', 'h1_sm': True,   # 46px in the half-width hero (user, 2026-12-08)
+          # brief 1.0 (2026-11-25)
         'sub': 'Bắt đầu tại Việt Nam, tích lũy kiến thức và kỹ năng trước khi chuyển tiếp đến Úc hoặc New Zealand, giúp bạn tối ưu thời gian và trải nghiệm học tập',
         'facts': [('Trường đối tác', [('Chuong-trinh/assets/logo-monash.svg', 'Monash University'), ('Chuong-trinh/assets/logo-wsu.svg', 'Western Sydney University'), ('Chuong-trinh/assets/logo-waikato.svg', 'University of Waikato')]), ('Lộ trình', '2 giai đoạn'), ('Tốt nghiệp', 'Úc hoặc New Zealand')],
     },
@@ -800,7 +802,7 @@ WESTERN_MBA = {
     'desc': 'Bệ phóng sự nghiệp dành cho các quản lý cấp trung với lịch trình linh hoạt, học từ các giảng viên, chuyên gia hàng đầu, kết nối cộng đồng quản lý, rèn luyện tư duy lãnh đạo chuẩn quốc tế, và nhận tấm bằng Thạc sĩ danh giá từ Western Sydney University.',
     'cta2': ('Ứng tuyển', WMBA_APPLY),   # the source sidebar's second button
     'side_facts': [('Bằng cấp', 'Bằng MBA Western Sydney University'), ('Thời gian học', '21-24 tháng'), ('Hình thức', 'Hybrid (Live & On-campus)')],
-    'hero': {
+    'hero': { 'half': True,
         'comment': 'Source hero. Visual: Western Sydney University Parramatta campus, red sky (user\'s photo, 2026-11-13) - ⚠ only 361px wide, a full-size file is needed. Eyebrow = the source tagline (as PSO MBA). ⚠ "6 kỳ nhập học/ năm" contradicts the FAQ "4 kỳ mỗi năm" and the 4-intake calendar - kept verbatim, to confirm.',
         'img': '../assets/western-mba-hero.webp', 'pos': '50% 50%',
         'eyebrow': 'Hybrid learning · Guru Talks · Bằng MBA Western Sydney University',

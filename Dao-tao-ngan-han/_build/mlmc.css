@@ -248,7 +248,7 @@ main .btn-primary:hover{box-shadow:0 10px 28px -10px rgba(109,105,255,.7)}
 .ml-tcard .ml-tcard-more,.ml-tcard:hover .ml-tcard-more{align-self:flex-end;margin-top:8px;font-size:14px;line-height:16px;color:var(--brand)}   /* button-2 */
 .ml-tcard:hover .ml-tcard-more::after{transform:translateX(101%)}
 /* the popup is moved to <body>: give it the MLMC ink roles too */
-.ml-modal{--ink:#1A1A2E;--ink-88:rgba(26,26,46,.88);--ink-64:rgba(26,26,46,.64);--ink-8:rgba(26,26,46,.08);position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px}
+.ml-modal{--ink:#1A1A2E;--ink-88:rgba(26,26,46,.88);--ink-64:rgba(26,26,46,.64);--ink-8:rgba(26,26,46,.08);position:fixed;inset:0;z-index:var(--z-modal);display:grid;place-items:center;padding:24px}
 .ml-modal[hidden]{display:none}
 .ml-modal-bg{position:absolute;inset:0;background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .5s var(--e-out)}
 .ml-modal-box{position:relative;display:grid;grid-template-columns:1fr;gap:20px;width:min(1200px,100%);max-height:90vh;padding:40px;overflow:hidden;border-radius:24px;

@@ -179,7 +179,7 @@
 .cn-li:hover span{text-decoration:underline;text-underline-offset:3px}
 
 /* Toast */
-.cn-toast{position:fixed;left:50%;bottom:24px;z-index:150;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--r-md);background:var(--deep);color:#fff;translate:-50% 24px;opacity:0;pointer-events:none;transition:opacity .3s,translate .5s var(--e-out-strong);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
+.cn-toast{position:fixed;left:50%;bottom:24px;z-index:var(--z-toast);display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--r-md);background:var(--deep);color:#fff;translate:-50% 24px;opacity:0;pointer-events:none;transition:opacity .3s,translate .5s var(--e-out-strong);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .cn-toast.on{opacity:1;translate:-50% 0}
 .cn-toast svg{width:16px;height:16px;color:var(--flute)}
 
