@@ -42,7 +42,6 @@
     link: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></svg>',
     li: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.6 5.6h-2V14h2zM2.6 1.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM14.4 9.3c0-2.3-1.2-3.8-3.2-3.8-1 0-1.8.5-2.2 1.2V5.6H7V14h2V9.6c0-1.2.5-2 1.6-2 1 0 1.5.8 1.5 2V14h2.2z"/></svg>',
     fb: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.2 15V8.6h2.1l.3-2.5H9.2V4.5c0-.7.2-1.2 1.2-1.2h1.3V1.1A17 17 0 0 0 9.8 1C8 1 6.7 2.1 6.7 4.2v1.9H4.6v2.5h2.1V15z"/></svg>',
-    plus: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M8 5v6M5 8h6"/></svg>',
     zoom: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5 9.5 6.5M2.5 13.5l4-4"/></svg>'
   };
 
@@ -158,12 +157,12 @@
           '<div class="cn-acts">' +
             '<button class="btn btn-primary" type="button" data-pdf>' + I.dl + 'Tải PDF</button>' +
             '<button class="btn btn-secondary" type="button" data-copy="' + esc(url) + '" data-msg="Đã sao chép đường dẫn chứng nhận">' + I.link + 'Sao chép đường dẫn</button>' +
+            '<a class="btn btn-secondary" href="' + liAdd + '" target="_blank" rel="noopener" title="Thêm vào mục Chứng chỉ trên hồ sơ LinkedIn" aria-label="Thêm vào mục Chứng chỉ trên hồ sơ LinkedIn">' + I.li + 'Thêm vào hồ sơ LinkedIn</a>' +
           '</div>' +
           '<div class="cn-share"><span>Chia sẻ</span>' +
             '<a class="cn-soc" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) + '" target="_blank" rel="noopener" aria-label="Chia sẻ lên LinkedIn">' + I.li + '</a>' +
             '<a class="cn-soc" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '" target="_blank" rel="noopener" aria-label="Chia sẻ lên Facebook">' + I.fb + '</a>' +
           '</div>' +
-          '<a class="cn-li" href="' + liAdd + '" target="_blank" rel="noopener">' + I.plus + '<span>Thêm vào mục Chứng chỉ trên hồ sơ LinkedIn</span></a>' +
         '</aside>' +
       '</div>' +
       (others.length ? '<div class="cn-sec-h"><h2 class="h4">Chứng nhận khác của ' + esc(t.n) + '</h2><a class="cn-li" href="' + href({ hv: t.id }) + '" data-nav><span>Xem tất cả</span></a></div><div class="cn-cards">' + others.map(cardHTML).join('') + '</div>' : '');
