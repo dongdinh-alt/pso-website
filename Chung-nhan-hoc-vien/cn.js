@@ -147,7 +147,7 @@
         '<div class="cn-stage">' + certHTML(c, { eager: true, cls: 'cn-print', label: 'Chứng nhận hoàn thành ' + c.t + ' cấp cho ' + t.n + ', mã số ' + c.no }) + '</div>' +
         '<aside class="cn-panel" aria-label="Thông tin chứng nhận">' +
           '<div class="cn-ok"><span class="cn-chip-ic">' + I.check + '</span><span><b>Chứng nhận hợp lệ</b><span>Được cấp và lưu trữ bởi Viện PSO</span></span></div>' +
-          '<div><span class="tag">' + esc(c.kind) + '</span><h1 class="cn-h">' + esc(c.t) + '</h1></div>' +
+          '<div><span class="tag tag-sm tag-wash">' + esc(c.kind) + '</span><h1 class="cn-h">' + esc(c.t) + '</h1></div>' +
           '<dl>' +
             '<div><dt>Học viên</dt><dd><a href="' + href({ hv: t.id }) + '" data-nav>' + esc(t.n) + '</a></dd></div>' +
             '<div><dt>Mã chứng nhận</dt><dd>' + c.no + '<button class="cn-copy" type="button" data-copy="' + c.no + '" aria-label="Sao chép mã chứng nhận">' + I.copy + '</button></dd></div>' +

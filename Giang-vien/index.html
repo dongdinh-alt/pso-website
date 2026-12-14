@@ -311,7 +311,8 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 /* CTA band · Deep - flutes drift slowly (--d-drift 6s, sine.inOut) */
 .cta-band .edge .psop-f,.cta .edge .psop-f{animation:flute-drift 6s var(--e-sine) infinite alternate;animation-delay:calc(var(--i) * -.45s)}
 @keyframes flute-drift{from{translate:0 -7%}to{translate:0 7%}}
-.cta-band{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:88px 24px;text-align:center}
+.cta-band{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:56px 16px;text-align:center}
+@media (min-width:768px){ .cta-band{padding:88px 24px} }
 .cta-band--deep{background:var(--deep);color:#fff}
 .edge{position:absolute;top:0;bottom:0;width:30%}
 .edge.l{left:0;-webkit-mask:linear-gradient(90deg,#000 40%,transparent);mask:linear-gradient(90deg,#000 40%,transparent)}
@@ -524,7 +525,7 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
   <!-- Tabs set by the user: PSO MBA / PSO Global / Western MBA / MBA Talent / PSO Executive (MBA Stack Plus hidden 2026-12-08) (= the "Chuyên gia thực chiến" group)
        (the brief listed PSO MBA / MBA Talent / PSO Global / Shortcourse / Professional Certificate).
        Default "Tất cả" shows everyone. A programme with a playlist shows it above the grid; others hide the block. -->
-  <section class="section" id="giang-vien" aria-label="Giảng viên &amp; chuyên gia" style="padding-top:clamp(56px,6vw,88px)">
+  <section class="section" id="giang-vien" aria-label="Giảng viên &amp; chuyên gia">
     <div class="wrap">
       <div class="ptabs-bar">
         <div class="ptabs" role="tablist" aria-label="Lọc theo chương trình">

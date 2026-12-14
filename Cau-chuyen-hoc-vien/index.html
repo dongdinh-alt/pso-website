@@ -312,7 +312,8 @@ h1,h2,h3,p,.statement{text-wrap:pretty}
 /* CTA band · Deep - flutes drift slowly (--d-drift 6s, sine.inOut) */
 .cta-band .edge .psop-f,.cta .edge .psop-f{animation:flute-drift 6s var(--e-sine) infinite alternate;animation-delay:calc(var(--i) * -.45s)}
 @keyframes flute-drift{from{translate:0 -7%}to{translate:0 7%}}
-.cta-band{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:88px 24px;text-align:center}
+.cta-band{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:56px 16px;text-align:center}
+@media (min-width:768px){ .cta-band{padding:88px 24px} }
 .cta-band--deep{background:var(--deep);color:#fff}
 .edge{position:absolute;top:0;bottom:0;width:30%}
 .edge.l{left:0;-webkit-mask:linear-gradient(90deg,#000 40%,transparent);mask:linear-gradient(90deg,#000 40%,transparent)}
@@ -495,7 +496,7 @@ a.vstory:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-
   <!-- ================= 2 · TAB + 5 · CARD CÂU CHUYỆN ================= -->
   <!-- Tabs from the brief; "Tất cả" added as the default. The tab is kept in ?chuong-trinh= (e.g. ?chuong-trinh=pso-mba).
        Card template (brief): Ảnh · Họ tên · Chương trình · Công ty · Trích 1 câu. Cards with a source article link to it. -->
-  <section class="section" id="cau-chuyen" aria-label="Câu chuyện học viên" style="padding-top:clamp(56px,6vw,88px)">
+  <section class="section" id="cau-chuyen" aria-label="Câu chuyện học viên">
     <div class="wrap">
       <div class="ptabs" role="tablist" aria-label="Lọc theo chương trình">
         <button class="tab" role="tab" type="button" data-prog="" aria-selected="true" aria-controls="stories">Tất cả</button>

@@ -36,9 +36,9 @@
 .cn-head.in > :nth-child(2){transition-delay:.08s}
 .cn-head.in > :nth-child(3){transition-delay:.16s}
 
-.cn-modes{gap:4px;border-bottom:1px solid var(--ink-8);margin-bottom:20px}
-.cn-modes .tab{width:auto;padding:8px 16px;margin-bottom:8px}
-@media (min-width:768px){ .cn-modes .tab{padding:10px 24px} }
+.cn-modes{gap:0;border-bottom:1px solid var(--ink-8);margin-bottom:20px}
+.cn-modes .tab{width:auto;justify-content:center;padding:8px 16px;margin-bottom:8px;font-size:14px;line-height:16px;letter-spacing:0}   /* Underline Tabs spec (was the 15px search-rail tab) */
+@media (min-width:768px){ .cn-modes .tab{min-width:110px;padding:10px 24px} }
 .cn-modes .tab[aria-selected="true"]{color:var(--brand)}
 .cn-hint{margin-top:12px;color:var(--ink-48);font-size:14px;line-height:20px;letter-spacing:.01em;font-weight:400}
 .cn-hint button{border:0;background:none;padding:0;color:var(--brand);cursor:pointer;font:inherit;text-decoration:underline;text-decoration-color:var(--ink-16);text-underline-offset:3px}
