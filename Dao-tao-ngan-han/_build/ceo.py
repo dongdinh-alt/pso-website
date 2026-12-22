@@ -64,6 +64,10 @@ I = {
  'school': '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-5h5v5M12 10.5v.01"/>',
  'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
  'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ 'calendar': '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
+ 'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ 'scale': '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7 2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+ 'check': '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
  'quote': '<path d="M9.5 7H6a2 2 0 0 0-2 2v3.5a2 2 0 0 0 2 2h2.5V16a2.5 2.5 0 0 1-2.5 2.5M20 7h-3.5a2 2 0 0 0-2 2v3.5a2 2 0 0 0 2 2H19V16a2.5 2.5 0 0 1-2.5 2.5"/>',
 }
 def svg(k, cls=''):
@@ -91,15 +95,37 @@ def head(h2, cls='', hid=None):
     return f'<h2 class="mc-h2 {cls} rv"{i}>{h2}</h2>'
 
 # ---------- content (verbatim from pso.edu.vn/ceo-masterclass, 2026-12-02) ----------
-NAV = [('tong-quan', 'Tổng quan'), ('nguoi-hoc', 'Người học'), ('giang-vien', 'Giảng viên'), ('cau-truc-khoa-hoc', 'Cấu trúc khóa học'), ('hoc-phi', 'Học phí')]
-READY = [('ready-1.svg', 'Cần chuyển đổi thành nhà lãnh đạo sẵn sàng ra quyết định'),
-         ('ready-2.svg', 'Cần hệ thống hóa quy trình ra quyết định'),
-         ('ready-3.svg', 'Cần linh hoạt chuyển mình trước biến động kinh tế')]
-AUDIENCE = [('Founder/CEO SMEs', 'Cần ra những quyết định chiến lược để dẫn dắt doanh nghiệp SMEs trong giai đoạn tăng trưởng nóng.'),
-            ('Giám đốc chuyên môn/Quản lý cấp cao', 'Tìm kiếm tư duy quản trị tổng thể, vượt ra khỏi ranh giới phòng ban để thấu cảm cùng ban lãnh đạo giải bài toán chung của doanh nghiệp.')]
-BENEFITS = [('pain-point-1', 'Xây dựng tư duy hệ thống', 'Hệ thống hóa kiến thức quản trị về Chiến lược, Tài chính, Nhân sự, Công nghệ'),
-            ('pain-point-3', 'Nâng cao năng lực điều hành', 'Nâng cao năng lực giải quyết vấn đề với Case Study cùng giảng viên cấp điều hành'),
-            ('pain-point-2', 'Tối ưu năng lực ra quyết định', 'Nâng cao tốc độ, tính chính xác khi ra quyết định, mở ra cơ hội tăng trưởng then chốt')]
+NAV = [('tong-quan', 'Tổng quan'), ('nguoi-hoc', 'Nút thắt'), ('giang-vien', 'Giảng viên'), ('cau-truc-khoa-hoc', 'Cấu trúc khóa học'), ('hoc-phi', 'Học phí')]
+# ---------- adjustment brief (user's xlsx "CEO MasterClass _ Điều chỉnh landing page", 2026-12-22) ----------
+HERO_LEAD = 'Thị trường đổi chiều nhanh hơn kế hoạch năm của bạn. Tệp khách bão hòa, chi phí cao hơn, luật chơi đổi liên tục. Doanh nghiệp cần người lãnh đạo ra quyết định nhanh, đúng, và có hệ thống.'
+HERO_INFO = [('calendar', 'Khai giảng', 'Tháng 3/2027'),
+             ('clock', 'Thời lượng', '12 buổi\n6 chuyên đề'),
+             ('monitor', 'Hình thức', '39 giờ trực tiếp\n19 giờ trực tuyến'),
+             ('place', 'Địa điểm', 'PSO Hub\n05 Trương Quốc Dung,\nPhường Phú Nhuận, TP. HCM')]
+# pain point stats: (number html, text) - number html may carry a data-count span
+STATS = [('<span data-count="157">157</span>.000', 'doanh nghiệp rút khỏi thị trường trong 8 tháng đầu năm 2026'),
+         ('<span data-count="60">60</span>,2%', 'cho rằng khách hàng ngày càng khó tìm'),
+         ('6 - 8%', 'số ít doanh nghiệp linh hoạt trước những thay đổi về chính sách')]
+KNOTS = [('target', 'Thị trường', 'Thị trường cũ chạm trần, khách khó tìm hơn', 'Đã đến lúc khai phá kênh mới và tối ưu chi phí để doanh thu bứt phá bền vững.'),
+         ('gauge', 'Lợi nhuận', 'Chi phí tăng, giá bán khó bảo toàn', 'Cần cải tiến vận hành để giữ vững biên lợi nhuận và tạo ra giá trị vượt trội cho khách hàng.'),
+         ('finance', 'Dòng tiền', 'Thách thức đến từ nguồn vốn', 'Hệ thống tài chính rõ ràng sẽ giúp bạn tự tin mở rộng quy mô và thuyết phục nhà đầu tư.'),
+         ('scale', 'Luật chơi', 'Luật đổi, cần sự linh hoạt', 'Nắm bắt sớm các thay đổi về thuế và pháp lý để doanh nghiệp chủ động thích ứng.'),
+         ('chip', 'Công nghệ', 'AI đổi cách cạnh tranh. Đối thủ làm nhanh hơn, rẻ hơn', 'Tận dụng công nghệ để tối ưu hiệu suất và tạo ra lợi thế cạnh tranh khác biệt.')]
+# one highlighted question per module (same order as MODULES)
+QUESTIONS = ['Khi thị trường cũ chạm trần, công ty nên tăng trưởng từ đâu?',
+             'Chi phí tăng, lợi nhuận mỏng dần: tiền đang chảy đi đâu, rủi ro và thuế nằm ở đâu?',
+             'Áp dụng AI vào use case nào trước để tạo lợi thế cạnh tranh, không chỉ chạy theo xu hướng?',
+             'Làm sao để bộ máy đủ linh hoạt khi thị trường đổi chiều?',
+             'Luật thay đổi liên tục: đâu là những rủi ro pháp lý người đứng đầu phải nắm?',
+             'Làm sao giữ được người giỏi và đội ngũ vững khi công ty phải đổi hướng?']
+# fee inclusions: (bold lead, rest)
+INCLUDES = [('39 giờ huấn luyện trực tiếp', ' tại PSO Hub với 12 Executive Coach'),
+            ('18 giờ học online', ' theo nhịp riêng: video bài giảng và bài tập thực hành'),
+            ('The Catalyst Diagnostic', ': bóc tách điểm nghẽn doanh nghiệp bạn ngay trong lớp'),
+            ('Strategy Session 1:1', ' với Executive Coach'),
+            ('CEO Peer Advisory Board', ' phản biện đa chiều hoàn thiện Business Plan của bạn'),
+            ('The Catalyst Circle', ': cộng đồng lãnh đạo, có CEO kỳ cựu đồng hành'),
+            ('Chứng nhận đồng cấp', ' bởi Viện PSO, Viện ISB, Western Sydney Việt Nam')]
 SPEAKERS = [('gv1.png', 'Dr. Lê Huỳnh Phương Thục', 'Chairwoman, PSO Institute; Former Managing Director, Guardian Vietnam'),
             ('gv2.png', 'Ms. Nguyễn Đặng Quỳnh Anh', 'Founder, ISL Education Board Advisor, California Wellness Group'),
             ('gv3.jpg', 'Mr. Tony Đặng Quốc Tuấn', 'Founder & CEO, Tony & Partners'),
@@ -153,47 +179,51 @@ def header():
     return SHELL_TOP.strip()
 
 def hero():
-    return f'''<section class="mc-hero" id="top" aria-labelledby="hero-title">
-  <!-- Source banner: looping course video (desktop) over the poster frame; scrims fade into Midnight -->
+    info = ''.join(f'<li>{ic(k, "mc-ic")}<div><span class="mc-hero-k">{esc(a)}</span><b>{esc(b).replace(chr(10), "<br>")}</b></div></li>' for k, a, b in HERO_INFO)
+    return f'''<section class="mc-hero" id="top" style="--hm-h:420px;--hm-pos:50% 12%" aria-labelledby="hero-title">
+  <!-- Looping course video (desktop) over the poster frame; scrims fade into Midnight.
+       Chosen 2026-12-22 (marcom pick, Option B): "Financial Analysis" clip (user file, 4K -> 1280x720 H.264 1.2 Mbps, no audio). Phone framing via --hm-h / --hm-pos on the section. -->
   <div class="mc-hero-media" aria-hidden="true">
-    <img src="{A}hero-poster.webp" alt="" fetchpriority="high">
-    <video class="mc-hero-video" muted loop playsinline preload="metadata" poster="{A}hero-poster.webp" data-src="{A}hero.mp4"></video>
+    <img src="{A}hero-fin-poster.webp" alt="" fetchpriority="high">
+    <video class="mc-hero-video" muted loop playsinline preload="metadata" poster="{A}hero-fin-poster.webp" data-src="{A}hero-fin.mp4"></video>
   </div>
   <div class="mc-hero-txt">
     <span class="eyebrow mc-hero-eb"><span>CEO MasterClass</span></span>
-    <h1 id="hero-title"><span class="ln"><span>Lãnh đạo thực tiễn</span></span><span class="ln strong"><span>tạo tăng trưởng bền vững</span></span></h1>
+    <h1 id="hero-title"><span class="ln"><span>Tăng trưởng bền vững</span></span><span class="ln strong"><span>giữa thị trường biến động</span></span></h1>
+    <p class="mc-hero-lead">{esc(HERO_LEAD)}</p>
+    <a class="btn btn-primary mc-hero-cta" href="#dang-ky">{ARROW}<span>Nhận tư vấn</span></a>
+  </div>
+  <div class="wrap mc-hero-bar-wrap">
+    <ul class="mc-hero-bar glass" aria-label="Thông tin khóa học">{info}</ul>
   </div>
 </section>'''
 
 def ready():
-    cards = ''.join(f'<div class="mc-ready-card glass rv" style="--i:{i}"><span class="mc-ic mc-ic-40">{svgfile(k)}</span><h3>{esc(t)}</h3></div>' for i, (k, t) in enumerate(READY))
+    # pain point (brief row 3): three market figures, big number + line, glass cards
+    cards = ''.join(f'<div class="mc-stat rv" style="--i:{i}"><b class="mc-stat-n">{n}</b><p>{esc(t)}</p></div>' for i, (n, t) in enumerate(STATS))
     return f'''<section class="mc-sec mc-ready" id="tong-quan" aria-labelledby="tq-t">
   <div class="wrap">
-    {head('Bạn muốn chuẩn bị sẵn sàng để trở thành CEO?', 'center', 'tq-t')}
-    <div class="mc-ready-grid">{cards}</div>
+    {head('Một năm thị trường<br>sàng lọc doanh nghiệp', 'center', 'tq-t')}
+    <div class="mc-stat-grid">{cards}</div>
     <div class="mc-video rv" data-yt="30JS5fubFP0">
-      <img src="{A}intro-thumb.webp" alt="Video giới thiệu CEO MasterClass - Lãnh đạo thực tiễn, tạo tăng trưởng bền vững" loading="lazy">
+      <img src="{A}intro-thumb.webp" alt="Video giới thiệu CEO MasterClass" loading="lazy">
       <button class="mc-play" type="button" aria-label="Phát video giới thiệu CEO MasterClass"><span class="mc-play-ring" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
     </div>
   </div>
 </section>'''
 
 def audience():
-    li = ''.join(f'<li><b>{esc(a)}</b>: {esc(b)}</li>' for a, b in AUDIENCE)
-    ben = ''.join(f'<div class="mc-benefit rv" style="--i:{i}">{lottie(k, "mc-lottie")}<h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (k, t, d) in enumerate(BENEFITS))
+    # who it is for + the five knots (brief row 4; replaces "Học viên CEO MasterClass là ai?" and "Giá trị nhận được")
+    cards = ''.join(f'<article class="mc-knot glass rv" style="--i:{i}"><span class="mc-ic" aria-hidden="true"><img src="{A}knot-{i+1:02d}-still.webp" data-anim="{A}knot-{i+1:02d}.webp" alt="" width="104" height="104" loading="lazy"></span><span class="eyebrow mc-knot-k">{i+1:02d} · {esc(lab)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></article>'
+                    for i, (k, lab, t, d) in enumerate(KNOTS))
     return f'''<section class="mc-sec mc-aud" id="nguoi-hoc" aria-labelledby="nh-t">
   <div class="wrap">
-    <div class="mc-aud-row">
-      <div class="mc-aud-copy">
-        <h2 class="mc-h2 rv" id="nh-t">Học viên CEO<br>MasterClass là ai?</h2>
-        <p class="mc-aud-eb rv" style="--i:1">Ưu tiên xét tuyển học viên trên 5 năm kinh nghiệm</p>
-        <span class="mc-rule rv" style="--i:2" aria-hidden="true"></span>
-        <ul class="mc-dots rv" style="--i:3">{li}</ul>
-      </div>
-      <figure class="mc-aud-img rv" style="--i:1"><img src="{A}hoc-vien.webp" alt="Học viên CEO MasterClass trong các buổi học tại PSO" loading="lazy" width="1400" height="787"></figure>
+    <div class="mc-aud-head">
+      <span class="eyebrow mc-eb rv">Khóa học dành cho Founder &amp;<br class="br-m"> Lãnh đạo bộ phận tại SMEs</span>
+      <h2 class="mc-h2 rv" style="--i:1" id="nh-t">Cách làm từng giúp công ty bạn đi lên, năm nay có thể không còn phù hợp</h2>
+      <p class="mc-lead rv" style="--i:2">Mỗi quyết định sai đắt hơn, và thời gian để sửa ngắn hơn, bạn có đang gặp phải những nút thắt này:</p>
     </div>
-    {head('Giá trị nhận được sau khóa học', 'center mc-gap')}
-    <div class="mc-benefits">{ben}</div>
+    <div class="mc-knot-grid">{cards}</div>
   </div>
 </section>'''
 
@@ -217,14 +247,20 @@ def curriculum():
         gl = ''.join(f'<li>{esc(g)}</li>' for g in guides)
         panels += (f'<div class="mc-panel{" on" if on else ""}" role="tabpanel" id="cd-{i+1}" aria-labelledby="cd-tab-{i+1}"{"" if on else " hidden"}>'
                    f'<div class="mc-panel-img"><img src="{A}{img}" alt="Chuyên đề {i+1}: {esc(pt)}" loading="lazy"></div>'
-                   f'<h3>{esc(pt)}</h3><p class="mc-panel-k">Giá trị nhận được:</p><ul class="mc-dots">{vl}</ul>'
+                   f'<h3>{esc(pt)}</h3><p class="mc-panel-q">“{esc(QUESTIONS[i])}”</p><p class="mc-panel-k">Giá trị nhận được:</p><ul class="mc-dots">{vl}</ul>'
                    f'<p class="mc-panel-k">Người hướng dẫn:</p><ul class="mc-dots">{gl}</ul></div>')
+    acc = ''.join(f'<div class="mc-acc-item glass{" open" if i == 0 else ""}" data-panel="cd-{i+1}">'
+                  f'<button class="mc-acc-btn" type="button" aria-expanded="{str(i == 0).lower()}" aria-controls="acc-{i+1}">'
+                  f'<span class="mc-acc-k">Chuyên đề {i+1}</span><b>{esc(t)}</b><svg class="mc-acc-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+                  f'<div class="mc-acc-body" id="acc-{i+1}"><div></div></div></div>' for i, (t, *_r) in enumerate(MODULES))
     return f'''<section class="mc-sec mc-cur" id="cau-truc-khoa-hoc" aria-labelledby="ct-t">
   <div class="wrap mc-cur-row">
+    <!-- ≤767: tabs + card are hidden; ceo.js moves each panel into the accordion below (same panel markup, no copy) -->
     <div class="mc-cur-card glass rv">{panels}</div>
     <div class="mc-cur-list">
-      {head('Cấu trúc khóa học', '', 'ct-t')}
+      {head('Mỗi chuyên đề trả lời một câu hỏi bạn đang phải giải quyết', '', 'ct-t')}
       <div class="mc-tabs rv" style="--i:1" role="tablist" aria-label="Chuyên đề" aria-orientation="vertical"><span class="mc-tabs-ind" aria-hidden="true"></span>{tabs}</div>
+      <div class="mc-acc">{acc}</div>
     </div>
   </div>
 </section>'''
@@ -262,10 +298,20 @@ def values():
     return f'''<section class="mc-sec mc-vals" aria-labelledby="gt-t">
   <div class="wrap">
     <div class="mc-vals-head">
-      <h2 class="mc-h2 center rv" id="gt-t">Những giá trị khác biệt tại <span class="sr-only">CEO MasterClass</span></h2>
-      <img class="mc-vals-logo rv" style="--i:1" src="{A}logo.svg" alt="" aria-hidden="true" width="307" height="28">
+      <h2 class="mc-h2 center rv" id="gt-t">Bạn sẽ giải bài toán<br>của chính doanh nghiệp mình</h2>
+      <p class="mc-lead center rv" style="--i:1">Bốn cách làm giúp mỗi buổi học, bạn sẽ ra được quyết định cho công ty, không chỉ là thêm kiến thức.</p>
     </div>
     <div class="mc-val-grid">{vs}</div>
+    <div class="mc-outcome glass rv">
+      <div class="mc-outcome-main">
+        <span class="eyebrow">Đầu ra của khóa</span>
+        <h3><span class="mc-grad">Business Plan thật</span> cho doanh nghiệp của bạn</h3>
+      </div>
+      <div class="mc-outcome-side">
+        <b class="mc-outcome-n" data-count="12">12</b>
+        <p>chuyên gia và các học viên khác phản biện như một hội đồng quản trị</p>
+      </div>
+    </div>
     <!-- 5 core competencies: title in the centre, items around it. The user's wave.lottie ripples out from the "5",
          with a glow behind the number (user, 2026-12-02; replaces the CSS rings) -->
     <div class="mc-core">
@@ -324,6 +370,7 @@ def cert():
 
 def register():
     sl = ''.join(f'<li>+ {esc(s)}</li>' for s in SCHOLAR)
+    inc = ''.join(f'<li>{svg("check")}<span><b>{esc(a)}</b>{esc(b)}</span></li>' for a, b in INCLUDES)
     return f'''<section class="mc-sec mc-reg" id="hoc-phi" aria-labelledby="hp-t">
   <div class="wrap mc-reg-row">
     <div class="mc-fee">
@@ -336,6 +383,10 @@ def register():
         <p class="mc-fee-h">Điều kiện học bổng:</p>
         <ul>{sl}</ul>
         <p class="mc-fee-note">Lưu ý: Ưu đãi nhóm được áp dụng đồng thời với các ưu đãi khác và tối đa 15%</p>
+      </div>
+      <div class="mc-inc rv" style="--i:3">
+        <p class="mc-fee-h">Bạn sẽ nhận được:</p>
+        <ul>{inc}</ul>
       </div>
     </div>
     <div class="mc-form-col" id="dang-ky">
@@ -368,11 +419,11 @@ def page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CEO MasterClass - Lãnh đạo thực tiễn, tạo tăng trưởng bền vững · Viện Khoa học Ứng dụng PSO</title>
-<meta name="description" content="CEO MasterClass là khóa học dành cho CEO, Founder hoặc Quản lý cấp cao muốn chuyển hóa đột phá để sẵn sàng đảm nhận vị trí điều hành.">
+<title>CEO MasterClass - Tăng trưởng bền vững giữa thị trường biến động · Viện Khoa học Ứng dụng PSO</title>
+<meta name="description" content="CEO MasterClass - khóa học dành cho Founder &amp; Lãnh đạo bộ phận tại SMEs: ra quyết định nhanh, đúng và có hệ thống giữa thị trường biến động. Khai giảng tháng 3/2027 tại PSO Hub.">
 <meta name="theme-color" content="#0A0621">
 <!-- GENERATED by Dao-tao-ngan-han/_build/ceo.py - edit the build files, not this page. -->
-<link rel="preload" as="image" href="{A}hero-poster.webp">
+<link rel="preload" as="image" href="{A}hero-fin-poster.webp">
 <style>{BASE_CSS}
 {CSS}</style>
 </head>

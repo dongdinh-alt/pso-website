@@ -23,8 +23,11 @@
       var y = scrollY;
       floats();
       if (!reduce && y < hero.offsetHeight) {   // hero parallax: media drifts slower, headline lifts + fades
-        media.style.translate = '0 ' + (y * .35).toFixed(1) + 'px';
-        htxt.style.translate = '0 ' + (y * -.12).toFixed(1) + 'px';
+        var sh = Math.round(y * .35);
+        media.style.translate = '0 ' + sh + 'px';
+        // cut the part pushed below the hero (+2px): otherwise its clipped edge leaks a bright row at the seam (user, 2026-12-22)
+        media.style.clipPath = 'inset(0 0 ' + (sh + 2) + 'px 0)';
+        htxt.style.translate = '0 ' + Math.round(y * -.12) + 'px';
         htxt.style.opacity = Math.max(0, 1 - y / (hero.offsetHeight * .7)).toFixed(3);
       }
     });
@@ -131,6 +134,29 @@
     vbox.appendChild(f); vbox.classList.add('playing');
   });
 
+  /* ---------- Knot icons: still last frame at rest; the animated WebP plays from the start on hover
+     (touch screens: while the card sits in view). The animation file is fetched once the card is near. ---------- */
+  $$('.mc-knot').forEach(function (card) {
+    var img = card.querySelector('img[data-anim]'); if (!img) return;
+    var still = img.getAttribute('src'), anim = img.getAttribute('data-anim');
+    var on = false, pre = function () { if (!img._pre) { img._pre = new Image(); img._pre.src = anim; } return img._pre; };
+    var swap = function () { if (on) img.src = anim + '#' + Date.now(); };   // new URL each time = restart from frame 1
+    var play = function () {   // swap only once the file is in: no blank flash on the first hover
+      if (reduce) return; on = true; var p = pre();
+      if (p.complete && p.naturalWidth) swap(); else p.addEventListener('load', swap, { once: true });
+    };
+    var stop = function () { on = false; img.src = still; };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) pre();
+        if (matchMedia('(hover: none)').matches) { if (e.intersectionRatio >= .6) play(); else stop(); }
+      });
+    }, { rootMargin: '200px 0px', threshold: [0, .6] });
+    io.observe(card);
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('mouseleave', stop);
+  });
+
   /* ---------- Curriculum: vertical tabs with a sliding highlight ---------- */
   var tabs = $$('.mc-tab'), ind = $('.mc-tabs-ind');
   function placeInd() {
@@ -165,6 +191,30 @@
   });
   placeInd();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInd(); });
+
+  /* ---------- Curriculum on phones: panels move into the accordion (and back to the tab card from 768px) ---------- */
+  var accItems = $$('.mc-acc-item'), curCard = $('.mc-cur-card'), mqPhone = matchMedia('(max-width: 767px)');
+  function placePanels() {
+    var phone = mqPhone.matches;
+    accItems.forEach(function (it) {
+      var pnl = document.getElementById(it.getAttribute('data-panel'));
+      if (phone) { it.querySelector('.mc-acc-body > div').appendChild(pnl); pnl.hidden = false; }
+      else curCard.appendChild(pnl);   // items are in module order, so the card keeps 1..6
+    });
+    if (!phone) { var t = tabs.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]; select(t); }
+  }
+  accItems.forEach(function (it) {
+    var b = it.querySelector('.mc-acc-btn');
+    b.addEventListener('click', function () {
+      var open = !it.classList.contains('open');
+      accItems.forEach(function (o) {   // one open at a time (user, 2026-12-22)
+        var on = o === it && open; o.classList.toggle('open', on); o.querySelector('.mc-acc-btn').setAttribute('aria-expanded', on);
+      });
+      if (open) select(tabs[accItems.indexOf(it)]);   // the tab card shows the same module if the screen widens
+      if (mqPhone.matches) placePanels();             // select() hid the other panels; keep them visible in the accordion
+    });
+  });
+  if (curCard && accItems.length) { placePanels(); mqPhone.addEventListener('change', placePanels); }
 
   /* ---------- Testimonial slider: snap track, arrows (wrap), dots, mouse drag ---------- */
   var track = $('.mc-track'), cards = $$('.mc-tcard'), dots = $$('.mc-dotsnav button');
